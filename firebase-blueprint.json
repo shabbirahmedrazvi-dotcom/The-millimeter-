@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer consultation, Factory BOQ shortlist, or VR/Site visit lead with optional floor plan attachment metadata.",
+      "type": "object",
+      "properties": {
+        "refCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["boq-form", "estimate-drawer", "callback-modal", "vr-tour", "2d-planner"]
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 24
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "preferredSlot": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "indicativeTotal": {
+          "type": "number"
+        },
+        "totalSqFt": {
+          "type": "number"
+        },
+        "floorPlanName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "floorPlanSize": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "floorPlanThumb": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "sharedLayoutId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "itemSummary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "visited", "quoted", "closed"]
+        },
+        "studioNotes": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "refCode",
+        "source",
+        "clientName",
+        "phone",
+        "scope",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SharedLayout": {
+      "title": "SharedLayout",
+      "description": "Cross-device saved and shareable 2D room or whole-house modular cabinet floorplan layout.",
+      "type": "object",
+      "properties": {
+        "presetId": {
+          "type": "string",
+          "enum": ["whole-house", "l-kitchen", "walkin-wardrobe", "living-media"]
+        },
+        "roomName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "roomWidthMm": {
+          "type": "number"
+        },
+        "roomDepthMm": {
+          "type": "number"
+        },
+        "totalSqFt": {
+          "type": "number"
+        },
+        "indicativeAmount": {
+          "type": "number"
+        },
+        "modules": {
+          "type": "array",
+          "description": "Placed modular cabinet definitions (bounded to max 40 modules)"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "presetId",
+        "roomName",
+        "roomWidthMm",
+        "roomDepthMm",
+        "totalSqFt",
+        "indicativeAmount",
+        "modules",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Studio administrator access marker document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer project inquiries, BOQ shortlists, and site visit bookings with PII isolated to admins and owning signed-in users."
+    },
+    "/shared_layouts/{layoutId}": {
+      "schema": { "$ref": "#/entities/SharedLayout" },
+      "description": "Shareable 2D floorplan modular layouts accessible by exact link ID; list queries scoped to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents readable only by the matching user."
+    }
+  }
+}

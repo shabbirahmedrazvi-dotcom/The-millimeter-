@@ -1,0 +1,154 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'shabbirahmedrazvi@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'refCode', 'source', 'clientName', 'phone', 'scope', 'status', 'ownerUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'refCode', 'source', 'clientName', 'phone', 'email', 'city', 'scope',
+          'preferredSlot', 'indicativeTotal', 'totalSqFt', 'floorPlanName',
+          'floorPlanSize', 'floorPlanThumb', 'sharedLayoutId', 'itemSummary',
+          'status', 'studioNotes', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.refCode is string && data.refCode.size() >= 3 && data.refCode.size() <= 32
+        && data.refCode.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.source in ['boq-form', 'estimate-drawer', 'callback-modal', 'vr-tour', '2d-planner']
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 100
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 24
+        && (!('email' in data) || (data.email is string && data.email.size() <= 120))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 80))
+        && data.scope is string && data.scope.size() >= 2 && data.scope.size() <= 120
+        && (!('preferredSlot' in data) || (data.preferredSlot is string && data.preferredSlot.size() <= 80))
+        && (!('indicativeTotal' in data) || (data.indicativeTotal is number && data.indicativeTotal >= 0 && data.indicativeTotal <= 100000000))
+        && (!('totalSqFt' in data) || (data.totalSqFt is number && data.totalSqFt >= 0 && data.totalSqFt <= 50000))
+        && (!('floorPlanName' in data) || (data.floorPlanName is string && data.floorPlanName.size() <= 180))
+        && (!('floorPlanSize' in data) || (data.floorPlanSize is string && data.floorPlanSize.size() <= 32))
+        && (!('floorPlanThumb' in data) || (data.floorPlanThumb is string && data.floorPlanThumb.size() <= 220000))
+        && (!('sharedLayoutId' in data) || (data.sharedLayoutId is string && data.sharedLayoutId.size() <= 128))
+        && (!('itemSummary' in data) || (data.itemSummary is string && data.itemSummary.size() <= 1200))
+        && data.status in ['new', 'visited', 'quoted', 'closed']
+        && (!('studioNotes' in data) || (data.studioNotes is string && data.studioNotes.size() <= 800))
+        && (data.ownerUid == null || (data.ownerUid is string && data.ownerUid.size() <= 128))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSharedLayout(data) {
+      return data.keys().hasAll([
+          'presetId', 'roomName', 'roomWidthMm', 'roomDepthMm',
+          'totalSqFt', 'indicativeAmount', 'modules', 'ownerUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'presetId', 'roomName', 'roomWidthMm', 'roomDepthMm',
+          'totalSqFt', 'indicativeAmount', 'modules', 'ownerUid', 'createdAt'
+        ])
+        && data.presetId in ['whole-house', 'l-kitchen', 'walkin-wardrobe', 'living-media']
+        && data.roomName is string && data.roomName.size() >= 2 && data.roomName.size() <= 100
+        && data.roomWidthMm is number && data.roomWidthMm >= 1200 && data.roomWidthMm <= 30000
+        && data.roomDepthMm is number && data.roomDepthMm >= 1200 && data.roomDepthMm <= 30000
+        && data.totalSqFt is number && data.totalSqFt >= 0 && data.totalSqFt <= 50000
+        && data.indicativeAmount is number && data.indicativeAmount >= 0 && data.indicativeAmount <= 100000000
+        && data.modules is list && data.modules.size() <= 40
+        && (data.modules.size() == 0 || data.modules[0] is map)
+        && (data.ownerUid == null || (data.ownerUid is string && data.ownerUid.size() <= 128))
+        && data.createdAt is timestamp;
+    }
+
+    // Studio admin markers (read own only, server-managed writes)
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Inquiries & BOQ Requests (Strict PII Isolation)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().ownerUid == request.auth.uid)
+      );
+
+      allow list: if isAdmin() || (
+        isVerifiedUser() && resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && (!('studioNotes' in incoming()) || incoming().studioNotes == '')
+        && (
+          (!isSignedIn() && incoming().ownerUid == null) ||
+          (isSignedIn() && incoming().ownerUid == request.auth.uid)
+        );
+
+      allow update: if isValidId(inquiryId)
+        && isAdmin()
+        && isValidInquiry(incoming())
+        && (existing().status != 'closed' || isAdmin())
+        && incoming().createdAt == existing().createdAt
+        && incoming().refCode == existing().refCode
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'studioNotes', 'updatedAt']);
+
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Shareable 2D Floorplan Layouts (No PII)
+    match /shared_layouts/{layoutId} {
+      allow get: if isValidId(layoutId);
+
+      allow list: if isAdmin() || (
+        isVerifiedUser() && resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if isValidId(layoutId)
+        && isValidSharedLayout(incoming())
+        && incoming().createdAt == request.time
+        && (
+          (!isSignedIn() && incoming().ownerUid == null) ||
+          (isSignedIn() && incoming().ownerUid == request.auth.uid)
+        );
+
+      allow update: if false;
+      allow delete: if isValidId(layoutId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().ownerUid == request.auth.uid)
+      );
+    }
+  }
+}

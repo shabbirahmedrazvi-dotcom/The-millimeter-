@@ -1,0 +1,8 @@
+{
+  "name": "Razvi Interior × the Millimeter",
+  "description": "Whole-house customization, bespoke architectural interiors, and 0.1mm precision CNC modular furniture factory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
