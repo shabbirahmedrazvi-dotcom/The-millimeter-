@@ -10,6 +10,7 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  RotateCcw,
   ShieldCheck,
   Upload,
   X,
@@ -63,7 +64,30 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
   const [scope, setScope] = useState('Whole-House Turnkey');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submittedSnapshot, setSubmittedSnapshot] = useState<{
+    refCode: string;
+    name: string;
+    phone: string;
+    city: string;
+    scope: string;
+    totalSqFt: number;
+    indicativeTotal: number;
+    floorPlanName?: string;
+    sharedLayoutId?: string;
+    items: EstimateLineItem[];
+  } | null>(null);
+
+  const resetForm = (clearFloorPlanToo = false) => {
+    setName('');
+    setPhone('');
+    setEmail('');
+    setCity('');
+    setScope('Whole-House Turnkey');
+    setError(null);
+    if (clearFloorPlanToo && uploadedFloorPlan) {
+      onClearFloorPlan();
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,16 +113,28 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
       (sum, l) => sum + l.item.ratePerSqFt * l.areaSqFt,
       0
     );
+    const snapshot = {
+      refCode: refId,
+      name: name.trim(),
+      phone: phone.trim(),
+      city: city.trim(),
+      scope,
+      totalSqFt,
+      indicativeTotal,
+      floorPlanName: uploadedFloorPlan?.name,
+      sharedLayoutId: sharedLayoutId || undefined,
+      items: [...estimateItems],
+    };
 
     try {
       await saveInquiryToFirestore({
         refCode: refId,
         source: 'boq-form',
-        clientName: name.trim(),
-        phone: phone.trim(),
+        clientName: snapshot.name,
+        phone: snapshot.phone,
         email: email.trim() || undefined,
-        city: city.trim() || undefined,
-        scope,
+        city: snapshot.city || undefined,
+        scope: snapshot.scope,
         indicativeTotal: indicativeTotal > 0 ? indicativeTotal : undefined,
         totalSqFt: totalSqFt > 0 ? totalSqFt : undefined,
         floorPlanName: uploadedFloorPlan?.name,
@@ -110,7 +146,8 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
             ? estimateItems.map((l) => `${l.item.name} (${l.areaSqFt} sq.ft)`).join('; ')
             : undefined,
       });
-      setSubmittedRef(refId);
+      resetForm(false);
+      setSubmittedSnapshot(snapshot);
       onShowToast(`Request ${refId} saved — a project architect will call within 2 hours.`);
     } catch {
       setError(
@@ -149,7 +186,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                       Bangalore Location (Studio &amp; CNC Factory)
                     </div>
                     <p className="text-charcoal/70 leading-relaxed">
-                      Bengaluru, Karnataka
+                      27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout, Bengaluru 560068
                     </p>
                     <a
                       href="https://maps.app.goo.gl/n6bnL4BTWHZav3QK8"
@@ -170,7 +207,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                       Gulbarga Location (Experience Center)
                     </div>
                     <p className="text-charcoal/70 leading-relaxed">
-                      Kalaburagi (Gulbarga), Karnataka
+                      Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi 585104
                     </p>
                     <a
                       href="https://maps.app.goo.gl/Dzpfc4cWywF85JLRA"
@@ -252,19 +289,23 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
               BOQ within 48 hours.
             </p>
 
-            {submittedRef ? (
+            {submittedSnapshot ? (
               <div className="bg-strip border border-borderlight rounded-[3px] p-6 space-y-4">
                 <div className="flex items-center gap-2.5 text-charcoal font-semibold">
                   <CheckCircle2 className="w-5 h-5 text-bronze-dark" />
-                  <span>Consultation Scheduled ({submittedRef})</span>
+                  <span>Consultation Scheduled ({submittedSnapshot.refCode})</span>
                 </div>
                 <p className="text-sm text-charcoal/75 leading-relaxed">
-                  Thank you, {name}. Our senior estimator for <span className="font-medium">{scope}</span> in{' '}
-                  <span className="font-medium">{city.trim() || 'your area'}</span> will reach out at{' '}
-                  <span className="font-mono">{phone}</span> with material swatches and site
-                  measurement slots
-                  {uploadedFloorPlan
-                    ? ` (including floor plan "${uploadedFloorPlan.name}").`
+                  Thank you, {submittedSnapshot.name}. Our senior estimator for{' '}
+                  <span className="font-medium">{submittedSnapshot.scope}</span> in{' '}
+                  <span className="font-medium">
+                    {submittedSnapshot.city || 'your area'}
+                  </span>{' '}
+                  will reach out at{' '}
+                  <span className="font-mono">{submittedSnapshot.phone}</span> with material
+                  swatches and site measurement slots
+                  {submittedSnapshot.floorPlanName
+                    ? ` (including floor plan "${submittedSnapshot.floorPlanName}").`
                     : '.'}
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -272,12 +313,12 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                     type="button"
                     onClick={() => {
                       downloadPdfBoq({
-                        refCode: submittedRef,
-                        clientName: name,
-                        phone,
-                        city: city || 'Bangalore / Gulbarga',
-                        floorPlanName: uploadedFloorPlan?.name,
-                        items: estimateItems,
+                        refCode: submittedSnapshot.refCode,
+                        clientName: submittedSnapshot.name,
+                        phone: submittedSnapshot.phone,
+                        city: submittedSnapshot.city || 'Bangalore / Gulbarga',
+                        floorPlanName: submittedSnapshot.floorPlanName,
+                        items: submittedSnapshot.items,
                       });
                       onShowToast('Downloaded PDF BOQ summary.');
                     }}
@@ -288,16 +329,17 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   </button>
                   <a
                     href={buildWhatsAppQuoteUrl({
-                      refCode: submittedRef,
-                      clientName: name,
-                      scope,
-                      totalSqFt: estimateItems.reduce((acc, l) => acc + l.areaSqFt, 0) || undefined,
-                      indicativeTotal:
-                        estimateItems.reduce((acc, l) => acc + l.item.ratePerSqFt * l.areaSqFt, 0) ||
-                        undefined,
-                      floorPlanName: uploadedFloorPlan?.name,
-                      sharedLayoutUrl: sharedLayoutId
-                        ? `${window.location.origin}${window.location.pathname}?layout=${sharedLayoutId}`
+                      refCode: submittedSnapshot.refCode,
+                      clientName: submittedSnapshot.name,
+                      scope: submittedSnapshot.scope,
+                      totalSqFt: submittedSnapshot.totalSqFt || undefined,
+                      indicativeTotal: submittedSnapshot.indicativeTotal || undefined,
+                      details: submittedSnapshot.city
+                        ? `City / Locality: ${submittedSnapshot.city}`
+                        : undefined,
+                      floorPlanName: submittedSnapshot.floorPlanName,
+                      sharedLayoutUrl: submittedSnapshot.sharedLayoutId
+                        ? `${window.location.origin}${window.location.pathname}?layout=${submittedSnapshot.sharedLayoutId}`
                         : undefined,
                     })}
                     target="_blank"
@@ -310,11 +352,8 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setSubmittedRef(null);
-                      setName('');
-                      setPhone('');
-                      setEmail('');
-                      setCity('');
+                      setSubmittedSnapshot(null);
+                      resetForm(false);
                     }}
                     className="px-4 py-2 bg-charcoal text-white text-xs font-medium rounded-[2px] hover:bg-bronze-dark transition-colors cursor-pointer"
                   >
@@ -328,7 +367,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   <div className="text-xs font-semibold text-charcoal uppercase tracking-wide mb-2.5">
                     Project Scope
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
                     {[
                       'Whole-House Turnkey',
                       'Modular Kitchen',
@@ -337,7 +376,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                     ].map((option) => (
                       <label
                         key={option}
-                        className={`flex items-center gap-2 px-3 py-2 border rounded-[2px] text-xs cursor-pointer transition-colors ${
+                        className={`flex items-center gap-2 px-3 py-2.5 border rounded-[2px] text-xs cursor-pointer transition-colors ${
                           scope === option
                             ? 'border-charcoal bg-strip font-semibold text-charcoal'
                             : 'border-borderlight text-charcoal/75 hover:border-bronze'
@@ -349,9 +388,9 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                           value={option}
                           checked={scope === option}
                           onChange={(e) => setScope(e.target.value)}
-                          className="bronze-radio"
+                          className="bronze-radio shrink-0"
                         />
-                        <span className="truncate">{option}</span>
+                        <span className="leading-snug">{option}</span>
                       </label>
                     ))}
                   </div>
@@ -514,17 +553,54 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pt-1">
                   <span className="text-xs text-charcoal/60">
                     Includes laser site measurement &amp; 3D CAD layout preview.
                   </span>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="px-6 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    {submitting ? 'Saving Request...' : s.requestFactoryBoqBtn}
-                  </button>
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetForm(true);
+                        onShowToast('Lead capture form reset.');
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 border border-borderlight hover:border-charcoal text-charcoal/75 text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reset Form</span>
+                    </button>
+                    <a
+                      href={buildWhatsAppQuoteUrl({
+                        clientName: name.trim() || undefined,
+                        scope,
+                        totalSqFt:
+                          estimateItems.reduce((acc, l) => acc + l.areaSqFt, 0) || undefined,
+                        indicativeTotal:
+                          estimateItems.reduce(
+                            (acc, l) => acc + l.item.ratePerSqFt * l.areaSqFt,
+                            0
+                          ) || undefined,
+                        details: city.trim() ? `City / Locality: ${city.trim()}` : undefined,
+                        floorPlanName: uploadedFloorPlan?.name,
+                        sharedLayoutUrl: sharedLayoutId
+                          ? `${window.location.origin}${window.location.pathname}?layout=${sharedLayoutId}`
+                          : undefined,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#1F6E43] hover:bg-[#185735] text-white text-xs sm:text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Share via WhatsApp</span>
+                    </a>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="px-6 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      {submitting ? 'Saving Request...' : s.requestFactoryBoqBtn}
+                    </button>
+                  </div>
                 </div>
               </form>
             )}
@@ -534,85 +610,96 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
 
       {/* 8. QUIET ARCHITECTURAL FOOTER */}
       <footer className="border-t border-borderlight bg-strip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <RazviLogo className="h-7 w-auto" idSuffix="ftr" />
-            <span className="h-5 w-px bg-borderlight" />
-            <MillimeterLogo variant="light" className="h-7 w-auto" idSuffix="ftr" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div className="md:col-span-4 flex flex-wrap items-center gap-4">
+              <RazviLogo className="h-7 w-auto" idSuffix="ftr" />
+              <span className="h-5 w-px bg-borderlight" />
+              <MillimeterLogo variant="light" className="h-7 w-auto" idSuffix="ftr" />
+            </div>
+
+            <div className="md:col-span-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-charcoal/75">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigateBrand('all');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-charcoal cursor-pointer"
+              >
+                Dual Home
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigateBrand('Razvi Interior');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-charcoal cursor-pointer"
+              >
+                Razvi Turnkey
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigateBrand('the Millimeter');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-charcoal cursor-pointer"
+              >
+                the Millimeter CNC
+              </button>
+              <a href="#project-samples" className="hover:text-charcoal">
+                {s.navProjectSamples}
+              </a>
+              <a href="#google-reviews" className="hover:text-charcoal">
+                {s.navGoogleReviews}
+              </a>
+              <a href="#location-card" className="hover:text-charcoal">
+                {s.navShowroom}
+              </a>
+              <button
+                type="button"
+                onClick={onOpenStudioPortal}
+                className="inline-flex items-center gap-1 text-bronze-dark hover:text-charcoal font-semibold cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{s.navStudioPortal}</span>
+              </button>
+            </div>
+
+            <div className="md:col-span-3 flex flex-wrap md:flex-col items-start md:items-end gap-x-5 gap-y-1.5 text-xs text-charcoal/75">
+              <a href="tel:+918431252002" className="font-mono hover:text-charcoal">
+                +91 84312 52002
+              </a>
+              <a href="mailto:info@themillimeter.in" className="hover:text-charcoal">
+                info@themillimeter.in
+              </a>
+              <div className="flex items-center gap-4">
+                <a
+                  href="https://maps.app.goo.gl/n6bnL4BTWHZav3QK8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-charcoal underline underline-offset-2"
+                >
+                  Bangalore Map
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/Dzpfc4cWywF85JLRA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-charcoal underline underline-offset-2"
+                >
+                  Gulbarga Map
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-charcoal/70">
-            <button
-              type="button"
-              onClick={() => {
-                onNavigateBrand('all');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hover:text-charcoal cursor-pointer"
-            >
-              Dual Home
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigateBrand('Razvi Interior');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hover:text-charcoal cursor-pointer"
-            >
-              Razvi Turnkey
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigateBrand('the Millimeter');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hover:text-charcoal cursor-pointer"
-            >
-              the Millimeter CNC
-            </button>
-            <a href="#location-card" className="hover:text-charcoal">
-              {s.navShowroom}
-            </a>
-            <button
-              type="button"
-              onClick={onOpenStudioPortal}
-              className="inline-flex items-center gap-1 text-bronze-dark hover:text-charcoal font-semibold cursor-pointer"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{s.navStudioPortal}</span>
-            </button>
+          <div className="pt-5 border-t border-borderlight/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/60">
+            <p>© 2026 Razvi Interior × the Millimeter. Precision in Millimetre.</p>
+            <p>HSR Layout, Bengaluru · Ring Road, Kalaburagi (Gulbarga)</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-xs text-charcoal/70">
-            <a href="tel:+918431252002" className="font-mono hover:text-charcoal">
-              +91 84312 52002
-            </a>
-            <a href="mailto:info@themillimeter.in" className="hover:text-charcoal">
-              info@themillimeter.in
-            </a>
-            <a
-              href="https://maps.app.goo.gl/n6bnL4BTWHZav3QK8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-charcoal underline underline-offset-2"
-            >
-              Bangalore Map
-            </a>
-            <a
-              href="https://maps.app.goo.gl/Dzpfc4cWywF85JLRA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-charcoal underline underline-offset-2"
-            >
-              Gulbarga Map
-            </a>
-          </div>
-
-          <p className="text-xs text-charcoal/60">
-            © 2026 Razvi Interior × the Millimeter. Precision in Millimetre.
-          </p>
         </div>
       </footer>
     </>

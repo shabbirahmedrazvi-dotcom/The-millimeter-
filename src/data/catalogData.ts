@@ -50,7 +50,13 @@ export interface CatalogItem {
 export interface DrawerSection {
   id: string;
   title: string;
-  links: { label: string; category?: CategoryId; targetId?: string }[];
+  links: {
+    label: string;
+    desc: string;
+    category?: CategoryId;
+    targetId?: string;
+    action?: 'compare-materials' | 'vr-tour' | 'estimate-drawer' | 'site-visit';
+  }[];
 }
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
@@ -230,30 +236,106 @@ export const CATALOG_ITEMS: CatalogItem[] = [
 export const DRAWER_SECTIONS: DrawerSection[] = [
   {
     id: 'whole-house',
-    title: 'Whole-House Customization',
+    title: 'Rooms & Custom Furniture',
     links: [
-      { label: 'Modular Kitchens & Islands', category: 'Kitchens' },
-      { label: 'Walk-In & Sliding Wardrobes', category: 'Wardrobes' },
-      { label: 'Living Media Walls & Consoles', category: 'Living & Media' },
-      { label: 'Waterproof Bath Vanities', category: 'Vanities' },
+      {
+        label: 'Modular Kitchens',
+        desc: 'Waterproof marine ply kitchens & islands (below ₹1,200/sq.ft)',
+        category: 'Kitchens',
+      },
+      {
+        label: 'Kitchens Catalogue (17 Pages)',
+        desc: 'Layouts, SS 304 steel, kits, handles & 58 shutter shades',
+        targetId: 'kitchen-catalogue',
+      },
+      {
+        label: 'Wardrobes & Dressers',
+        desc: 'Sliding & walk-in cupboards with soft-close hinges',
+        category: 'Wardrobes',
+      },
+      {
+        label: 'TV Units & Living Walls',
+        desc: 'Wall consoles, fluted wood slats & display shelves',
+        category: 'Living & Media',
+      },
+      {
+        label: 'Bathroom Vanities',
+        desc: 'Moisture-sealed sink cabinets built for wet zones',
+        category: 'Vanities',
+      },
     ],
   },
   {
     id: 'cnc-factory',
-    title: 'the Millimeter CNC Factory',
+    title: 'Factory Quality & Materials',
     links: [
-      { label: '5-Axis CNC Fluted & Parametric Panels', category: 'CNC Panels & Hardware' },
-      { label: 'BWP 710 Calibrated Carcass Kits', category: 'CNC Panels & Hardware' },
-      { label: 'Factory Process & Tolerances', targetId: 'factory-standards' },
+      {
+        label: 'Factory Cabinets & Grooved Shutters',
+        desc: 'Machine-cut boxes & fluted panels with zero-gap edges',
+        category: 'CNC Panels & Hardware',
+      },
+      {
+        label: 'Compare Plywood vs. HDHMR vs. Particle Board',
+        desc: 'See water resistance, screw grip & 10-year warranty side by side',
+        action: 'compare-materials',
+      },
+      {
+        label: 'How We Make & Install in 45 Days',
+        desc: 'Laser room measurement, factory cutting & clean home fitting',
+        targetId: 'factory-standards',
+      },
+      {
+        label: '2026 Price & Material Guide',
+        desc: 'Download full specs & starting rates below ₹1,200/sq.ft',
+        targetId: 'catalog-brochure',
+      },
+    ],
+  },
+  {
+    id: 'samples-reviews',
+    title: 'Recent Project Samples & Reviews',
+    links: [
+      {
+        label: 'Recent Project Videos & Photos',
+        desc: 'Watch completed kitchen, wardrobe & living room walkthroughs',
+        targetId: 'project-samples',
+      },
+      {
+        label: 'Google Map Reviews (Bangalore & Gulbarga)',
+        desc: 'Read verified client ratings & Google Business Profile feedback',
+        targetId: 'google-reviews',
+      },
+      {
+        label: 'Completed Homes & 45-Day Timeline',
+        desc: 'See finished residences and week-by-week delivery milestones',
+        targetId: 'case-studies',
+      },
     ],
   },
   {
     id: 'catalog-guides',
-    title: 'Specifications & Showroom',
+    title: 'Design Tools & Showrooms',
     links: [
-      { label: '2026 Specification Catalog', targetId: 'catalog-brochure' },
-      { label: 'Bengaluru Experience Center', targetId: 'location-card' },
-      { label: 'Schedule Site Measurement', targetId: 'contact-us' },
+      {
+        label: 'Draw Your Room Plan (2D & 3D)',
+        desc: 'Upload your floor plan, drag cabinets & preview in 3D',
+        targetId: 'room-planner',
+      },
+      {
+        label: '360° Virtual Showroom Tour',
+        desc: 'Walk around realistic kitchens & wardrobes in 3D',
+        action: 'vr-tour',
+      },
+      {
+        label: 'Visit Bangalore or Gulbarga Showroom',
+        desc: 'See live boards & finishes Tue–Sun, 10:30 AM – 8:00 PM',
+        targetId: 'location-card',
+      },
+      {
+        label: 'Get a Free Home Visit & Quote',
+        desc: 'Final pricing is discussed privately after we measure your home',
+        targetId: 'contact-us',
+      },
     ],
   },
 ];

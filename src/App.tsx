@@ -20,8 +20,11 @@ import { MillimeterCabinetPage } from './components/MillimeterCabinetPage';
 import { RoomLayoutVisualizer } from './components/RoomLayoutVisualizer';
 import { VrShowroomModal } from './components/VrShowroomModal';
 import { CaseStudiesAndProof } from './components/CaseStudiesAndProof';
+import { RecentProjectSamplesSection } from './components/RecentProjectSamplesSection';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { StudioAdminModal } from './components/StudioAdminModal';
 import { MaterialComparisonModal } from './components/MaterialComparisonModal';
+import { KitchenCatalogueSection } from './components/KitchenCatalogueSection';
 import {
   createFloorPlanThumbnail,
   loadSharedLayoutFromFirestore,
@@ -50,6 +53,7 @@ export default function App() {
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [studioPortalOpen, setStudioPortalOpen] = useState(false);
   const [materialCompareOpen, setMaterialCompareOpen] = useState(false);
+  const [pdfCatalogueOpen, setPdfCatalogueOpen] = useState(false);
   const [callbackSubject, setCallbackSubject] = useState<string | null>(null);
   const [vrTourState, setVrTourState] = useState<{
     open: boolean;
@@ -61,6 +65,7 @@ export default function App() {
   const floorPlanUrlRef = useRef<string | null>(null);
   const floorPlanUploadSeqRef = useRef(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
   const s = APP_STRINGS[language];
 
   const [estimateItems, setEstimateItems] = useState<EstimateLineItem[]>(() => {
@@ -145,6 +150,12 @@ export default function App() {
     const timer = window.setTimeout(() => setToastMessage(null), 3500);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
+
+  useEffect(() => {
+    const onQuota = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuota);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -397,7 +408,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-charcoal pb-14 md:pb-0">
+    <div className="min-h-screen overflow-x-clip bg-white text-charcoal pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      {gmpQuotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
       <HeaderAndDrawer
         language={language}
         brandFilter={brandFilter}
@@ -413,6 +440,7 @@ export default function App() {
         }
         onOpenVrShowroom={() => setVrTourState({ open: true, zone: 'overview' })}
         onOpenStudioPortal={() => setStudioPortalOpen(true)}
+        onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
       />
 
       <main>
@@ -494,6 +522,7 @@ export default function App() {
             <CatalogBrochureAndFactory
               language={language}
               onDownloadCatalog={handleDownloadCatalog}
+              onOpenPdfCatalogue={() => setPdfCatalogueOpen(true)}
               onOpenCallbackModal={(subject) =>
                 setCallbackSubject(subject || 'Request Sample Box')
               }
@@ -502,16 +531,43 @@ export default function App() {
           </>
         )}
 
+        <KitchenCatalogueSection
+          language={language}
+          pdfModalOpen={pdfCatalogueOpen}
+          onOpenPdfModal={() => setPdfCatalogueOpen(true)}
+          onClosePdfModal={() => setPdfCatalogueOpen(false)}
+          onOpenCallbackModal={(subject) =>
+            setCallbackSubject(subject || 'Kitchen Catalogue Inquiry')
+          }
+          onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
+          onShowToast={showToast}
+        />
+
         <RoomLayoutVisualizer
           language={language}
           uploadedFloorPlan={uploadedFloorPlan}
           externalLayout={externalLayout}
           onUploadFloorPlan={handleUploadFloorPlan}
           onClearFloorPlan={handleClearFloorPlan}
-          onSharedLayoutCreated={(id) => setSharedLayoutId(id)}
+          onSharedLayoutCreated={(id) => {
+            setSharedLayoutId(id);
+            if (!id && window.location.search.includes('layout=')) {
+              const url = new URL(window.location.href);
+              url.searchParams.delete('layout');
+              window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+            }
+          }}
           onShowToast={showToast}
           onSendLayoutToEstimate={handleSendLayoutToEstimate}
           onRequestCncQuote={(subject) => setCallbackSubject(subject)}
+        />
+
+        <RecentProjectSamplesSection
+          language={language}
+          onOpenCallbackModal={(subject) =>
+            setCallbackSubject(subject || 'Schedule Site Measurement')
+          }
+          onShowToast={showToast}
         />
 
         <CaseStudiesAndProof
@@ -519,6 +575,8 @@ export default function App() {
           onOpenCallbackModal={(subject) => setCallbackSubject(subject)}
           onLaunchVrZone={(zone) => setVrTourState({ open: true, zone })}
         />
+
+        <GoogleReviewsSection language={language} />
 
         <ShowroomAndContact
           language={language}
@@ -538,18 +596,18 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Action Bar (well within 15% mobile sticky cap) */}
-      <div className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-borderlight px-3 py-2 flex items-center gap-2">
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-white/95 backdrop-blur-sm border-t border-borderlight px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-2 shadow-[0_-4px_16px_rgba(28,27,25,0.06)]">
         <button
           type="button"
           onClick={() => setCallbackSubject('Schedule Site Measurement')}
-          className="flex-1 py-2 bg-bronze text-white text-xs font-semibold rounded-[2px] whitespace-nowrap cursor-pointer"
+          className="flex-1 min-h-[40px] py-2 bg-bronze text-white text-xs font-semibold rounded-[2px] whitespace-nowrap cursor-pointer"
         >
           {s.bookSiteVisit}
         </button>
         <button
           type="button"
           onClick={() => setEstimateOpen(true)}
-          className={`px-3.5 py-2 bg-charcoal text-white text-xs font-medium rounded-[2px] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all duration-300 ${
+          className={`min-h-[40px] px-3.5 py-2 bg-charcoal text-white text-xs font-medium rounded-[2px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-all duration-300 ${
             mobileBadgePulsing ? 'estimate-badge-pulse ring-1 ring-bronze' : ''
           }`}
         >
@@ -644,7 +702,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-4 py-2.5 rounded-[2px] text-xs sm:text-sm font-medium shadow-lg border border-bronze/40 max-w-[90vw] text-center"
+          className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-4 py-2.5 rounded-[2px] text-xs sm:text-sm font-medium shadow-lg border border-bronze/40 max-w-[92vw] text-center"
         >
           {toastMessage}
         </div>

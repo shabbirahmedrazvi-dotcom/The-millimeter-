@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, MessageCircle, ShieldCheck } from 'lucide-react';
 import { RazviLogo } from './BrandLogos';
 import { CatalogItem, LanguageCode } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
+import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
 
 interface RazviTurnkeyPageProps {
   language: LanguageCode;
@@ -196,7 +197,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -204,7 +205,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                       `Razvi Turnkey Consultation — ${propertyType} (${tier})`
                     )
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-charcoal hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-charcoal hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>{s.turnkeyCta}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -212,7 +213,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                 <button
                   type="button"
                   onClick={onSwitchToMillimeter}
-                  className="px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors text-center cursor-pointer"
                 >
                   Need Standalone CNC Cabinets? Visit the Millimeter
                 </button>
@@ -421,17 +422,32 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                onOpenCallbackModal(
-                  `Lock Turnkey Quote: ${propertyType} ${tier} (₹${estimate.minLakhs}L–₹${estimate.maxLakhs}L)`
-                )
-              }
-              className="w-full py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
-            >
-              Book Design Audit &amp; Itemized BOQ
-            </button>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenCallbackModal(
+                    `Lock Turnkey Quote: ${propertyType} ${tier} (₹${estimate.minLakhs}L–₹${estimate.maxLakhs}L)`
+                  )
+                }
+                className="w-full py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+              >
+                Book Design Audit &amp; Itemized BOQ
+              </button>
+              <a
+                href={buildWhatsAppQuoteUrl({
+                  scope: `Razvi Turnkey Estimate — ${propertyType} (${tier})`,
+                  totalSqFt: estimate.baseSqFt,
+                  details: `Indicative Budget ₹${estimate.minLakhs}L – ₹${estimate.maxLakhs}L · Handover: ${estimate.days} Days · Selected Scopes: ${selectedScopes.join(', ')}`,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 bg-[#1F6E43] hover:bg-[#185735] text-white text-xs font-semibold rounded-[2px] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Share via WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -483,7 +499,33 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
           </h2>
         </div>
 
-        <div className="overflow-x-auto border border-borderlight rounded-[3px]">
+        {/* Mobile stacked comparison cards */}
+        <div className="md:hidden space-y-3">
+          {COMPARISON_ROWS.map((row) => (
+            <div
+              key={row.criterion}
+              className="border border-borderlight rounded-[3px] bg-white p-4 space-y-2.5"
+            >
+              <div className="text-sm font-bold text-charcoal">{row.criterion}</div>
+              <div className="p-2.5 bg-strip rounded-[2px] flex items-start gap-2 text-xs text-charcoal/90">
+                <CheckCircle2 className="w-4 h-4 text-bronze-dark shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold block text-charcoal mb-0.5">
+                    Razvi Interior × the Millimeter
+                  </span>
+                  {row.razvi}
+                </div>
+              </div>
+              <div className="px-2.5 text-xs text-charcoal/60">
+                <span className="font-medium text-charcoal/75">Local Contractors: </span>
+                {row.local}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop comparison table */}
+        <div className="hidden md:block overflow-x-auto border border-borderlight rounded-[3px]">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="bg-strip border-b border-borderlight">
@@ -535,7 +577,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {items.map((item) => {
             const isShortlisted = shortlistedIds.includes(item.id);
             return (

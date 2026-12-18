@@ -85,19 +85,19 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 <p className="text-xs sm:text-[13px] tracking-wide text-bronze font-medium mb-3">
                   {copy.heroKicker}
                 </p>
-                <h1 className="text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-white mb-5">
+                <h1 className="text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-white mb-5">
                   {copy.heroTitle}
                 </h1>
-                <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl mb-8">
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl mb-7 sm:mb-8">
                   {copy.heroSubtitle}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenCallbackModal('Schedule Site Measurement')}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{copy.primaryCta}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -105,14 +105,14 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenVrShowroom('overview')}
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 hover:border-bronze text-white text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-white/25 hover:border-bronze text-white text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Compass className="w-4 h-4 text-bronze" />
                   <span>{s.heroVrBtn}</span>
                 </button>
                 <a
                   href="#catalog"
-                  className="inline-flex items-center gap-2 px-4 py-3 text-white/85 hover:text-bronze text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 sm:py-3 text-white/85 hover:text-bronze text-sm font-medium transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>{copy.secondaryCta}</span>
                 </a>
@@ -175,7 +175,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 handover timeline.
               </p>
             </div>
-            <div className="flex items-center justify-between pt-3 border-t border-borderlight gap-4">
+            <div className="flex flex-wrap items-center justify-between pt-3 border-t border-borderlight gap-3">
               <span className="text-xs font-mono text-charcoal/75 tabular-nums">
                 Starting ₹1,100 / sq.ft · Turnkey
               </span>
@@ -205,7 +205,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 edge sealing.
               </p>
             </div>
-            <div className="flex items-center justify-between pt-3 border-t border-white/15 gap-4">
+            <div className="flex flex-wrap items-center justify-between pt-3 border-t border-white/15 gap-3">
               <span className="text-xs font-mono text-bronze tabular-nums">
                 Starting ₹1,100 / sq.ft · CNC OEM
               </span>
@@ -253,8 +253,8 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
           </div>
 
           {/* Brand Segmented Control + Inline Search */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center bg-white border border-borderlight rounded-[2px] p-0.5">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="inline-flex items-center bg-white border border-borderlight rounded-[2px] p-0.5 max-w-full overflow-x-auto no-scrollbar">
               {(['all', 'Razvi Interior', 'the Millimeter'] as BrandFilter[]).map(
                 (brand) => {
                   const isActive = brandFilter === brand;
@@ -263,7 +263,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                       key={brand}
                       type="button"
                       onClick={() => onBrandChange(brand)}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-[1px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1.5 text-xs font-medium rounded-[1px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? 'bg-bronze text-white'
                           : 'text-charcoal/70 hover:text-charcoal'
@@ -276,7 +276,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
               )}
             </div>
 
-            <div className="relative flex-1 sm:flex-initial min-w-[210px]">
+            <div className="relative w-full sm:w-auto sm:flex-initial sm:min-w-[210px]">
               <Search className="w-3.5 h-3.5 text-charcoal/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -284,7 +284,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Filter systems or hardware..."
                 aria-label="Filter catalog items"
-                className="w-full bg-white border border-borderlight rounded-[2px] pl-8 pr-3 py-1.5 text-xs text-charcoal focus:outline-none focus:border-bronze"
+                className="w-full bg-white border border-borderlight rounded-[2px] pl-8 pr-3 py-2 sm:py-1.5 text-xs text-charcoal focus:outline-none focus:border-bronze"
               />
             </div>
 

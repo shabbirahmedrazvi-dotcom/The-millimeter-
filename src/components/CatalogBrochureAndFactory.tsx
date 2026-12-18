@@ -1,11 +1,16 @@
 import React from 'react';
-import { Download, Layers, Scale } from 'lucide-react';
+import { BookOpen, Download, Layers, Scale } from 'lucide-react';
 import { COPY_BY_LANG, LanguageCode } from '../data/catalogData';
+import {
+  KITCHEN_CATALOGUE_PDF_FILENAME,
+  KITCHEN_CATALOGUE_PDF_URL,
+} from '../data/kitchenCatalogueData';
 import { MillimeterLogo, RazviLogo } from './BrandLogos';
 
 interface CatalogBrochureAndFactoryProps {
   language: LanguageCode;
   onDownloadCatalog: () => void;
+  onOpenPdfCatalogue: () => void;
   onOpenCallbackModal: (presetSubject?: string) => void;
   onOpenMaterialCompare: () => void;
 }
@@ -29,14 +34,20 @@ const MANUFACTURING_STAGES = [
     index: '03.',
     title: 'Factory Dry-Fit QC & 45-Day Installation',
     detail:
-      'Modules undergo hardware alignment checks at our Peenya floor before flat-pack dispatch and silent white-glove assembly on site.',
+      'Modules undergo hardware alignment checks at our HSR Layout CNC floor before flat-pack dispatch and silent white-glove assembly on site.',
     proof: '45-day contractual handover',
   },
 ];
 
 export const CatalogBrochureAndFactory: React.FC<
   CatalogBrochureAndFactoryProps
-> = ({ language, onDownloadCatalog, onOpenCallbackModal, onOpenMaterialCompare }) => {
+> = ({
+  language,
+  onDownloadCatalog,
+  onOpenPdfCatalogue,
+  onOpenCallbackModal,
+  onOpenMaterialCompare,
+}) => {
   const copy = COPY_BY_LANG[language];
 
   return (
@@ -64,7 +75,7 @@ export const CatalogBrochureAndFactory: React.FC<
                     key={stage.index}
                     className={i === 0 ? '' : 'pt-6'}
                   >
-                    <div className="flex items-baseline justify-between gap-4 mb-1.5">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 mb-1.5">
                       <h3 className="text-base sm:text-lg font-semibold text-charcoal">
                         <span className="font-mono text-bronze-dark mr-2">
                           {stage.index}
@@ -125,32 +136,48 @@ export const CatalogBrochureAndFactory: React.FC<
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-bronze-dark">
-                Technical Dossier &amp; Rate Card
+                Technical Dossier &amp; Kitchens Catalogue
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-charcoal max-w-xl">
                 {copy.brochureHeading}
               </h2>
               <p className="text-sm sm:text-base text-charcoal/75 leading-relaxed max-w-xl">
-                Includes standard carcass cross-sections, IS 710 vs. HDHMR moisture
-                benchmarks, Blum Legrabox load charts, and transparent per-square-foot
-                factory pricing for kitchens, wardrobes, and whole-house interiors.
+                Includes the complete 17-page Razvi Interior Kitchens Catalogue (Modern,
+                Pre-Fab &amp; SS 304 Steel kitchens, 5 layouts, 17 kits &amp; 58 shutter shades),
+                plus IS 710 vs. HDHMR benchmarks and transparent starting rates below ₹1,200/sq.ft.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={onOpenPdfCatalogue}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-charcoal hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 text-bronze" />
+                  <span>Read Kitchens Catalogue (PDF)</span>
+                </button>
+                <a
+                  href={KITCHEN_CATALOGUE_PDF_URL}
+                  download={KITCHEN_CATALOGUE_PDF_FILENAME}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white border border-charcoal text-charcoal hover:bg-strip text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 text-bronze-dark" />
+                  <span>Download Kitchens PDF</span>
+                </a>
                 <button
                   type="button"
                   onClick={onDownloadCatalog}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-charcoal hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download 2026 Spec Index</span>
+                  <span>Download Spec Index (.txt)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     onOpenCallbackModal('Request Physical Laminate & Core Sample Box')
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-charcoal text-charcoal hover:bg-strip text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Layers className="w-4 h-4" />
                   <span>Request Sample Box</span>
@@ -158,7 +185,7 @@ export const CatalogBrochureAndFactory: React.FC<
                 <button
                   type="button"
                   onClick={onOpenMaterialCompare}
-                  className="inline-flex items-center gap-2 px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-white border border-borderlight hover:border-charcoal text-charcoal text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Scale className="w-4 h-4 text-bronze-dark" />
                   <span>Compare IS 710 vs HDHMR</span>
@@ -166,9 +193,14 @@ export const CatalogBrochureAndFactory: React.FC<
               </div>
             </div>
 
-            {/* Tilted 3D Brochure Mockup */}
-            <div className="lg:col-span-5 flex justify-center py-4">
-              <div className="brochure-card w-full max-w-[320px] aspect-[3/4] bg-[#1C1B19] text-white rounded-[3px] p-6 flex flex-col justify-between border border-white/10">
+            {/* Tilted 3D Brochure Mockup (clickable to open 17-Page PDF) */}
+            <div className="lg:col-span-5 flex justify-center py-4 px-3 sm:px-0">
+              <button
+                type="button"
+                onClick={onOpenPdfCatalogue}
+                aria-label="Open 17-Page Razvi Interior Kitchens Catalogue PDF"
+                className="brochure-card w-full max-w-[320px] aspect-[3/4] bg-[#1C1B19] text-white rounded-[3px] p-6 flex flex-col justify-between border border-white/10 text-left cursor-pointer"
+              >
                 <div className="space-y-4">
                   <div className="bg-white rounded-[2px] px-2.5 py-1 inline-block">
                     <RazviLogo className="h-6 w-auto" idSuffix="brochure" />
@@ -182,16 +214,16 @@ export const CatalogBrochureAndFactory: React.FC<
 
                 <div className="border-t border-white/15 pt-5 space-y-2">
                   <div className="font-mono text-[11px] text-bronze tracking-wider uppercase">
-                    Edition 2026 · Architectural Spec
+                    17-Page Kitchens Catalogue · Tap to Read
                   </div>
                   <div className="text-xl font-bold leading-snug">
-                    Whole-House Customization &amp; CNC Modular Systems
+                    Modern, Pre-Fab &amp; SS 304 Steel Kitchens
                   </div>
                   <div className="text-xs text-white/65 font-mono tabular-nums pt-1">
-                    IS 710 BWP · HDHMR · 0.8 mm PUR
+                    58 PU / MDF / Marine Finishes · 17 Kits
                   </div>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
         </div>

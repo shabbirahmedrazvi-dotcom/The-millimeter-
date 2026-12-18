@@ -4,6 +4,8 @@ export interface AppStrings {
   navDualHome: string;
   navRazviTurnkey: string;
   navMillimeterCnc: string;
+  navProjectSamples: string;
+  navGoogleReviews: string;
   nav2dPlanner: string;
   navVrTour: string;
   navShowroom: string;
@@ -44,6 +46,8 @@ export const APP_STRINGS: Record<LanguageCode, AppStrings> = {
     navDualHome: 'Dual Home',
     navRazviTurnkey: 'Razvi Turnkey',
     navMillimeterCnc: 'the Millimeter CNC',
+    navProjectSamples: 'Project Samples',
+    navGoogleReviews: 'Google Reviews',
     nav2dPlanner: '2D Planner',
     navVrTour: '360° VR Tour',
     navShowroom: 'Showroom',
@@ -84,6 +88,8 @@ export const APP_STRINGS: Record<LanguageCode, AppStrings> = {
     navDualHome: 'ಡ್ಯುಯಲ್ ಹೋಮ್',
     navRazviTurnkey: 'ರಜ್ವಿ ಟರ್ನ್‌ಕೀ',
     navMillimeterCnc: 'ದಿ ಮಿಲಿಮೀಟರ್ CNC',
+    navProjectSamples: 'ಪ್ರಾಜೆಕ್ಟ್ ಸ್ಯಾಂಪಲ್',
+    navGoogleReviews: 'Google ವಿಮರ್ಶೆಗಳು',
     nav2dPlanner: '2D ಪ್ಲಾನರ್',
     navVrTour: '360° VR ಟೂರ್',
     navShowroom: 'ಶೋರೂಮ್',
@@ -124,6 +130,8 @@ export const APP_STRINGS: Record<LanguageCode, AppStrings> = {
     navDualHome: 'डुअल होम',
     navRazviTurnkey: 'रज़वी टर्नकी',
     navMillimeterCnc: 'द मिलीमीटर CNC',
+    navProjectSamples: 'प्रोजेक्ट सैंपल्स',
+    navGoogleReviews: 'Google रिव्यू',
     nav2dPlanner: '2D प्लानर',
     navVrTour: '360° VR टूर',
     navShowroom: 'शोरूम',

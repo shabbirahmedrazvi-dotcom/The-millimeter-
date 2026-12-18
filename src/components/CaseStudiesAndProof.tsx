@@ -113,7 +113,7 @@ export const CaseStudiesAndProof: React.FC<CaseStudiesAndProofProps> = ({
             <p className="text-sm text-charcoal/70">{s.caseSubheading}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {CASE_STUDIES.map((cs) => (
               <article
                 key={cs.id}

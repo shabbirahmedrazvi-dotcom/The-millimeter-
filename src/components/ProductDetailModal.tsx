@@ -48,7 +48,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       aria-modal="true"
       aria-label={`${item.name} Specifications`}
     >
-      <div className="bg-white border border-borderlight rounded-[3px] max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="bg-white border border-borderlight rounded-[3px] max-w-4xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl">
         <div className="sticky top-0 z-10 bg-white border-b border-borderlight px-5 py-3.5 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="text-xs text-bronze-dark font-medium truncate">

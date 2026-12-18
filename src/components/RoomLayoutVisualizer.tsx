@@ -7,6 +7,7 @@ import {
   FileSpreadsheet,
   FileText,
   Grid,
+  MessageCircle,
   Move,
   Plus,
   RotateCw,
@@ -25,6 +26,7 @@ import {
   SharedLayoutRecord,
 } from '../services/studioDb';
 import {
+  buildWhatsAppQuoteUrl,
   computeCutListStats,
   downloadCutListCsv,
   downloadPdfBoq,
@@ -495,7 +497,7 @@ interface RoomLayoutVisualizerProps {
   externalLayout: SharedLayoutRecord | null;
   onUploadFloorPlan: (file: File) => void;
   onClearFloorPlan: () => void;
-  onSharedLayoutCreated: (layoutId: string) => void;
+  onSharedLayoutCreated: (layoutId: string | null) => void;
   onShowToast: (msg: string) => void;
   onSendLayoutToEstimate: (summary: {
     roomName: string;
@@ -596,6 +598,10 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
     setRoomDepthMm(next.depthMm);
     setModules(next.initialModules.map((m) => ({ ...m, uid: createUid() })));
     setSelectedUid(null);
+    setSharedUrl(null);
+    setCalibrating(false);
+    setCalPoints([]);
+    onSharedLayoutCreated(null);
   };
 
   const getEffectiveFootprint = (mod: Pick<PlacedModule, 'widthMm' | 'depthMm' | 'rotation'>) => {
@@ -923,7 +929,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 max-h-[430px] overflow-y-auto pr-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[360px] lg:max-h-[430px] overflow-y-auto pr-0.5">
                 {CABINET_PALETTE.map((item) => (
                   <div
                     key={item.typeId}
@@ -951,7 +957,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                       type="button"
                       onClick={() => handleAddTemplateAt(item)}
                       aria-label={`Add ${item.label} to room`}
-                      className="p-1.5 bg-white border border-borderlight hover:border-charcoal text-charcoal rounded-[2px] shrink-0 cursor-pointer"
+                      className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center bg-white border border-borderlight hover:border-charcoal text-charcoal rounded-[2px] shrink-0 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -1052,6 +1058,10 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                   onClick={() => {
                     setModules([]);
                     setSelectedUid(null);
+                    setSharedUrl(null);
+                    setCalibrating(false);
+                    setCalPoints([]);
+                    onSharedLayoutCreated(null);
                   }}
                   className="px-2.5 py-1 bg-white border border-borderlight hover:border-red-600 hover:text-red-700 text-[11px] font-medium rounded-[2px] cursor-pointer"
                 >
@@ -1063,19 +1073,38 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
             {/* Shareable Cross-Device URL Bar */}
             {sharedUrl && (
               <div className="px-4 py-2 border-b border-borderlight bg-strip flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-mono text-[11px] text-charcoal truncate max-w-[72%]">
+                <span className="font-mono text-[11px] text-charcoal truncate max-w-[60%]">
                   Share link: {sharedUrl}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(sharedUrl);
-                    onShowToast('Copied layout URL to clipboard.');
-                  }}
-                  className="px-2.5 py-1 bg-charcoal text-white text-[11px] font-semibold rounded-[2px] cursor-pointer"
-                >
-                  Copy Link
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(sharedUrl);
+                      onShowToast('Copied layout URL to clipboard.');
+                    }}
+                    className="px-2.5 py-1 bg-charcoal text-white text-[11px] font-semibold rounded-[2px] cursor-pointer whitespace-nowrap"
+                  >
+                    Copy Link
+                  </button>
+                  <a
+                    href={buildWhatsAppQuoteUrl({
+                      scope: `2D Floor Plan Layout — ${activePreset.name}`,
+                      dimensions: `${roomWidthMm} x ${roomDepthMm} mm`,
+                      modulesCount: modules.length,
+                      totalSqFt: layoutStats.totalSqFt,
+                      indicativeTotal: layoutStats.indicativeAmount,
+                      floorPlanName: uploadedFloorPlan?.name,
+                      sharedLayoutUrl: sharedUrl,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#1F6E43] hover:bg-[#185735] text-white text-[11px] font-semibold rounded-[2px] whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-3 h-3" />
+                    <span>Share via WhatsApp</span>
+                  </a>
+                </div>
               </div>
             )}
 
@@ -1182,7 +1211,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
             )}
 
             {/* Interactive SVG CAD Floorplan */}
-            <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] bg-[#FAF9F6] select-none touch-none">
+            <div className="relative flex-1 min-h-[280px] sm:min-h-[420px] bg-[#FAF9F6] select-none touch-none">
               <svg
                 ref={svgRef}
                 viewBox={viewBox}
@@ -1431,13 +1460,13 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 )}
               </svg>
 
-              {/* Selected Module Floating Quick Controls */}
+              {/* Selected Module Quick Controls (Docked cleanly below canvas on phones, floating on sm+) */}
               {selectedModule && (
-                <div className="absolute bottom-3 inset-x-3 bg-charcoal/95 text-white rounded-[2px] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-lg border border-white/10">
+                <div className="sm:absolute sm:bottom-3 sm:inset-x-3 bg-charcoal/95 text-white sm:rounded-[2px] px-3 py-2.5 sm:py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-lg border-t sm:border border-white/10">
                   <div className="flex items-center gap-2 min-w-0">
                     <Move className="w-3.5 h-3.5 text-bronze shrink-0" />
                     <span className="font-semibold truncate">{selectedModule.label}</span>
-                    <span className="font-mono text-[11px] text-white/70 tabular-nums">
+                    <span className="font-mono text-[11px] text-white/70 tabular-nums shrink-0">
                       {selectedModule.widthMm}×{selectedModule.depthMm} mm
                     </span>
                   </div>
@@ -1446,7 +1475,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     <button
                       type="button"
                       onClick={() => adjustSelectedSize(-100, 0)}
-                      className="px-2 py-1 bg-white/10 hover:bg-white/20 rounded-[2px] font-mono text-[11px] cursor-pointer"
+                      className="min-h-[32px] px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-[2px] font-mono text-[11px] cursor-pointer"
                       title="Decrease width by 100 mm"
                     >
                       -W
@@ -1454,7 +1483,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     <button
                       type="button"
                       onClick={() => adjustSelectedSize(100, 0)}
-                      className="px-2 py-1 bg-white/10 hover:bg-white/20 rounded-[2px] font-mono text-[11px] cursor-pointer"
+                      className="min-h-[32px] px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-[2px] font-mono text-[11px] cursor-pointer"
                       title="Increase width by 100 mm"
                     >
                       +W
@@ -1463,7 +1492,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                       type="button"
                       onClick={rotateSelected}
                       aria-label="Rotate module 90 degrees"
-                      className="p-1.5 bg-white/10 hover:bg-bronze rounded-[2px] cursor-pointer"
+                      className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center bg-white/10 hover:bg-bronze rounded-[2px] cursor-pointer"
                       title="Rotate 90°"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
@@ -1472,7 +1501,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                       type="button"
                       onClick={duplicateSelected}
                       aria-label="Duplicate module"
-                      className="p-1.5 bg-white/10 hover:bg-bronze rounded-[2px] cursor-pointer"
+                      className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center bg-white/10 hover:bg-bronze rounded-[2px] cursor-pointer"
                       title="Duplicate"
                     >
                       <Copy className="w-3.5 h-3.5" />
@@ -1481,7 +1510,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                       type="button"
                       onClick={deleteSelected}
                       aria-label="Delete selected module"
-                      className="p-1.5 bg-white/10 hover:bg-red-700 rounded-[2px] cursor-pointer"
+                      className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center bg-white/10 hover:bg-red-700 rounded-[2px] cursor-pointer"
                       title="Delete"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1493,9 +1522,9 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
 
             {/* Room Dimension Adjustment Footer */}
             {presetId !== 'whole-house' && (
-              <div className="px-4 py-2.5 border-t border-borderlight bg-white flex flex-wrap items-center gap-4 text-xs">
-                <label className="flex items-center gap-2">
-                  <span className="text-charcoal/70">Room Width:</span>
+              <div className="px-4 py-2.5 border-t border-borderlight bg-white flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 text-xs">
+                <label className="flex items-center gap-2 flex-1 sm:flex-initial">
+                  <span className="text-charcoal/70 whitespace-nowrap">Room Width:</span>
                   <input
                     type="range"
                     min={2400}
@@ -1503,15 +1532,15 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     step={200}
                     value={roomWidthMm}
                     onChange={(e) => setRoomWidthMm(Number(e.target.value))}
-                    className="w-24 accent-[#B58C52] cursor-pointer"
+                    className="flex-1 sm:w-24 accent-[#B58C52] cursor-pointer"
                   />
-                  <span className="font-mono tabular-nums text-charcoal">
+                  <span className="font-mono tabular-nums text-charcoal whitespace-nowrap">
                     {formatDimension(roomWidthMm, unit)}
                   </span>
                 </label>
 
-                <label className="flex items-center gap-2">
-                  <span className="text-charcoal/70">Room Depth:</span>
+                <label className="flex items-center gap-2 flex-1 sm:flex-initial">
+                  <span className="text-charcoal/70 whitespace-nowrap">Room Depth:</span>
                   <input
                     type="range"
                     min={2200}
@@ -1519,9 +1548,9 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     step={200}
                     value={roomDepthMm}
                     onChange={(e) => setRoomDepthMm(Number(e.target.value))}
-                    className="w-24 accent-[#B58C52] cursor-pointer"
+                    className="flex-1 sm:w-24 accent-[#B58C52] cursor-pointer"
                   />
-                  <span className="font-mono tabular-nums text-charcoal">
+                  <span className="font-mono tabular-nums text-charcoal whitespace-nowrap">
                     {formatDimension(roomDepthMm, unit)}
                   </span>
                 </label>
@@ -1530,7 +1559,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
           </div>
 
           {/* Right: Live Layout Inspector & Export Summary */}
-          <aside className="lg:col-span-3 bg-white border border-borderlight rounded-[3px] p-4 flex flex-col justify-between gap-4">
+          <aside className="lg:col-span-3 bg-white border border-borderlight rounded-[3px] p-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="border-b border-borderlight pb-2.5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal">
@@ -1655,6 +1684,28 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <Send className="w-3.5 h-3.5" />
                 <span>Request Site Visit for Layout</span>
               </button>
+
+              <a
+                href={buildWhatsAppQuoteUrl({
+                  scope: `2D Floor Plan Layout — ${activePreset.name}`,
+                  dimensions: `${roomWidthMm} x ${roomDepthMm} mm`,
+                  modulesCount: modules.length,
+                  totalSqFt: layoutStats.totalSqFt,
+                  indicativeTotal: layoutStats.indicativeAmount,
+                  details: modules
+                    .slice(0, 8)
+                    .map((m) => `${m.shortLabel} (${m.widthMm}x${m.depthMm}mm)`)
+                    .join(', '),
+                  floorPlanName: uploadedFloorPlan?.name,
+                  sharedLayoutUrl: sharedUrl || undefined,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 bg-[#1F6E43] hover:bg-[#185735] text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Share via WhatsApp</span>
+              </a>
 
               <div className="grid grid-cols-2 gap-1.5">
                 <button

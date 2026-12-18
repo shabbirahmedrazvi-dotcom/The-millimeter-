@@ -278,7 +278,7 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
       aria-modal="true"
       aria-label="Core Substrate Comparison Modal"
     >
-      <div className="bg-white border border-borderlight rounded-[3px] max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-white border border-borderlight rounded-[3px] max-w-6xl w-full max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
         {/* Top Modal Header */}
         <div className="bg-charcoal text-white px-5 sm:px-7 py-4 flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0">
@@ -338,8 +338,91 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
             <span>{activeZone.recommendation}</span>
           </div>
 
-          {/* Side-by-Side Comparison Matrix */}
-          <div className="overflow-x-auto">
+          {/* Mobile & Tablet Stacked Comparison Cards (No horizontal scroll required) */}
+          <div className="lg:hidden space-y-4">
+            {MATERIALS.map((mat) => {
+              const isHighlighted =
+                zoneFocus !== 'all' && mat.recommendedZones.includes(zoneFocus);
+              return (
+                <article
+                  key={mat.id}
+                  className={`border rounded-[3px] p-4 space-y-4 bg-white ${
+                    isHighlighted ? 'border-bronze ring-1 ring-bronze/60' : 'border-borderlight'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-borderlight">
+                    <div className="space-y-1 min-w-0">
+                      <div className="text-[11px] font-medium text-bronze-dark">
+                        {mat.studioRole}
+                      </div>
+                      <h3 className="text-base font-bold text-charcoal leading-snug">
+                        {mat.name}
+                      </h3>
+                      <div className="text-[11px] text-charcoal/60">{mat.standard}</div>
+                    </div>
+                    <div className="flex flex-col items-end gap-1.5 shrink-0">
+                      <CoreCrossSectionThumb id={mat.id} />
+                      <span className="font-mono text-xs font-semibold text-charcoal tabular-nums">
+                        {mat.indicativeRange}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    {rows.map((row) => {
+                      const cell = row.renderCell(mat);
+                      const barColor =
+                        cell.rating >= 90
+                          ? 'bg-bronze-dark'
+                          : cell.rating >= 70
+                          ? 'bg-charcoal'
+                          : 'bg-charcoal/35';
+                      return (
+                        <div key={row.key} className="space-y-1.5 bg-strip/60 p-3 rounded-[2px]">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-semibold text-charcoal">{row.label}</span>
+                            <span className="font-mono text-[11px] text-charcoal/75 tabular-nums">
+                              {cell.rating}/100
+                            </span>
+                          </div>
+                          <div className="text-xs font-medium text-bronze-dark">
+                            {cell.summary}
+                          </div>
+                          <div className="h-1.5 w-full bg-white rounded-[1px] overflow-hidden border border-borderlight/50">
+                            <div
+                              className={`h-full ${barColor}`}
+                              style={{ width: `${cell.rating}%` }}
+                            />
+                          </div>
+                          <p className="text-xs text-charcoal/70 leading-relaxed">
+                            {cell.detail}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                    <div className="border border-borderlight rounded-[2px] p-2.5">
+                      <div className="text-[11px] text-charcoal/55 font-medium">Density &amp; Core</div>
+                      <div className="font-mono text-charcoal/85 mt-0.5">{mat.density}</div>
+                    </div>
+                    <div className="border border-borderlight rounded-[2px] p-2.5">
+                      <div className="text-[11px] text-charcoal/55 font-medium">CNC &amp; Edge Sealing</div>
+                      <div className="text-charcoal/80 mt-0.5">{mat.cncEdgeFinish}</div>
+                    </div>
+                  </div>
+                  <div className="text-xs text-charcoal/75 leading-relaxed">
+                    <span className="font-semibold text-charcoal">Recommended Zones: </span>
+                    {mat.bestFor}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Desktop Side-by-Side Comparison Matrix */}
+          <div className="hidden lg:block overflow-x-auto">
             <div className="min-w-[780px] border border-borderlight rounded-[3px] divide-y divide-borderlight bg-white">
               {/* Material Column Headers */}
               <div className="grid grid-cols-12 bg-strip">
@@ -483,18 +566,18 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
         </div>
 
         {/* Sticky Footer Actions */}
-        <div className="border-t border-borderlight bg-strip px-5 sm:px-7 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div className="border-t border-borderlight bg-strip px-4 sm:px-7 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <span className="text-xs text-charcoal/65">
             Final substrate selection &amp; fixed BOQ pricing are finalized privately after a site visit.
           </span>
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onRequestSampleBox('Physical Core Sample Box (IS 710 BWP vs HDHMR)');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>{copy.sampleBtn}</span>
@@ -502,7 +585,7 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-charcoal text-charcoal hover:bg-white/70 text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+              className="px-4 py-2.5 sm:py-2 bg-white border border-charcoal text-charcoal hover:bg-white/70 text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
             >
               {copy.closeBtn}
             </button>

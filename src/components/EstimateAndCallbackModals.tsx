@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Download,
@@ -6,12 +6,13 @@ import {
   MessageCircle,
   Minus,
   Plus,
+  RotateCcw,
   Trash2,
   Upload,
   X,
 } from 'lucide-react';
 import { CatalogItem, UploadedFloorPlan } from '../data/catalogData';
-import { saveInquiryToFirestore } from '../services/studioDb';
+import { InquirySource, saveInquiryToFirestore } from '../services/studioDb';
 import { buildWhatsAppQuoteUrl, downloadPdfBoq } from '../utils/boqGenerator';
 
 export interface EstimateLineItem {
@@ -19,6 +20,9 @@ export interface EstimateLineItem {
   swatchIndex: number;
   areaSqFt: number;
 }
+
+const DEFAULT_CITY = 'Bangalore (HSR Layout)';
+const DEFAULT_SLOT = 'Morning (10:30 AM – 1:30 PM)';
 
 interface EstimateDrawerProps {
   isOpen: boolean;
@@ -47,17 +51,51 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
   onClearAll,
   onShowToast,
 }) => {
-  const [phone, setPhone] = useState('');
   const [clientName, setClientName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState(DEFAULT_CITY);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submittedCode, setSubmittedCode] = useState<string | null>(null);
   const [submittedSnapshot, setSubmittedSnapshot] = useState<{
+    code: string;
+    clientName: string;
+    phone: string;
+    city: string;
+    floorPlanName?: string;
     items: EstimateLineItem[];
     subtotal: number;
     totalSqFt: number;
   } | null>(null);
   const drawerPlanInputRef = useRef<HTMLInputElement | null>(null);
+
+  const resetFormFields = () => {
+    setClientName('');
+    setPhone('');
+    setCity(DEFAULT_CITY);
+    setError(null);
+  };
+
+  const resetAndClose = () => {
+    setSubmittedSnapshot(null);
+    resetFormFields();
+    onClose();
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSubmittedSnapshot(null);
+        setClientName('');
+        setPhone('');
+        setCity(DEFAULT_CITY);
+        setError(null);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -69,25 +107,37 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
 
   const handleSubmitShortlist = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (clientName.trim().length < 2) {
+    const trimmedName = clientName.trim();
+    const trimmedPhone = phone.trim();
+    if (trimmedName.length < 2) {
       setError('Enter your name to generate the factory BOQ.');
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
+    if (trimmedPhone.replace(/\D/g, '').length < 10) {
       setError('Enter a valid 10-digit phone number.');
       return;
     }
     setError(null);
     setSubmitting(true);
     const code = `BOQ-${Math.floor(10000 + Math.random() * 90000)}`;
-    const snapshot = { items: [...items], subtotal, totalSqFt };
+    const snapshot = {
+      code,
+      clientName: trimmedName,
+      phone: trimmedPhone,
+      city,
+      floorPlanName: uploadedFloorPlan?.name,
+      items: [...items],
+      subtotal,
+      totalSqFt,
+    };
 
     try {
       await saveInquiryToFirestore({
         refCode: code,
         source: 'estimate-drawer',
-        clientName: clientName.trim(),
-        phone: phone.trim(),
+        clientName: trimmedName,
+        phone: trimmedPhone,
+        city,
         scope: 'Estimate Shortlist BOQ',
         indicativeTotal: subtotal,
         totalSqFt,
@@ -100,9 +150,9 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
           .join('; '),
       });
       setSubmittedSnapshot(snapshot);
-      setSubmittedCode(code);
-      onShowToast(`Estimate ${code} saved — itemized BOQ will be shared shortly.`);
+      resetFormFields();
       onClearAll();
+      onShowToast(`Estimate ${code} saved — itemized BOQ will be shared shortly.`);
     } catch {
       setError('Unable to save estimate right now. Please try again.');
     } finally {
@@ -117,8 +167,8 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
       aria-modal="true"
       aria-label="Project Estimate Shortlist"
     >
-      <div className="bg-white w-full max-w-md h-full flex flex-col border-l border-borderlight shadow-2xl">
-        <div className="px-5 py-4 border-b border-borderlight flex items-center justify-between">
+      <div className="bg-white w-full max-w-md h-dvh flex flex-col border-l border-borderlight shadow-2xl">
+        <div className="px-5 py-4 border-b border-borderlight flex items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-bold text-charcoal">
               Project Estimate Shortlist
@@ -127,59 +177,73 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
               Indicative factory module pricing before site laser audit
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmittedCode(null);
-              onClose();
-            }}
-            aria-label="Close estimate drawer"
-            className="p-2 text-charcoal/70 hover:text-charcoal cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {items.length > 0 && !submittedSnapshot && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClearAll();
+                  resetFormFields();
+                  onShowToast('Cleared estimate shortlist.');
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-charcoal/70 hover:text-red-700 border border-borderlight rounded-[2px] cursor-pointer"
+                title="Clear all shortlisted items"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Clear</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={resetAndClose}
+              aria-label="Close estimate drawer"
+              className="p-2 text-charcoal/70 hover:text-charcoal cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          {submittedCode ? (
+          {submittedSnapshot ? (
             <div className="bg-strip border border-borderlight rounded-[3px] p-5 space-y-3">
               <div className="flex items-center gap-2 text-charcoal font-semibold">
                 <CheckCircle2 className="w-5 h-5 text-bronze-dark" />
-                <span>Factory BOQ Request Confirmed ({submittedCode})</span>
+                <span>Factory BOQ Request Confirmed ({submittedSnapshot.code})</span>
               </div>
               <p className="text-sm text-charcoal/75 leading-relaxed">
                 Your selected modules and finishes have been logged for{' '}
-                <span className="font-medium">{clientName}</span>. Our estimating
-                engineer will contact you at <span className="font-mono">{phone}</span>.
+                <span className="font-medium">{submittedSnapshot.clientName}</span> (
+                {submittedSnapshot.city}). Our estimating engineer will contact you at{' '}
+                <span className="font-mono">{submittedSnapshot.phone}</span>.
               </p>
               <div className="flex flex-wrap gap-2">
-                {submittedSnapshot && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      downloadPdfBoq({
-                        refCode: submittedCode,
-                        clientName,
-                        phone,
-                        floorPlanName: uploadedFloorPlan?.name,
-                        items: submittedSnapshot.items,
-                      });
-                      onShowToast('Downloaded PDF BOQ.');
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-charcoal text-charcoal text-xs font-semibold rounded-[2px] cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>PDF BOQ</span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadPdfBoq({
+                      refCode: submittedSnapshot.code,
+                      clientName: submittedSnapshot.clientName,
+                      phone: submittedSnapshot.phone,
+                      city: submittedSnapshot.city,
+                      floorPlanName: submittedSnapshot.floorPlanName,
+                      items: submittedSnapshot.items,
+                    });
+                    onShowToast('Downloaded PDF BOQ.');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-charcoal text-charcoal text-xs font-semibold rounded-[2px] cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>PDF BOQ</span>
+                </button>
                 <a
                   href={buildWhatsAppQuoteUrl({
-                    refCode: submittedCode,
-                    clientName,
-                    scope: 'Estimate Shortlist BOQ',
-                    totalSqFt: submittedSnapshot?.totalSqFt,
-                    indicativeTotal: submittedSnapshot?.subtotal,
-                    floorPlanName: uploadedFloorPlan?.name,
+                    refCode: submittedSnapshot.code,
+                    clientName: submittedSnapshot.clientName,
+                    scope: `Estimate Shortlist BOQ (${submittedSnapshot.city})`,
+                    totalSqFt: submittedSnapshot.totalSqFt,
+                    indicativeTotal: submittedSnapshot.subtotal,
+                    floorPlanName: submittedSnapshot.floorPlanName,
                     sharedLayoutUrl: sharedLayoutId
                       ? `${window.location.origin}${window.location.pathname}?layout=${sharedLayoutId}`
                       : undefined,
@@ -193,11 +257,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                 </a>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSubmittedCode(null);
-                    setSubmittedSnapshot(null);
-                    onClose();
-                  }}
+                  onClick={resetAndClose}
                   className="px-4 py-2 bg-charcoal text-white text-xs font-semibold rounded-[2px] cursor-pointer"
                 >
                   Return to Catalog
@@ -256,7 +316,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                         type="button"
                         onClick={() => onUpdateArea(line.item.id, -10)}
                         aria-label="Decrease area by 10 sq.ft"
-                        className="w-7 h-7 border border-borderlight rounded-[2px] flex items-center justify-center hover:border-charcoal cursor-pointer"
+                        className="w-8 h-8 border border-borderlight rounded-[2px] flex items-center justify-center hover:border-charcoal cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -267,7 +327,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                         type="button"
                         onClick={() => onUpdateArea(line.item.id, 10)}
                         aria-label="Increase area by 10 sq.ft"
-                        className="w-7 h-7 border border-borderlight rounded-[2px] flex items-center justify-center hover:border-charcoal cursor-pointer"
+                        className="w-8 h-8 border border-borderlight rounded-[2px] flex items-center justify-center hover:border-charcoal cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -283,7 +343,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
           )}
         </div>
 
-        {items.length > 0 && !submittedCode && (
+        {items.length > 0 && !submittedSnapshot && (
           <form
             onSubmit={handleSubmitShortlist}
             className="p-5 border-t border-borderlight bg-strip space-y-3"
@@ -308,13 +368,25 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                 placeholder="Your Name *"
                 className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-bronze"
               />
-              <input
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. 98000 00000 *"
-                className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-2 text-xs font-mono focus:outline-none focus:border-bronze"
-              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Phone / WhatsApp *"
+                  className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-2 text-xs font-mono focus:outline-none focus:border-bronze"
+                />
+                <select
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  aria-label="Preferred Studio Location"
+                  className="w-full bg-white border border-borderlight rounded-[2px] px-2.5 py-2 text-xs focus:outline-none focus:border-bronze cursor-pointer"
+                >
+                  <option value="Bangalore (HSR Layout)">Bangalore (HSR Layout)</option>
+                  <option value="Gulbarga (Ring Rd)">Gulbarga (Ring Rd)</option>
+                  <option value="Other Location">Other Location</option>
+                </select>
+              </div>
 
               <input
                 ref={drawerPlanInputRef}
@@ -361,31 +433,54 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
               </p>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
                   downloadPdfBoq({
                     clientName: clientName || undefined,
                     phone: phone || undefined,
+                    city,
                     floorPlanName: uploadedFloorPlan?.name,
                     items,
                   });
                   onShowToast('Downloaded PDF BOQ.');
                 }}
-                className="sm:col-span-1 py-2.5 bg-white border border-charcoal text-charcoal text-xs font-semibold rounded-[2px] hover:bg-white/70 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2.5 bg-white border border-charcoal text-charcoal text-xs font-semibold rounded-[2px] hover:bg-white/70 inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>PDF BOQ</span>
               </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="sm:col-span-2 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
+              <a
+                href={buildWhatsAppQuoteUrl({
+                  clientName: clientName.trim() || undefined,
+                  scope: `Estimate Shortlist (${items.length} ${items.length === 1 ? 'system' : 'systems'} · ${city})`,
+                  totalSqFt,
+                  indicativeTotal: subtotal,
+                  details: items
+                    .map((l) => `${l.item.name} (${l.areaSqFt} sq.ft)`)
+                    .join('; '),
+                  floorPlanName: uploadedFloorPlan?.name,
+                  sharedLayoutUrl: sharedLayoutId
+                    ? `${window.location.origin}${window.location.pathname}?layout=${sharedLayoutId}`
+                    : undefined,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 bg-[#1F6E43] hover:bg-[#185735] text-white text-xs font-semibold rounded-[2px] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                {submitting ? 'Saving BOQ...' : 'Submit Shortlist for Factory BOQ'}
-              </button>
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Share via WhatsApp</span>
+              </a>
             </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
+            >
+              {submitting ? 'Saving BOQ...' : 'Submit Shortlist for Factory BOQ'}
+            </button>
           </form>
         )}
       </div>
@@ -414,35 +509,91 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [preferredSlot, setPreferredSlot] = useState('Morning (10:30 AM – 1:30 PM)');
+  const [city, setCity] = useState(DEFAULT_CITY);
+  const [preferredSlot, setPreferredSlot] = useState(DEFAULT_SLOT);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [doneRef, setDoneRef] = useState<string | null>(null);
+  const [doneSnapshot, setDoneSnapshot] = useState<{
+    refCode: string;
+    name: string;
+    phone: string;
+    city: string;
+    preferredSlot: string;
+    subject: string;
+    floorPlanName?: string;
+  } | null>(null);
   const modalPlanInputRef = useRef<HTMLInputElement | null>(null);
+
+  const resetFields = () => {
+    setName('');
+    setPhone('');
+    setCity(DEFAULT_CITY);
+    setPreferredSlot(DEFAULT_SLOT);
+    setError(null);
+    setDoneSnapshot(null);
+  };
+
+  useEffect(() => {
+    if (subject) {
+      resetFields();
+    }
+  }, [subject]);
+
+  useEffect(() => {
+    if (!subject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        resetFields();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [subject, onClose]);
 
   if (!subject) return null;
 
+  const resolveInquirySource = (subj: string): InquirySource => {
+    const lower = subj.toLowerCase();
+    if (lower.includes('vr')) return 'vr-tour';
+    if (lower.includes('2d layout') || lower.includes('2d floor') || lower.includes('floorplan')) {
+      return '2d-planner';
+    }
+    return 'callback-modal';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2) {
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    if (trimmedName.length < 2) {
       setError('Please enter your name.');
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
+    if (trimmedPhone.replace(/\D/g, '').length < 10) {
       setError('Please enter a valid 10-digit phone number.');
       return;
     }
     setError(null);
     setSubmitting(true);
     const refCode = `CBK-${Math.floor(1000 + Math.random() * 9000)}`;
-    const isVr = subject.toLowerCase().includes('vr');
+    const snapshot = {
+      refCode,
+      name: trimmedName,
+      phone: trimmedPhone,
+      city,
+      preferredSlot,
+      subject,
+      floorPlanName: uploadedFloorPlan?.name,
+    };
 
     try {
       await saveInquiryToFirestore({
         refCode,
-        source: isVr ? 'vr-tour' : 'callback-modal',
-        clientName: name.trim(),
-        phone: phone.trim(),
+        source: resolveInquirySource(subject),
+        clientName: trimmedName,
+        phone: trimmedPhone,
+        city,
         scope: subject,
         preferredSlot,
         floorPlanName: uploadedFloorPlan?.name,
@@ -450,7 +601,11 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
         floorPlanThumb: uploadedFloorPlan?.thumbDataUrl,
         sharedLayoutId: sharedLayoutId || undefined,
       });
-      setDoneRef(refCode);
+      setName('');
+      setPhone('');
+      setCity(DEFAULT_CITY);
+      setPreferredSlot(DEFAULT_SLOT);
+      setDoneSnapshot(snapshot);
       onShowToast(`${subject} (${refCode}) confirmed — our studio coordinator will call you.`);
     } catch {
       setError('Could not save your booking right now. Please try again.');
@@ -460,8 +615,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
   };
 
   const resetAndClose = () => {
-    setDoneRef(null);
-    setError(null);
+    resetFields();
     onClose();
   };
 
@@ -472,7 +626,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
       aria-modal="true"
       aria-label={subject}
     >
-      <div className="bg-white border border-borderlight rounded-[3px] max-w-md w-full p-6 shadow-2xl">
+      <div className="bg-white border border-borderlight rounded-[3px] max-w-md w-full p-5 sm:p-6 shadow-2xl max-h-[92dvh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <div className="text-xs font-semibold text-bronze-dark uppercase tracking-wide">
@@ -490,24 +644,27 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
           </button>
         </div>
 
-        {doneRef ? (
+        {doneSnapshot ? (
           <div className="bg-strip border border-borderlight rounded-[3px] p-5 space-y-3">
             <div className="flex items-center gap-2 text-charcoal font-semibold text-sm">
               <CheckCircle2 className="w-5 h-5 text-bronze-dark" />
-              <span>Booking Confirmed ({doneRef})</span>
+              <span>Booking Confirmed ({doneSnapshot.refCode})</span>
             </div>
             <p className="text-xs text-charcoal/75 leading-relaxed">
-              We have scheduled <span className="font-semibold">{subject}</span> for{' '}
-              <span className="font-medium">{name}</span> ({preferredSlot}). Our studio
-              coordinator will confirm on <span className="font-mono">{phone}</span>.
+              We have scheduled <span className="font-semibold">{doneSnapshot.subject}</span>{' '}
+              for <span className="font-medium">{doneSnapshot.name}</span> in{' '}
+              <span className="font-medium">{doneSnapshot.city}</span> ({doneSnapshot.preferredSlot}).
+              Our studio coordinator will confirm on{' '}
+              <span className="font-mono">{doneSnapshot.phone}</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <a
                 href={buildWhatsAppQuoteUrl({
-                  refCode: doneRef,
-                  clientName: name,
-                  scope: subject,
-                  floorPlanName: uploadedFloorPlan?.name,
+                  refCode: doneSnapshot.refCode,
+                  clientName: doneSnapshot.name,
+                  scope: `${doneSnapshot.subject} (${doneSnapshot.city})`,
+                  details: `Preferred Slot: ${doneSnapshot.preferredSlot}`,
+                  floorPlanName: doneSnapshot.floorPlanName,
                   sharedLayoutUrl: sharedLayoutId
                     ? `${window.location.origin}${window.location.pathname}?layout=${sharedLayoutId}`
                     : undefined,
@@ -547,21 +704,42 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
               />
             </div>
 
-            <div>
-              <label
-                htmlFor="modal-phone"
-                className="block text-xs font-medium text-charcoal/80 mb-1"
-              >
-                Phone / WhatsApp *
-              </label>
-              <input
-                id="modal-phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. +91 98000 00000"
-                className="w-full border border-borderlight rounded-[2px] px-3 py-2 text-sm font-mono focus:outline-none focus:border-bronze"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="modal-phone"
+                  className="block text-xs font-medium text-charcoal/80 mb-1"
+                >
+                  Phone / WhatsApp *
+                </label>
+                <input
+                  id="modal-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="e.g. +91 98000 00000"
+                  className="w-full border border-borderlight rounded-[2px] px-3 py-2 text-sm font-mono focus:outline-none focus:border-bronze"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="modal-city"
+                  className="block text-xs font-medium text-charcoal/80 mb-1"
+                >
+                  Studio / City
+                </label>
+                <select
+                  id="modal-city"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full border border-borderlight rounded-[2px] px-3 py-2 text-sm bg-white focus:outline-none focus:border-bronze cursor-pointer"
+                >
+                  <option value="Bangalore (HSR Layout)">Bangalore (HSR Layout)</option>
+                  <option value="Gulbarga (Ring Rd)">Gulbarga (Ring Rd)</option>
+                  <option value="Other Location">Other Location</option>
+                </select>
+              </div>
             </div>
 
             <div>
@@ -575,7 +753,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
                 id="modal-slot"
                 value={preferredSlot}
                 onChange={(e) => setPreferredSlot(e.target.value)}
-                className="w-full border border-borderlight rounded-[2px] px-3 py-2 text-sm bg-white focus:outline-none focus:border-bronze"
+                className="w-full border border-borderlight rounded-[2px] px-3 py-2 text-sm bg-white focus:outline-none focus:border-bronze cursor-pointer"
               >
                 <option>Morning (10:30 AM – 1:30 PM)</option>
                 <option>Afternoon (2:00 PM – 5:00 PM)</option>
@@ -632,13 +810,24 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
-            >
-              {submitting ? 'Confirming...' : 'Confirm Request'}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={resetFields}
+                className="px-3.5 py-2.5 border border-borderlight hover:border-charcoal text-charcoal/75 text-xs font-medium rounded-[2px] inline-flex items-center gap-1.5 cursor-pointer"
+                title="Reset form inputs"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset</span>
+              </button>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="flex-1 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+              >
+                {submitting ? 'Confirming...' : 'Confirm Request'}
+              </button>
+            </div>
           </form>
         )}
       </div>

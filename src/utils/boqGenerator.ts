@@ -35,11 +35,11 @@ export function downloadPdfBoq(input: BoqPdfInput) {
   doc.setFontSize(17);
   doc.text('Indicative Modular BOQ & Specification Estimate', 40, 58);
 
-  doc.setFontSize(9);
+  doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(210, 205, 198);
   doc.text(
-    'Bangalore Studio & Peenya CNC Factory · Gulbarga Experience Center · +91 84312 52002 · info@themillimeter.in',
+    'HSR Layout Studio & CNC Factory (Bengaluru) · Ring Rd Experience Center (Gulbarga) · +91 84312 52002 · info@themillimeter.in',
     40,
     74
   );
@@ -243,21 +243,27 @@ export function buildWhatsAppQuoteUrl(params: {
   scope: string;
   totalSqFt?: number;
   indicativeTotal?: number;
+  modulesCount?: number;
+  dimensions?: string;
+  details?: string;
   floorPlanName?: string;
   sharedLayoutUrl?: string;
 }): string {
   const lines = [
-    `Hello Razvi Interior x the Millimeter Team,`,
+    `Hello Razvi Interior x the Millimeter Architects,`,
     params.refCode ? `Ref: ${params.refCode}` : null,
     params.clientName ? `Name: ${params.clientName}` : null,
     `Scope: ${params.scope}`,
+    params.dimensions ? `Dimensions: ${params.dimensions}` : null,
+    params.modulesCount ? `Placed Modules: ${params.modulesCount} units` : null,
     params.totalSqFt ? `Estimated Area: ${params.totalSqFt} sq.ft` : null,
     params.indicativeTotal
       ? `Indicative Budget (below Rs 1,200/sq.ft): Rs ${params.indicativeTotal.toLocaleString('en-IN')}`
       : null,
+    params.details ? `Details: ${params.details}` : null,
     params.floorPlanName ? `Floor Plan Ready: ${params.floorPlanName}` : null,
     params.sharedLayoutUrl ? `2D Shared Layout: ${params.sharedLayoutUrl}` : null,
-    `Please share site visit slots for Bangalore / Gulbarga.`,
+    `Requesting an instant architectural consultation & site visit slots (Bangalore / Gulbarga).`,
   ].filter(Boolean);
 
   return `https://wa.me/918431252002?text=${encodeURIComponent(lines.join('\n'))}`;

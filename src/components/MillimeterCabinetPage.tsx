@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Layers, Ruler, Scale, Wrench } from 'lucide-react';
+import { ArrowRight, Layers, MessageCircle, Ruler, Scale, Wrench } from 'lucide-react';
 import { MillimeterLogo } from './BrandLogos';
 import { CatalogItem, LanguageCode } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
+import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
 import { TechnicalDiagramVisual } from './CatalogGrid';
 
 interface MillimeterCabinetPageProps {
@@ -165,7 +166,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -173,7 +174,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                       .getElementById('cabinet-configurator')
                       ?.scrollIntoView({ behavior: 'smooth' })
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>{s.millimeterCta}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -181,7 +182,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                 <button
                   type="button"
                   onClick={onSwitchToRazvi}
-                  className="px-4 py-3 border border-white/25 hover:border-bronze text-white text-sm font-medium rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-4 py-3 border border-white/25 hover:border-bronze text-white text-sm font-medium rounded-[2px] transition-colors text-center cursor-pointer"
                 >
                   Need Full Turnkey Home? Visit Razvi Interior
                 </button>
@@ -198,7 +199,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 flex items-center justify-between gap-4">
                   <span className="text-xs sm:text-sm font-medium text-white/90">
-                    Peenya Industrial Floor · Indicative Below ₹1,200 / sq.ft
+                    HSR Layout CNC Floor, Bengaluru · Indicative Below ₹1,200 / sq.ft
                   </span>
                   <span className="font-mono text-xs text-bronze tabular-nums">
                     ±0.1 mm Tolerance
@@ -213,7 +214,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
       {/* 3 Cabinet Service Modes */}
       <section className="bg-strip border-b border-borderlight py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CABINET_MODES.map((mode) => (
               <div
                 key={mode.index}
@@ -471,6 +472,20 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
               >
                 Architect &amp; Builder Trade Account Inquiry
               </button>
+              <a
+                href={buildWhatsAppQuoteUrl({
+                  scope: `the Millimeter CNC Batch — ${moduleType}`,
+                  totalSqFt: areaSqFt,
+                  indicativeTotal: batchCalc.total,
+                  details: `${coreBoard} · ${edgeSeal} · ${hardwarePrep} · ${dispatchMode} (${batchCalc.dispatchDays}-Day Dispatch)`,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 bg-[#1F6E43] hover:bg-[#185735] text-white text-xs font-semibold rounded-[2px] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Share via WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
@@ -488,7 +503,26 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
             </h2>
           </div>
 
-          <div className="overflow-x-auto bg-white border border-borderlight rounded-[3px]">
+          {/* Mobile Stacked QC Tolerance Cards */}
+          <div className="md:hidden space-y-2.5">
+            {TECH_BENCHMARKS.map((row) => (
+              <div
+                key={row.spec}
+                className="bg-white border border-borderlight rounded-[3px] p-4 flex items-start justify-between gap-3"
+              >
+                <div className="space-y-1">
+                  <div className="text-sm font-semibold text-charcoal">{row.spec}</div>
+                  <div className="text-xs text-charcoal/70">{row.standard}</div>
+                </div>
+                <span className="font-mono text-xs font-bold text-bronze-dark tabular-nums whitespace-nowrap shrink-0">
+                  {row.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop QC Table */}
+          <div className="hidden md:block overflow-x-auto bg-white border border-borderlight rounded-[3px]">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-borderlight bg-strip">
@@ -530,7 +564,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {items.map((item) => {
             const isShortlisted = shortlistedIds.includes(item.id);
             return (

@@ -206,11 +206,10 @@ export async function listInquiries(isAdminUser: boolean): Promise<InquiryRecord
       : query(
           collection(db, path),
           where('ownerUid', '==', uid),
-          orderBy('createdAt', 'desc'),
           limit(30)
         );
     const snap = await getDocs(q);
-    return snap.docs.map((d) => {
+    const list: InquiryRecord[] = snap.docs.map((d) => {
       const data = d.data();
       return {
         id: d.id,
@@ -236,6 +235,11 @@ export async function listInquiries(isAdminUser: boolean): Promise<InquiryRecord
         createdAt:
           data.createdAt instanceof Timestamp ? data.createdAt.toDate() : null,
       };
+    });
+    return list.sort((a, b) => {
+      const ta = a.createdAt ? a.createdAt.getTime() : 0;
+      const tb = b.createdAt ? b.createdAt.getTime() : 0;
+      return tb - ta;
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
