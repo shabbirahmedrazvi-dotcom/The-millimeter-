@@ -196,21 +196,31 @@ function main(): void {
 
   const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 
-  // Verify homepage dist/index.html stays canonical and single-schema
-  const homeHtml = replaceJsonLd(
-    replaceCanonical(
-      replaceMetaByName(
-        baseHtml.replace(
-          /<title\b[^>]*>[\s\S]*?<\/title>/i,
-          `<title>${escapeHtml(HOME_SEO.title)}</title>`
-        ),
-        'description',
-        HOME_SEO.metaDescription
-      ),
-      HOME_SEO.canonical
-    ),
-    buildHomeJsonLd()
+  // Verify homepage dist/index.html stays canonical, synced with HOME_SEO, and single-schema
+  let homeHtml = baseHtml.replace(
+    /<title\b[^>]*>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtml(HOME_SEO.title)}</title>`
   );
+  homeHtml = replaceMetaByName(homeHtml, 'description', HOME_SEO.metaDescription);
+  homeHtml = replaceMetaByName(homeHtml, 'robots', HOME_SEO.robots);
+  homeHtml = replaceCanonical(homeHtml, HOME_SEO.canonical);
+
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:type', 'website');
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:site_name', 'The Millimeter');
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:locale', 'en_IN');
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:url', HOME_SEO.canonical);
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:title', HOME_SEO.title);
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:description', HOME_SEO.metaDescription);
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:image', HOME_SEO.ogImage);
+  homeHtml = replaceMetaByProperty(homeHtml, 'og:image:alt', HOME_SEO.ogImageAlt);
+
+  homeHtml = replaceMetaByName(homeHtml, 'twitter:card', 'summary_large_image');
+  homeHtml = replaceMetaByName(homeHtml, 'twitter:title', HOME_SEO.title);
+  homeHtml = replaceMetaByName(homeHtml, 'twitter:description', HOME_SEO.metaDescription);
+  homeHtml = replaceMetaByName(homeHtml, 'twitter:image', HOME_SEO.ogImage);
+  homeHtml = replaceMetaByName(homeHtml, 'twitter:image:alt', HOME_SEO.ogImageAlt);
+
+  homeHtml = replaceJsonLd(homeHtml, buildHomeJsonLd());
   verifyHtml(homeHtml, 'dist/index.html', HOME_SEO.canonical);
   fs.writeFileSync(INDEX_HTML_PATH, homeHtml, 'utf8');
 

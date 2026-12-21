@@ -127,7 +127,7 @@ export const HOME_SEO = {
   canonical: `${SITE_URL}/`,
   title: 'The Millimeter | Modular Kitchens, Wardrobes & Home Interiors',
   metaDescription:
-    'Explore CNC-precision modular kitchens, custom wardrobes, and complete home interiors by The Millimeter & Razvi Interior in Bengaluru and Kalaburagi. Book a site visit.',
+    'Explore custom modular kitchens, wardrobes and complete home interiors by The Millimeter. Visit our Bengaluru or Kalaburagi experience centres for a design consultation.',
   robots: 'index, follow, max-image-preview:large',
   ogImage: DEFAULT_OG_IMAGE,
   ogImageAlt: 'Modern modular island kitchen built with precision CNC joinery by The Millimeter',
