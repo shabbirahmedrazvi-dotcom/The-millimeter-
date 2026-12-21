@@ -30,12 +30,14 @@ import { APP_STRINGS } from '../data/i18n';
 interface HeaderAndDrawerProps {
   language: LanguageCode;
   brandFilter: BrandFilter;
+  isSeoPage?: boolean;
   searchQuery: string;
   estimateCount: number;
   onLanguageChange: (lang: LanguageCode) => void;
   onBrandChange: (brand: BrandFilter) => void;
   onSearchChange: (q: string) => void;
   onSelectCategory: (cat: CategoryId) => void;
+  onNavigateToSection?: (sectionId: string) => void;
   onOpenEstimateDrawer: () => void;
   onOpenCallbackModal: (presetSubject?: string) => void;
   onOpenVrShowroom: () => void;
@@ -167,12 +169,14 @@ const DRAWER_COPY: Record<
 export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
   language,
   brandFilter,
+  isSeoPage = false,
   searchQuery,
   estimateCount,
   onLanguageChange,
   onBrandChange,
   onSearchChange,
   onSelectCategory,
+  onNavigateToSection,
   onOpenEstimateDrawer,
   onOpenCallbackModal,
   onOpenVrShowroom,
@@ -226,6 +230,10 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
 
   const scrollToId = (id: string) => {
     setDrawerOpen(false);
+    if (onNavigateToSection) {
+      onNavigateToSection(id);
+      return;
+    }
     if (
       brandFilter !== 'all' &&
       (id === 'catalog' || id === 'factory-standards' || id === 'catalog-brochure')
@@ -238,6 +246,24 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
     }
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSectionAnchor = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (
+      !onNavigateToSection ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0
+    ) {
+      return;
+    }
+    e.preventDefault();
+    onNavigateToSection(sectionId);
   };
 
   const handleDrawerSearchSubmit = (e: React.FormEvent) => {
@@ -293,7 +319,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                brandFilter === 'all'
+                brandFilter === 'all' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
               }`}
@@ -307,7 +333,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                brandFilter === 'Razvi Interior'
+                brandFilter === 'Razvi Interior' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
               }`}
@@ -321,7 +347,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                brandFilter === 'the Millimeter'
+                brandFilter === 'the Millimeter' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
               }`}
@@ -329,25 +355,29 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
               {s.navMillimeterCnc}
             </button>
             <a
-              href="#project-samples"
+              href={isSeoPage ? '/#project-samples' : '#project-samples'}
+              onClick={(e) => handleSectionAnchor(e, 'project-samples')}
               className="py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.navProjectSamples}
             </a>
             <a
-              href="#google-reviews"
+              href={isSeoPage ? '/#google-reviews' : '#google-reviews'}
+              onClick={(e) => handleSectionAnchor(e, 'google-reviews')}
               className="py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.navGoogleReviews}
             </a>
             <a
-              href="#kitchen-catalogue"
+              href={isSeoPage ? '/#kitchen-catalogue' : '#kitchen-catalogue'}
+              onClick={(e) => handleSectionAnchor(e, 'kitchen-catalogue')}
               className="hidden xl:inline-block py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               Kitchen Catalogue
             </a>
             <a
-              href="#room-planner"
+              href={isSeoPage ? '/#room-planner' : '#room-planner'}
+              onClick={(e) => handleSectionAnchor(e, 'room-planner')}
               className="hidden xl:inline-block py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.nav2dPlanner}

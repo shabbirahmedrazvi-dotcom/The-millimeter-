@@ -25,6 +25,9 @@ import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { StudioAdminModal } from './components/StudioAdminModal';
 import { MaterialComparisonModal } from './components/MaterialComparisonModal';
 import { KitchenCatalogueSection } from './components/KitchenCatalogueSection';
+import { SeoLandingPage } from './components/SeoLandingPage';
+import { getSeoPageByPath, normalizePathname } from './data/seoPages';
+import { applyRouteSeo } from './utils/seo';
 import {
   createFloorPlanThumbnail,
   loadSharedLayoutFromFirestore,
@@ -40,10 +43,15 @@ import {
 const STORAGE_KEY = 'razvi_millimeter_estimate_v1';
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? normalizePathname(window.location.pathname) : '/'
+  );
   const [language, setLanguage] = useState<LanguageCode>('en');
   const [brandFilter, setBrandFilter] = useState<BrandFilter>('all');
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const activeSeoPage = useMemo(() => getSeoPageByPath(currentPath), [currentPath]);
 
   const [inspectState, setInspectState] = useState<{
     item: CatalogItem;
@@ -156,6 +164,80 @@ export default function App() {
     window.addEventListener('gmp-quota-exceeded', onQuota);
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
   }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    applyRouteSeo(activeSeoPage);
+  }, [activeSeoPage]);
+
+  const navigateToPath = (path: string, resetBrand = true, scrollTop = true) => {
+    const target = normalizePathname(path);
+    const current = normalizePathname(window.location.pathname);
+    if (current !== target) {
+      window.history.pushState({}, '', target);
+    }
+    setCurrentPath(target);
+    if (resetBrand) {
+      setBrandFilter('all');
+    }
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const pendingScrollIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const targetId = pendingScrollIdRef.current;
+    if (!targetId || activeSeoPage || brandFilter !== 'all') return;
+    let attempts = 0;
+    let timer = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        pendingScrollIdRef.current = null;
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (attempts < 10) {
+        attempts += 1;
+        timer = window.setTimeout(tryScroll, 50);
+      } else {
+        pendingScrollIdRef.current = null;
+      }
+    };
+    timer = window.setTimeout(tryScroll, 40);
+    return () => window.clearTimeout(timer);
+  }, [activeSeoPage, brandFilter]);
+
+  const navigateToSection = (sectionId: string) => {
+    const homeOnlySections = [
+      'catalog',
+      'factory-standards',
+      'catalog-brochure',
+      'kitchen-catalogue',
+      'room-planner',
+      'project-samples',
+      'google-reviews',
+      'case-studies',
+    ];
+    const needsHome =
+      Boolean(activeSeoPage) ||
+      (brandFilter !== 'all' && homeOnlySections.includes(sectionId));
+    if (needsHome) {
+      pendingScrollIdRef.current = sectionId;
+      navigateToPath('/', true, false);
+      return;
+    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -428,12 +510,25 @@ export default function App() {
       <HeaderAndDrawer
         language={language}
         brandFilter={brandFilter}
+        isSeoPage={Boolean(activeSeoPage)}
         searchQuery={searchQuery}
         estimateCount={estimateItems.length}
         onLanguageChange={setLanguage}
-        onBrandChange={setBrandFilter}
+        onBrandChange={(b) => {
+          setBrandFilter(b);
+          if (activeSeoPage) {
+            navigateToPath('/', false);
+          }
+        }}
         onSearchChange={setSearchQuery}
-        onSelectCategory={setActiveCategory}
+        onSelectCategory={(cat) => {
+          setActiveCategory(cat);
+          if (activeSeoPage) {
+            pendingScrollIdRef.current = 'catalog';
+            navigateToPath('/', true, false);
+          }
+        }}
+        onNavigateToSection={navigateToSection}
         onOpenEstimateDrawer={() => setEstimateOpen(true)}
         onOpenCallbackModal={(subject) =>
           setCallbackSubject(subject || 'Schedule Site Measurement')
@@ -444,6 +539,17 @@ export default function App() {
       />
 
       <main>
+        {activeSeoPage ? (
+          <SeoLandingPage
+            page={activeSeoPage}
+            onNavigatePath={(path) => navigateToPath(path)}
+            onOpenCallbackModal={(subject) =>
+              setCallbackSubject(subject || activeSeoPage.presetInquirySubject)
+            }
+            onOpenVrShowroom={() => setVrTourState({ open: true, zone: 'overview' })}
+          />
+        ) : (
+          <>
         {brandFilter === 'Razvi Interior' ? (
           <RazviTurnkeyPage
             language={language}
@@ -577,6 +683,8 @@ export default function App() {
         />
 
         <GoogleReviewsSection language={language} />
+          </>
+        )}
 
         <ShowroomAndContact
           language={language}
@@ -590,7 +698,14 @@ export default function App() {
           }
           onOpenVrShowroom={() => setVrTourState({ open: true, zone: 'overview' })}
           onOpenStudioPortal={() => setStudioPortalOpen(true)}
-          onNavigateBrand={setBrandFilter}
+          onNavigateBrand={(b) => {
+            setBrandFilter(b);
+            if (activeSeoPage) {
+              navigateToPath('/', false);
+            }
+          }}
+          onNavigatePath={(path) => navigateToPath(path)}
+          onNavigateToSection={navigateToSection}
           onShowToast={showToast}
         />
       </main>

@@ -26,6 +26,7 @@ import { saveInquiryToFirestore } from '../services/studioDb';
 import { buildWhatsAppQuoteUrl, downloadPdfBoq } from '../utils/boqGenerator';
 import type { EstimateLineItem } from './EstimateAndCallbackModals';
 import { MillimeterLogo, RazviLogo } from './BrandLogos';
+import { SEO_PAGES } from '../data/seoPages';
 
 interface ShowroomAndContactProps {
   language: LanguageCode;
@@ -38,6 +39,8 @@ interface ShowroomAndContactProps {
   onOpenVrShowroom: () => void;
   onOpenStudioPortal: () => void;
   onNavigateBrand: (brand: BrandFilter) => void;
+  onNavigatePath?: (path: string) => void;
+  onNavigateToSection?: (sectionId: string) => void;
   onShowToast: (message: string) => void;
 }
 
@@ -52,6 +55,8 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
   onOpenVrShowroom,
   onOpenStudioPortal,
   onNavigateBrand,
+  onNavigatePath,
+  onNavigateToSection,
   onShowToast,
 }) => {
   const floorPlanInputRef = useRef<HTMLInputElement | null>(null);
@@ -649,13 +654,64 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
               >
                 the Millimeter CNC
               </button>
-              <a href="#project-samples" className="hover:text-charcoal">
+              <a
+                href="/#project-samples"
+                onClick={(e) => {
+                  if (
+                    !onNavigateToSection ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigateToSection('project-samples');
+                }}
+                className="hover:text-charcoal"
+              >
                 {s.navProjectSamples}
               </a>
-              <a href="#google-reviews" className="hover:text-charcoal">
+              <a
+                href="/#google-reviews"
+                onClick={(e) => {
+                  if (
+                    !onNavigateToSection ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigateToSection('google-reviews');
+                }}
+                className="hover:text-charcoal"
+              >
                 {s.navGoogleReviews}
               </a>
-              <a href="#location-card" className="hover:text-charcoal">
+              <a
+                href="#location-card"
+                onClick={(e) => {
+                  if (
+                    !onNavigateToSection ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigateToSection('location-card');
+                }}
+                className="hover:text-charcoal"
+              >
                 {s.navShowroom}
               </a>
               <button
@@ -696,7 +752,37 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
             </div>
           </div>
 
-          <div className="pt-5 border-t border-borderlight/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/60">
+          <nav
+            aria-label="Service Locations"
+            className="pt-5 border-t border-borderlight/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-charcoal/75"
+          >
+            <span className="font-semibold text-charcoal">Service Areas:</span>
+            {SEO_PAGES.map((page) => (
+              <a
+                key={page.slug}
+                href={page.path}
+                onClick={(e) => {
+                  if (
+                    !onNavigatePath ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigatePath(page.path);
+                }}
+                className="hover:text-charcoal hover:underline underline-offset-2"
+              >
+                {page.h1}
+              </a>
+            ))}
+          </nav>
+
+          <div className="pt-4 border-t border-borderlight/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/60">
             <p>© 2026 Razvi Interior × the Millimeter. Precision in Millimetre.</p>
             <p>HSR Layout, Bengaluru · Ring Road, Kalaburagi (Gulbarga)</p>
           </div>

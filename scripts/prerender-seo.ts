@@ -1,0 +1,261 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  HOME_SEO,
+  SEO_PAGES,
+  SITE_URL,
+  SeoPageData,
+  VERIFIED_BUSINESS,
+  buildHomeJsonLd,
+  buildPageJsonLd,
+} from '../src/data/seoPages';
+
+const DIST_DIR = path.resolve(process.cwd(), 'dist');
+const INDEX_HTML_PATH = path.join(DIST_DIR, 'index.html');
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeJsonForScript(data: Record<string, unknown>): string {
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
+function replaceMetaByName(html: string, name: string, content: string): string {
+  const escaped = escapeHtml(content);
+  const pattern = new RegExp(
+    `<meta\\b[^>]*\\bname=["']${name}["'][^>]*>`,
+    'i'
+  );
+  const replacement = `<meta name="${name}" content="${escaped}" />`;
+  if (!pattern.test(html)) {
+    return html.replace('</head>', `    ${replacement}\n  </head>`);
+  }
+  return html.replace(pattern, replacement);
+}
+
+function replaceMetaByProperty(html: string, property: string, content: string): string {
+  const escaped = escapeHtml(content);
+  const pattern = new RegExp(
+    `<meta\\b[^>]*\\bproperty=["']${property}["'][^>]*>`,
+    'i'
+  );
+  const replacement = `<meta property="${property}" content="${escaped}" />`;
+  if (!pattern.test(html)) {
+    return html.replace('</head>', `    ${replacement}\n  </head>`);
+  }
+  return html.replace(pattern, replacement);
+}
+
+function replaceCanonical(html: string, canonicalUrl: string): string {
+  const escaped = escapeHtml(canonicalUrl);
+  const pattern = /<link\b[^>]*\brel=["']canonical["'][^>]*>/gi;
+  const replacement = `<link rel="canonical" href="${escaped}" />`;
+  if (!pattern.test(html)) {
+    return html.replace('</head>', `    ${replacement}\n  </head>`);
+  }
+  let replacedOnce = false;
+  return html.replace(pattern, () => {
+    if (replacedOnce) return '';
+    replacedOnce = true;
+    return replacement;
+  });
+}
+
+function replaceJsonLd(html: string, schemaObj: Record<string, unknown>): string {
+  const pattern = /<script\b[^>]*\bid=["']route-jsonld["'][^>]*>[\s\S]*?<\/script>/i;
+  const replacement = `<script id="route-jsonld" type="application/ld+json">\n${escapeJsonForScript(
+    schemaObj
+  )}\n    </script>`;
+  if (!pattern.test(html)) {
+    return html.replace('</head>', `    ${replacement}\n  </head>`);
+  }
+  return html.replace(pattern, replacement);
+}
+
+function renderFallbackBody(page: SeoPageData): string {
+  const centre = VERIFIED_BUSINESS.centres[page.city];
+  const linksHtml = SEO_PAGES.map(
+    (entry) =>
+      `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.h1)}</a></li>`
+  ).join('');
+  const highlightsHtml = page.highlights
+    .map(
+      (item) =>
+        `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.detail)}</li>`
+    )
+    .join('');
+  const specsHtml = page.specifications
+    .map(
+      (item) =>
+        `<tr><th>${escapeHtml(item.label)}</th><td>${escapeHtml(item.value)}</td></tr>`
+    )
+    .join('');
+  const faqHtml = page.faq
+    .map(
+      (entry) =>
+        `<section><h3>${escapeHtml(entry.question)}</h3><p>${escapeHtml(entry.answer)}</p></section>`
+    )
+    .join('');
+  const contextHtml = page.localContextParagraphs
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('');
+
+  return `<main>
+        <nav aria-label="Breadcrumb">
+          <a href="/">Home</a> / <span>${escapeHtml(page.h1)}</span>
+        </nav>
+        <h1>${escapeHtml(page.h1)}</h1>
+        <p>${escapeHtml(page.heroLead)}</p>
+        <section>
+          <h2>${escapeHtml(page.localContextHeading)}</h2>
+          ${contextHtml}
+        </section>
+        <section>
+          <h2>${escapeHtml(page.highlightsHeading)}</h2>
+          <ul>${highlightsHtml}</ul>
+        </section>
+        <section>
+          <h2>${escapeHtml(page.specsHeading)}</h2>
+          <table><tbody>${specsHtml}</tbody></table>
+        </section>
+        <section>
+          <h2>Verified Experience Centre</h2>
+          <p>${escapeHtml(centre.name)}</p>
+          <p>${escapeHtml(centre.fullAddress)}</p>
+          <p>Hours: ${escapeHtml(centre.hoursDisplay)}</p>
+          <p>Phone: <a href="tel:${escapeHtml(VERIFIED_BUSINESS.phoneE164)}">${escapeHtml(
+            VERIFIED_BUSINESS.phoneDisplay
+          )}</a> | Email: <a href="mailto:${escapeHtml(VERIFIED_BUSINESS.email)}">${escapeHtml(
+            VERIFIED_BUSINESS.email
+          )}</a></p>
+          <p><a href="${escapeHtml(centre.mapsUrl)}">Open on Google Maps</a></p>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          ${faqHtml}
+        </section>
+        <nav aria-label="Services by city">
+          <ul>
+            <li><a href="/">The Millimeter Home</a></li>
+            ${linksHtml}
+          </ul>
+        </nav>
+      </main>`;
+}
+
+function replaceRootContent(html: string, innerHtml: string): string {
+  const startMarker = '<div id="root">';
+  const startIdx = html.indexOf(startMarker);
+  const bodyCloseIdx = html.indexOf('</body>', startIdx);
+  if (startIdx === -1 || bodyCloseIdx === -1) {
+    throw new Error('Could not locate #root container or </body> in dist/index.html');
+  }
+  const closeIdx = html.lastIndexOf('</div>', bodyCloseIdx);
+  if (closeIdx === -1 || closeIdx <= startIdx) {
+    throw new Error('Could not locate closing </div> for #root in dist/index.html');
+  }
+  return (
+    html.slice(0, startIdx + startMarker.length) +
+    `\n      ${innerHtml}\n    ` +
+    html.slice(closeIdx)
+  );
+}
+
+function verifyHtml(html: string, label: string, expectedCanonical: string): void {
+  const titleCount = (html.match(/<title\b[^>]*>[\s\S]*?<\/title>/gi) || []).length;
+  const descCount = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi) || []).length;
+  const canonicalMatches = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi) || [];
+  const jsonLdMatches = [
+    ...html.matchAll(/<script\b[^>]*\bid=["']route-jsonld["'][^>]*>([\s\S]*?)<\/script>/gi),
+  ];
+
+  if (titleCount !== 1) throw new Error(`${label}: expected 1 <title>, found ${titleCount}`);
+  if (descCount !== 1) throw new Error(`${label}: expected 1 meta description, found ${descCount}`);
+  if (canonicalMatches.length !== 1) {
+    throw new Error(`${label}: expected 1 canonical link, found ${canonicalMatches.length}`);
+  }
+  if (!canonicalMatches[0].includes(`href="${expectedCanonical}"`)) {
+    throw new Error(`${label}: canonical mismatch (${canonicalMatches[0]})`);
+  }
+  if (jsonLdMatches.length !== 1) {
+    throw new Error(`${label}: expected 1 route-jsonld script, found ${jsonLdMatches.length}`);
+  }
+  JSON.parse(jsonLdMatches[0][1].trim());
+}
+
+function main(): void {
+  if (!fs.existsSync(INDEX_HTML_PATH)) {
+    throw new Error('dist/index.html not found. Run vite build before prerender-seo.ts.');
+  }
+
+  const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+
+  // Verify homepage dist/index.html stays canonical and single-schema
+  const homeHtml = replaceJsonLd(
+    replaceCanonical(
+      replaceMetaByName(
+        baseHtml.replace(
+          /<title\b[^>]*>[\s\S]*?<\/title>/i,
+          `<title>${escapeHtml(HOME_SEO.title)}</title>`
+        ),
+        'description',
+        HOME_SEO.metaDescription
+      ),
+      HOME_SEO.canonical
+    ),
+    buildHomeJsonLd()
+  );
+  verifyHtml(homeHtml, 'dist/index.html', HOME_SEO.canonical);
+  fs.writeFileSync(INDEX_HTML_PATH, homeHtml, 'utf8');
+
+  // Generate static entry point dist/<slug>/index.html for each SEO landing page
+  for (const page of SEO_PAGES) {
+    const absoluteHeroImage = page.heroImage.startsWith('http')
+      ? page.heroImage
+      : `${SITE_URL}${page.heroImage}`;
+
+    let html = baseHtml.replace(
+      /<title\b[^>]*>[\s\S]*?<\/title>/i,
+      `<title>${escapeHtml(page.title)}</title>`
+    );
+    html = replaceMetaByName(html, 'description', page.metaDescription);
+    html = replaceMetaByName(html, 'robots', HOME_SEO.robots);
+    html = replaceCanonical(html, page.canonical);
+
+    html = replaceMetaByProperty(html, 'og:type', 'website');
+    html = replaceMetaByProperty(html, 'og:site_name', 'The Millimeter');
+    html = replaceMetaByProperty(html, 'og:locale', 'en_IN');
+    html = replaceMetaByProperty(html, 'og:url', page.canonical);
+    html = replaceMetaByProperty(html, 'og:title', page.title);
+    html = replaceMetaByProperty(html, 'og:description', page.metaDescription);
+    html = replaceMetaByProperty(html, 'og:image', absoluteHeroImage);
+    html = replaceMetaByProperty(html, 'og:image:alt', page.heroImageAlt);
+
+    html = replaceMetaByName(html, 'twitter:card', 'summary_large_image');
+    html = replaceMetaByName(html, 'twitter:title', page.title);
+    html = replaceMetaByName(html, 'twitter:description', page.metaDescription);
+    html = replaceMetaByName(html, 'twitter:image', absoluteHeroImage);
+    html = replaceMetaByName(html, 'twitter:image:alt', page.heroImageAlt);
+
+    html = replaceJsonLd(html, buildPageJsonLd(page));
+    html = replaceRootContent(html, renderFallbackBody(page));
+
+    verifyHtml(html, `dist/${page.slug}/index.html`, page.canonical);
+
+    const outDir = path.join(DIST_DIR, page.slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+  }
+
+  console.log(
+    `Prerendered ${SEO_PAGES.length} SEO landing pages + verified dist/index.html`
+  );
+}
+
+main();
