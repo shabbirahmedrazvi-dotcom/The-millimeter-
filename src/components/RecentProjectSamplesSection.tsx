@@ -591,7 +591,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
 
                       {/* Centered Play Control */}
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="w-12 h-12 rounded-full bg-white/95 text-charcoal group-hover:bg-bronze group-hover:text-white flex items-center justify-center shadow-lg transition-colors">
+                        <span className="w-12 h-12 rounded-full bg-white/95 text-charcoal group-hover:bg-[#7D5A2E] group-hover:text-white flex items-center justify-center shadow-lg transition-colors">
                           <Play className="w-5 h-5 ml-0.5 fill-current" />
                         </span>
                       </div>
@@ -752,7 +752,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
                   aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                  className="px-3 py-1.5 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="px-3 py-1.5 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   {isPlaying ? (
                     <>
@@ -843,7 +843,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       setActiveVideo(null);
                       onOpenCallbackModal(`Book Similar Project — ${title}`);
                     }}
-                    className="px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] cursor-pointer"
+                    className="px-4 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] cursor-pointer"
                   >
                     Book Free Site Visit
                   </button>
@@ -903,7 +903,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       )
                     }
                     aria-label="Previous project photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-bronze hover:text-white flex items-center justify-center shadow cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-[#7D5A2E] hover:text-white flex items-center justify-center shadow cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -915,7 +915,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       )
                     }
                     aria-label="Next project photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-bronze hover:text-white flex items-center justify-center shadow cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-[#7D5A2E] hover:text-white flex items-center justify-center shadow cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>

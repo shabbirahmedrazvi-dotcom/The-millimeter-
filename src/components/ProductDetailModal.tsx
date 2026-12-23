@@ -210,7 +210,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onAddOrUpdateEstimate(item, swatchIdx, areaSqFt);
                   onClose();
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 {isShortlisted && <Check className="w-4 h-4" />}
                 <span>

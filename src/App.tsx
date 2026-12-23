@@ -744,7 +744,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setCallbackSubject('Schedule Site Measurement')}
-          className="flex-1 min-h-[40px] py-2 bg-bronze text-white text-xs font-semibold rounded-[2px] whitespace-nowrap cursor-pointer"
+          className="flex-1 min-h-[40px] py-2 bg-[#7D5A2E] text-white text-xs font-semibold rounded-[2px] whitespace-nowrap cursor-pointer"
         >
           {s.bookSiteVisit}
         </button>

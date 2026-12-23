@@ -97,7 +97,7 @@ export const SeoLandingPage: React.FC<SeoLandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCallbackModal(page.presetInquirySubject)}
-                className="min-h-[44px] px-6 py-2.5 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Ruler className="w-4 h-4" />
                 <span>Book Free Site Visit</span>
@@ -372,7 +372,7 @@ export const SeoLandingPage: React.FC<SeoLandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCallbackModal(page.presetInquirySubject)}
-                className="min-h-[44px] px-6 py-2.5 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] px-6 py-2.5 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] cursor-pointer whitespace-nowrap"
               >
                 Book Site Measurement
               </button>

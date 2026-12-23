@@ -928,7 +928,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <h3 className="text-xs font-bold uppercase tracking-wider text-charcoal">
                   Modular Cabinets
                 </h3>
-                <span className="text-[11px] font-mono text-charcoal/55">
+                <span className="text-[11px] font-mono text-charcoal/65">
                   Drag or + Add
                 </span>
               </div>
@@ -1005,7 +1005,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                   onClick={() => fileInputRef.current?.click()}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 border text-[11px] font-semibold rounded-[2px] cursor-pointer ${
                     uploadedFloorPlan
-                      ? 'bg-bronze text-white border-bronze'
+                      ? 'bg-[#7D5A2E] text-white border-bronze'
                       : 'bg-white text-charcoal border-borderlight hover:border-bronze'
                   }`}
                 >
@@ -1121,7 +1121,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     <span className="font-medium text-charcoal truncate max-w-[160px] sm:max-w-[220px]">
                       {uploadedFloorPlan.name}
                     </span>
-                    <span className="font-mono text-[11px] text-charcoal/55 tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] text-charcoal/65 tabular-nums shrink-0">
                       {uploadedFloorPlan.sizeLabel}
                     </span>
                   </div>
@@ -1137,7 +1137,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                           }}
                           className={`inline-flex items-center gap-1 px-2 py-1 border rounded-[2px] text-[11px] font-semibold cursor-pointer ${
                             calibrating
-                              ? 'bg-bronze text-white border-bronze'
+                              ? 'bg-[#7D5A2E] text-white border-bronze'
                               : 'bg-strip text-charcoal border-borderlight hover:border-bronze'
                           }`}
                         >
@@ -1171,7 +1171,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                         onClearFloorPlan();
                       }}
                       aria-label="Remove uploaded floor plan"
-                      className="p-1 text-charcoal/55 hover:text-red-700 cursor-pointer"
+                      className="p-1 text-charcoal/65 hover:text-red-700 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1669,7 +1669,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     moduleCount: modules.length,
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-45 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-[#7D5A2E] hover:bg-[#664823] disabled:opacity-45 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Add Layout to Estimate</span>

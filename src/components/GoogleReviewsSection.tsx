@@ -368,7 +368,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                     }}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer ${
                       isSelected
-                        ? 'bg-bronze text-white'
+                        ? 'bg-[#7D5A2E] text-white'
                         : 'bg-white border border-charcoal text-charcoal hover:bg-charcoal hover:text-white'
                     }`}
                   >
@@ -387,7 +387,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                 {/* Live Google Rating Summary */}
                 <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
                   {st.loading ? (
-                    <span className={isSelected ? 'text-white/60' : 'text-charcoal/55'}>
+                    <span className={isSelected ? 'text-white/60' : 'text-charcoal/65'}>
                       Loading live Google Business rating...
                     </span>
                   ) : st.data?.rating ? (
@@ -436,7 +436,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
 
                 <span
                   className={`font-mono text-[11px] ${
-                    isSelected ? 'text-white/55' : 'text-charcoal/50'
+                    isSelected ? 'text-white/55' : 'text-charcoal/65'
                   }`}
                 >
                   Google Business Profile
@@ -605,7 +605,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                             </span>
                           )}
                           {rev.relativePublishTimeDescription && (
-                            <span className="text-[11px] text-charcoal/55">
+                            <span className="text-[11px] text-charcoal/65">
                               {rev.relativePublishTimeDescription} · Google Maps Review
                             </span>
                           )}
@@ -633,7 +633,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                     href={activeProfile.shortMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px]"
                   >
                     <span>Open {activeProfile.cityLabel} on Google Maps</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
             )}
           </div>
 
-          <div className="pt-2 border-t border-borderlight flex flex-wrap items-center justify-between gap-2 text-[11px] text-charcoal/55">
+          <div className="pt-2 border-t border-borderlight flex flex-wrap items-center justify-between gap-2 text-[11px] text-charcoal/65">
             <span>Powered by Google · Live Maps &amp; Places Business Data</span>
             <a
               href="https://maps.google.com/help/terms_maps/"

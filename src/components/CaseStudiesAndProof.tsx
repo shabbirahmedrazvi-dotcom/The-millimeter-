@@ -272,7 +272,7 @@ export const CaseStudiesAndProof: React.FC<CaseStudiesAndProofProps> = ({
                 onClick={() =>
                   onOpenCallbackModal('Architect / Contractor B2B Cut-List Account')
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 <span>{s.tradeCta}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

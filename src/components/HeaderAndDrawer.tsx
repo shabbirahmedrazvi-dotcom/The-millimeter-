@@ -455,6 +455,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                   }
                 }}
                 placeholder="Search kitchens, wardrobes, BWP 710, Blum, fluted panels..."
+                aria-label="Search kitchens, wardrobes, materials, and hardware"
                 className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-1.5 text-sm text-charcoal focus:outline-none focus:border-bronze"
                 autoFocus
               />
@@ -588,7 +589,8 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 value={drawerSearch}
                 onChange={(e) => setDrawerSearch(e.target.value)}
                 placeholder={d.searchPlaceholder}
-                className="w-full bg-transparent text-sm text-charcoal placeholder:text-charcoal/50 focus:outline-none"
+                aria-label="Search catalog from menu"
+                className="w-full bg-transparent text-sm text-charcoal placeholder:text-charcoal/65 focus:outline-none"
               />
               <button
                 type="submit"
@@ -620,7 +622,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isExpanded ? 'rotate-180 text-bronze-dark' : 'text-charcoal/55'
+                          isExpanded ? 'rotate-180 text-bronze-dark' : 'text-charcoal/65'
                         }`}
                       />
                     </button>
@@ -825,7 +827,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 >
                   <MapPin className="w-3.5 h-3.5 text-bronze-dark" />
                   <span>Bangalore Map</span>
-                  <ExternalLink className="w-3 h-3 text-charcoal/50" />
+                  <ExternalLink className="w-3 h-3 text-charcoal/65" />
                 </a>
                 <a
                   href="https://maps.app.goo.gl/Dzpfc4cWywF85JLRA"
@@ -835,7 +837,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 >
                   <MapPin className="w-3.5 h-3.5 text-bronze-dark" />
                   <span>Gulbarga Map</span>
-                  <ExternalLink className="w-3 h-3 text-charcoal/50" />
+                  <ExternalLink className="w-3 h-3 text-charcoal/65" />
                 </a>
               </div>
 

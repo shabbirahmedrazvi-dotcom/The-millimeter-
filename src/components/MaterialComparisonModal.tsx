@@ -404,11 +404,11 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
                     <div className="border border-borderlight rounded-[2px] p-2.5">
-                      <div className="text-[11px] text-charcoal/55 font-medium">Density &amp; Core</div>
+                      <div className="text-[11px] text-charcoal/65 font-medium">Density &amp; Core</div>
                       <div className="font-mono text-charcoal/85 mt-0.5">{mat.density}</div>
                     </div>
                     <div className="border border-borderlight rounded-[2px] p-2.5">
-                      <div className="text-[11px] text-charcoal/55 font-medium">CNC &amp; Edge Sealing</div>
+                      <div className="text-[11px] text-charcoal/65 font-medium">CNC &amp; Edge Sealing</div>
                       <div className="text-charcoal/80 mt-0.5">{mat.cncEdgeFinish}</div>
                     </div>
                   </div>
@@ -577,7 +577,7 @@ export const MaterialComparisonModal: React.FC<MaterialComparisonModalProps> = (
                 onClose();
                 onRequestSampleBox('Physical Core Sample Box (IS 710 BWP vs HDHMR)');
               }}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>{copy.sampleBtn}</span>

@@ -731,7 +731,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                   : 'Book Guided VR & Showroom Tour'
               )
             }
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>{s.vrBookTour}</span>
@@ -759,7 +759,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
               <button
                 type="button"
                 onClick={() => onBookGuidedTour('Book In-Person Studio Tour')}
-                className="px-4 py-2 bg-bronze text-white text-xs font-semibold rounded-[2px] cursor-pointer"
+                className="px-4 py-2 bg-[#7D5A2E] text-white text-xs font-semibold rounded-[2px] cursor-pointer"
               >
                 Book Guided Bangalore / Gulbarga Visit
               </button>
@@ -791,9 +791,9 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                 <span
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${
                     isSelected
-                      ? 'bg-bronze text-white border-white'
+                      ? 'bg-[#7D5A2E] text-white border-white'
                       : isHardware
-                      ? 'bg-[#25211A] text-bronze border-bronze hover:bg-bronze hover:text-white hover:border-white'
+                      ? 'bg-[#25211A] text-bronze border-bronze hover:bg-[#7D5A2E] hover:text-white hover:border-white'
                       : 'bg-[#1C1B19]/95 text-white border-white/35 hover:bg-bronze hover:border-white'
                   }`}
                 >
@@ -856,7 +856,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleMechanism(selectedHotspot.mechanismKey!)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {selectedHotspot.category === 'hinge' ? (
                     <DoorOpen className="w-3.5 h-3.5" />
@@ -962,7 +962,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                   className={`inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
                     isHotspotShortlisted
                       ? 'bg-white text-charcoal'
-                      : 'bg-bronze hover:bg-bronze-dark text-white'
+                      : 'bg-[#7D5A2E] hover:bg-[#664823] text-white'
                   }`}
                 >
                   {isHotspotShortlisted ? (
@@ -1029,7 +1029,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                     onClick={() => setDockMode('components')}
                     className={`px-2 py-1 text-[11px] font-semibold rounded-[1px] whitespace-nowrap cursor-pointer transition-colors ${
                       dockMode === 'components'
-                        ? 'bg-bronze text-white'
+                        ? 'bg-[#7D5A2E] text-white'
                         : 'text-white/65 hover:text-white'
                     }`}
                   >
@@ -1040,7 +1040,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                     onClick={() => setDockMode('zones')}
                     className={`px-2 py-1 text-[11px] font-semibold rounded-[1px] whitespace-nowrap cursor-pointer transition-colors ${
                       dockMode === 'zones'
-                        ? 'bg-bronze text-white'
+                        ? 'bg-[#7D5A2E] text-white'
                         : 'text-white/65 hover:text-white'
                     }`}
                   >
@@ -1078,7 +1078,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                           onClick={() => handleSelectZone(preset.id)}
                           className={`px-2.5 py-1 text-xs font-medium rounded-[2px] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                             active
-                              ? 'bg-bronze text-white'
+                              ? 'bg-[#7D5A2E] text-white'
                               : 'bg-white/5 text-white/75 hover:bg-white/15 hover:text-white'
                           }`}
                         >
@@ -1132,7 +1132,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                     onClick={handleToggleAutoPan}
                     className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-[2px] transition-colors cursor-pointer ${
                       autoPan
-                        ? 'bg-bronze text-white font-semibold'
+                        ? 'bg-[#7D5A2E] text-white font-semibold'
                         : 'bg-white/8 hover:bg-white/15 text-white/85'
                     }`}
                   >
@@ -1190,7 +1190,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                       title="Soft Showroom Acoustic Lounge Audio"
                       className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded-[1px] whitespace-nowrap cursor-pointer transition-colors ${
                         audioMode === 'showroom'
-                          ? 'bg-bronze text-white font-semibold'
+                          ? 'bg-[#7D5A2E] text-white font-semibold'
                           : 'text-white/75 hover:text-white'
                       }`}
                     >
@@ -1205,7 +1205,7 @@ export const VrShowroomModal: React.FC<VrShowroomModalProps> = ({
                       title="Millimeter 5-Axis CNC Factory Machinery Hum"
                       className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded-[1px] whitespace-nowrap cursor-pointer transition-colors ${
                         audioMode === 'factory'
-                          ? 'bg-bronze text-white font-semibold'
+                          ? 'bg-[#7D5A2E] text-white font-semibold'
                           : 'text-white/75 hover:text-white'
                       }`}
                     >

@@ -118,7 +118,7 @@ export const CatalogBrochureAndFactory: React.FC<
                     onClick={() =>
                       onOpenCallbackModal('Book Factory Floor Inspection')
                     }
-                    className="px-3.5 py-2 bg-white text-charcoal text-xs font-semibold rounded-[2px] hover:bg-bronze hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                    className="px-3.5 py-2 bg-white text-charcoal text-xs font-semibold rounded-[2px] hover:bg-[#7D5A2E] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Tour CNC Floor
                   </button>

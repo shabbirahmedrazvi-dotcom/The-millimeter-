@@ -312,7 +312,7 @@ export const Layout3DPreviewModal: React.FC<Layout3DPreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] cursor-pointer"
           >
             <X className="w-4 h-4" />
             <span>Back to 2D</span>

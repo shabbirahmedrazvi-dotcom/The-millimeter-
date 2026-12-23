@@ -175,7 +175,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                       .getElementById('cabinet-configurator')
                       ?.scrollIntoView({ behavior: 'smooth' })
                   }
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>{s.millimeterCta}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -462,7 +462,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                     `CNC Cabinet Order: ${moduleType} (${areaSqFt} sq.ft, ${coreBoard})`
                   )
                 }
-                className="w-full py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="w-full py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 Submit Cut-List / Request Factory Dispatch
               </button>
@@ -627,7 +627,7 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
                         className={`flex-1 py-2 text-xs font-semibold rounded-[2px] cursor-pointer ${
                           isShortlisted
                             ? 'bg-charcoal text-white'
-                            : 'bg-bronze hover:bg-bronze-dark text-white'
+                            : 'bg-[#7D5A2E] hover:bg-[#664823] text-white'
                         }`}
                       >
                         {isShortlisted ? 'In Estimate' : 'Add to Estimate'}

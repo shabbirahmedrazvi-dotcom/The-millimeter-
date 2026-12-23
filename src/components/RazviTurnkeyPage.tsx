@@ -370,7 +370,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                       <span
                         className={`w-4 h-4 rounded-[2px] flex items-center justify-center border ${
                           checked
-                            ? 'bg-bronze border-bronze text-white'
+                            ? 'bg-[#7D5A2E] border-bronze text-white'
                             : 'border-charcoal/30'
                         }`}
                       >
@@ -433,7 +433,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                     `Lock Turnkey Quote: ${propertyType} ${tier} (₹${estimate.minLakhs}L–₹${estimate.maxLakhs}L)`
                   )
                 }
-                className="w-full py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="w-full py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 Book Design Audit &amp; Itemized BOQ
               </button>
@@ -627,7 +627,7 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
                       className={`flex-1 py-2 text-xs font-semibold rounded-[2px] cursor-pointer ${
                         isShortlisted
                           ? 'bg-charcoal text-white'
-                          : 'bg-bronze hover:bg-bronze-dark text-white'
+                          : 'bg-[#7D5A2E] hover:bg-[#664823] text-white'
                       }`}
                     >
                       {isShortlisted ? 'In Estimate' : 'Add to Estimate'}

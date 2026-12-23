@@ -266,7 +266,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
             <button
               type="button"
               onClick={() => void handleSignIn()}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>Sign In with Google</span>
@@ -419,7 +419,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                             type="button"
                             onClick={() => void handleDelete(selected.id)}
                             aria-label="Delete inquiry"
-                            className="p-2 text-charcoal/50 hover:text-red-700 cursor-pointer"
+                            className="p-2 text-charcoal/65 hover:text-red-700 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -429,13 +429,13 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                       <div className="bg-strip border border-borderlight p-3 rounded-[2px]">
-                        <div className="text-charcoal/55">Scope</div>
+                        <div className="text-charcoal/65">Scope</div>
                         <div className="font-semibold text-charcoal mt-0.5">
                           {selected.scope}
                         </div>
                       </div>
                       <div className="bg-strip border border-borderlight p-3 rounded-[2px]">
-                        <div className="text-charcoal/55">Area / Indicative</div>
+                        <div className="text-charcoal/65">Area / Indicative</div>
                         <div className="font-mono font-semibold text-charcoal mt-0.5 tabular-nums">
                           {selected.totalSqFt ? `${selected.totalSqFt} sf` : 'Custom'}{' '}
                           {selected.indicativeTotal
@@ -444,7 +444,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                         </div>
                       </div>
                       <div className="bg-strip border border-borderlight p-3 rounded-[2px]">
-                        <div className="text-charcoal/55">Slot / Date</div>
+                        <div className="text-charcoal/65">Slot / Date</div>
                         <div className="font-medium text-charcoal mt-0.5">
                           {selected.preferredSlot ||
                             selected.createdAt?.toLocaleDateString('en-IN') ||
@@ -486,7 +486,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                             Floor Plan: {selected.floorPlanName}
                           </span>
                           {selected.floorPlanSize && (
-                            <span className="font-mono text-charcoal/55">
+                            <span className="font-mono text-charcoal/65">
                               {selected.floorPlanSize}
                             </span>
                           )}
@@ -535,7 +535,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                           type="button"
                           disabled={savingId === selected.id}
                           onClick={() => void handleSaveUpdate()}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] cursor-pointer"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>
@@ -546,7 +546,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                     )}
                   </div>
                 ) : (
-                  <div className="h-full flex items-center justify-center text-sm text-charcoal/55">
+                  <div className="h-full flex items-center justify-center text-sm text-charcoal/65">
                     Select an inquiry on the left to inspect floor plans and specs.
                   </div>
                 )}

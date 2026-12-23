@@ -98,7 +98,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenCallbackModal('Schedule Site Measurement')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#7D5A2E] hover:bg-[#664823] text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{copy.primaryCta}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                   onBrandChange('the Millimeter');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-bronze hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7D5A2E] hover:bg-[#664823] text-white text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>{s.openMillimeterBtn}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
                       onClick={() => onBrandChange(brand)}
                       className={`px-2.5 py-1.5 text-xs font-medium rounded-[1px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-bronze text-white'
+                          ? 'bg-[#7D5A2E] text-white'
                           : 'text-charcoal/70 hover:text-charcoal'
                       }`}
                     >
@@ -291,7 +291,7 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
               />
             </div>
 
-            <span className="text-xs text-charcoal/60 font-mono tabular-nums whitespace-nowrap">
+            <span className="text-xs text-charcoal/65 font-mono tabular-nums whitespace-nowrap">
               {totalMatching} {totalMatching === 1 ? 'system' : 'systems'}
             </span>
           </div>

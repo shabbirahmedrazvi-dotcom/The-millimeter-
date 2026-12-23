@@ -304,7 +304,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                       type="button"
                       onClick={() => onRemoveItem(line.item.id)}
                       aria-label={`Remove ${line.item.name}`}
-                      className="p-1 text-charcoal/45 hover:text-red-700 cursor-pointer"
+                      className="p-1 text-charcoal/65 hover:text-red-700 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -410,7 +410,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                     type="button"
                     onClick={onClearFloorPlan}
                     aria-label="Remove attached floor plan"
-                    className="text-charcoal/55 hover:text-red-700 cursor-pointer shrink-0"
+                    className="text-charcoal/65 hover:text-red-700 cursor-pointer shrink-0"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -477,7 +477,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-[#7D5A2E] hover:bg-[#664823] disabled:opacity-60 text-white text-xs font-semibold rounded-[2px] transition-colors cursor-pointer"
             >
               {submitting ? 'Saving BOQ...' : 'Submit Shortlist for Factory BOQ'}
             </button>
@@ -787,7 +787,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
                     type="button"
                     onClick={onClearFloorPlan}
                     aria-label="Remove uploaded floor plan"
-                    className="text-charcoal/55 hover:text-red-700 cursor-pointer shrink-0"
+                    className="text-charcoal/65 hover:text-red-700 cursor-pointer shrink-0"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -823,7 +823,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
+                className="flex-1 py-2.5 bg-[#7D5A2E] hover:bg-[#664823] disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors cursor-pointer"
               >
                 {submitting ? 'Confirming...' : 'Confirm Request'}
               </button>

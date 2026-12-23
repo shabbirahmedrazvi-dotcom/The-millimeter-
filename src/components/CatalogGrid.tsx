@@ -229,7 +229,7 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                         <span className="font-mono text-sm font-semibold text-charcoal tabular-nums">
                           ₹{item.ratePerSqFt.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-[11px] text-charcoal/55"> / sq.ft</span>
+                        <span className="text-[11px] text-charcoal/65"> / sq.ft</span>
                       </div>
                     </div>
 
@@ -249,7 +249,7 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                         className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
                           isShortlisted
                             ? 'bg-charcoal text-white hover:bg-charcoal/90'
-                            : 'bg-bronze text-white hover:bg-bronze-dark'
+                            : 'bg-[#7D5A2E] text-white hover:bg-[#664823]'
                         }`}
                       >
                         {isShortlisted ? (

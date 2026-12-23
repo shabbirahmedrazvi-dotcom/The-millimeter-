@@ -516,7 +516,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                           type="button"
                           onClick={onClearFloorPlan}
                           aria-label="Remove uploaded floor plan"
-                          className="p-1 text-charcoal/55 hover:text-red-700 cursor-pointer"
+                          className="p-1 text-charcoal/65 hover:text-red-700 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -601,7 +601,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="px-6 py-2.5 bg-bronze hover:bg-bronze-dark disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-6 py-2.5 bg-[#7D5A2E] hover:bg-[#664823] disabled:opacity-60 text-white text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       {submitting ? 'Saving Request...' : s.requestFactoryBoqBtn}
                     </button>
