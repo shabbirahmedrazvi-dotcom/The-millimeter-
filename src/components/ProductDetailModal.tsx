@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Scale, X } from 'lucide-react';
 import { CatalogItem } from '../data/catalogData';
 import { TechnicalDiagramVisual } from './CatalogGrid';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface ProductDetailModalProps {
   item: CatalogItem | null;
@@ -71,9 +72,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="md:col-span-6 space-y-5">
             <div className="aspect-[4/3] w-full rounded-[3px] overflow-hidden border border-borderlight bg-strip">
               {item.image ? (
-                <img
+                <ResponsiveImage
                   src={item.image}
                   alt={item.name}
+                  sizes="(max-width: 767px) 100vw, 480px"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

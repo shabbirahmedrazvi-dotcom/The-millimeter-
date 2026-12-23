@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Compass, Search } from 'lucide-react';
 import { MillimeterLogo, RazviLogo } from './BrandLogos';
+import { ResponsiveImage } from './ResponsiveImage';
 import {
   BrandFilter,
   CATEGORIES,
@@ -121,9 +122,11 @@ export const HeroAndFilterStrip: React.FC<HeroAndFilterStripProps> = ({
 
             <div className="lg:col-span-6">
               <div className="relative h-full min-h-[240px] sm:min-h-[320px] rounded-[3px] overflow-hidden border border-white/15 bg-charcoal">
-                <img
+                <ResponsiveImage
                   src="/src/assets/images/hero_modular_kitchen_1797566557472.jpg"
                   alt="Smoked walnut and cashmere lacquer modular island kitchen manufactured by the Millimeter"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  priority
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover lg:h-full"
                 />

@@ -577,6 +577,10 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                           <img
                             src={rev.authorPhotoUri}
                             alt={rev.authorName}
+                            width={32}
+                            height={32}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             className="w-8 h-8 rounded-full object-cover border border-borderlight shrink-0"
                           />
@@ -661,9 +665,33 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
 }) => {
   const t = SECTION_COPY[language];
   const mapsApiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || '';
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [shouldLoadMaps, setShouldLoadMaps] = useState(false);
+
+  useEffect(() => {
+    if (!mapsApiKey || shouldLoadMaps) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMaps(true);
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMaps(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mapsApiKey, shouldLoadMaps]);
 
   return (
     <section
+      ref={sectionRef}
       id="google-reviews"
       className="bg-white border-t border-borderlight py-14 sm:py-20"
     >
@@ -679,14 +707,44 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
         </div>
 
         {mapsApiKey ? (
-          <APIProvider
-            apiKey={mapsApiKey}
-            language={language}
-            region="IN"
-            libraries={['places', 'marker']}
-          >
-            <GoogleLocationsHub language={language} />
-          </APIProvider>
+          shouldLoadMaps ? (
+            <APIProvider
+              apiKey={mapsApiKey}
+              language={language}
+              region="IN"
+              libraries={['places', 'marker']}
+            >
+              <GoogleLocationsHub language={language} />
+            </APIProvider>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {STUDIO_LOCATIONS.map((loc) => (
+                <div
+                  key={loc.key}
+                  className="bg-strip border border-borderlight rounded-[3px] p-5 space-y-3"
+                >
+                  <div className="text-xs font-semibold uppercase tracking-wider text-bronze-dark">
+                    {loc.studioRole}
+                  </div>
+                  <h3 className="text-lg font-bold text-charcoal">
+                    Razvi Interior — {loc.cityLabel}
+                  </h3>
+                  <p className="text-xs text-charcoal/70 leading-relaxed">
+                    {loc.knownAddress}
+                  </p>
+                  <a
+                    href={loc.shortMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-charcoal hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
+                  >
+                    <span>{t.openProfile}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )
         ) : (
           <div className="space-y-4">
             <p className="text-sm text-charcoal/75">{t.missingKeyText}</p>

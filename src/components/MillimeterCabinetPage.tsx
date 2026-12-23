@@ -5,6 +5,7 @@ import { CatalogItem, LanguageCode } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
 import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
 import { TechnicalDiagramVisual } from './CatalogGrid';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface MillimeterCabinetPageProps {
   language: LanguageCode;
@@ -191,9 +192,11 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
 
             <div className="lg:col-span-6">
               <div className="h-full min-h-[260px] rounded-[3px] overflow-hidden border border-white/15 bg-charcoal relative">
-                <img
+                <ResponsiveImage
                   src="/src/assets/images/cnc_modular_factory_1797566557566.jpg"
                   alt="the Millimeter 5-axis CNC nesting and German PUR edge-banding cabinet production floor"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  priority
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover lg:h-full"
                 />
@@ -574,9 +577,10 @@ export const MillimeterCabinetPage: React.FC<MillimeterCabinetPageProps> = ({
               >
                 <div className="aspect-[4/3] bg-strip overflow-hidden">
                   {item.image ? (
-                    <img
+                    <ResponsiveImage
                       src={item.image}
                       alt={item.name}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />

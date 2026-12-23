@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Clock, Compass, ShieldCheck } from 'lucide-react';
 import type { LanguageCode } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface CaseStudiesAndProofProps {
   language: LanguageCode;
@@ -121,9 +122,10 @@ export const CaseStudiesAndProof: React.FC<CaseStudiesAndProofProps> = ({
               >
                 <div>
                   <div className="aspect-[16/10] bg-charcoal overflow-hidden relative">
-                    <img
+                    <ResponsiveImage
                       src={cs.image}
                       alt={cs.title}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />

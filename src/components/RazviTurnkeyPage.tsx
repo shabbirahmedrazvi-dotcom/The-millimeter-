@@ -4,6 +4,7 @@ import { RazviLogo } from './BrandLogos';
 import { CatalogItem, LanguageCode } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
 import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface RazviTurnkeyPageProps {
   language: LanguageCode;
@@ -222,9 +223,11 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
 
             <div className="lg:col-span-6">
               <div className="h-full min-h-[260px] rounded-[3px] overflow-hidden border border-borderlight relative bg-charcoal">
-                <img
+                <ResponsiveImage
                   src="/src/assets/images/living_tv_console_1797566557790.jpg"
                   alt="Razvi Interior turnkey living room with fluted oak paneling and travertine console"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  priority
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover lg:h-full"
                 />
@@ -587,9 +590,10 @@ export const RazviTurnkeyPage: React.FC<RazviTurnkeyPageProps> = ({
               >
                 <div className="aspect-[4/3] bg-strip overflow-hidden">
                   {item.image && (
-                    <img
+                    <ResponsiveImage
                       src={item.image}
                       alt={item.name}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />

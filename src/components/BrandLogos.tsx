@@ -9,11 +9,17 @@ export const RazviLogo: React.FC<LogoProps> = ({
   className = 'h-8 w-auto',
 }) => {
   return (
-    <img
-      src="/assets/aistudio/interiors_logo_-_final_e389871b.png"
-      alt="Razvi Interior — innovation interiors"
-      className={`${className} object-contain shrink-0`}
-    />
+    <picture className="contents">
+      <source type="image/webp" srcSet="/images/razvi-logo-320w.webp" />
+      <img
+        src="/assets/aistudio/interiors_logo_-_final_e389871b.png"
+        alt="Razvi Interior — innovation interiors"
+        width={320}
+        height={78}
+        decoding="async"
+        className={`${className} object-contain shrink-0`}
+      />
+    </picture>
   );
 };
 

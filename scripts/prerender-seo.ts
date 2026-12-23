@@ -78,6 +78,25 @@ function replaceJsonLd(html: string, schemaObj: Record<string, unknown>): string
   return html.replace(pattern, replacement);
 }
 
+function injectLcpPreload(html: string, heroImagePath: string): string {
+  // Remove any previously injected LCP preload link so re-runs stay idempotent
+  const cleaned = html.replace(
+    /\s*<link\b[^>]*\bdata-lcp-preload=["']true["'][^>]*>/gi,
+    ''
+  );
+  const match = heroImagePath.match(/\/([^/]+)\.(?:jpe?g|png|webp)$/i);
+  if (!match) return cleaned;
+  const base = match[1];
+  const publicImagesDir = path.resolve(process.cwd(), 'public', 'images');
+  const widths = [480, 800, 1200].filter((w) =>
+    fs.existsSync(path.join(publicImagesDir, `${base}-${w}w.webp`))
+  );
+  if (widths.length === 0) return cleaned;
+  const srcSet = widths.map((w) => `/images/${base}-${w}w.webp ${w}w`).join(', ');
+  const preloadTag = `<link data-lcp-preload="true" rel="preload" as="image" type="image/webp" imagesrcset="${srcSet}" imagesizes="(max-width: 1023px) 100vw, 50vw" fetchpriority="high" />`;
+  return cleaned.replace('</head>', `    ${preloadTag}\n  </head>`);
+}
+
 function renderFallbackBody(page: SeoPageData): string {
   const centre = VERIFIED_BUSINESS.centres[page.city];
   const linksHtml = SEO_PAGES.map(
@@ -221,6 +240,10 @@ function main(): void {
   homeHtml = replaceMetaByName(homeHtml, 'twitter:image:alt', HOME_SEO.ogImageAlt);
 
   homeHtml = replaceJsonLd(homeHtml, buildHomeJsonLd());
+  homeHtml = injectLcpPreload(
+    homeHtml,
+    '/src/assets/images/hero_modular_kitchen_1797566557472.jpg'
+  );
   verifyHtml(homeHtml, 'dist/index.html', HOME_SEO.canonical);
   fs.writeFileSync(INDEX_HTML_PATH, homeHtml, 'utf8');
 
@@ -254,6 +277,7 @@ function main(): void {
     html = replaceMetaByName(html, 'twitter:image:alt', page.heroImageAlt);
 
     html = replaceJsonLd(html, buildPageJsonLd(page));
+    html = injectLcpPreload(html, page.heroImage);
     html = replaceRootContent(html, renderFallbackBody(page));
 
     verifyHtml(html, `dist/${page.slug}/index.html`, page.canonical);

@@ -6,6 +6,7 @@ import {
   KITCHEN_CATALOGUE_PDF_URL,
 } from '../data/kitchenCatalogueData';
 import { MillimeterLogo, RazviLogo } from './BrandLogos';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface CatalogBrochureAndFactoryProps {
   language: LanguageCode;
@@ -96,9 +97,10 @@ export const CatalogBrochureAndFactory: React.FC<
 
             <div className="lg:col-span-6">
               <div className="h-full min-h-[280px] rounded-[3px] overflow-hidden border border-borderlight bg-strip relative">
-                <img
+                <ResponsiveImage
                   src="/src/assets/images/cnc_modular_factory_1797566557566.jpg"
                   alt="Automated 5-axis CNC nesting and German PUR edge-banding line inside the Millimeter modular factory"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover lg:h-full"
                 />

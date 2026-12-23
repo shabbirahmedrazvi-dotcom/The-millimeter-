@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import {
   BrandFilter,
@@ -12,20 +12,45 @@ import { APP_STRINGS } from './data/i18n';
 import { HeaderAndDrawer } from './components/HeaderAndDrawer';
 import { HeroAndFilterStrip } from './components/HeroAndFilterStrip';
 import { CatalogGrid } from './components/CatalogGrid';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { CatalogBrochureAndFactory } from './components/CatalogBrochureAndFactory';
 import { ShowroomAndContact } from './components/ShowroomAndContact';
-import { RazviTurnkeyPage } from './components/RazviTurnkeyPage';
-import { MillimeterCabinetPage } from './components/MillimeterCabinetPage';
 import { RoomLayoutVisualizer } from './components/RoomLayoutVisualizer';
-import { VrShowroomModal } from './components/VrShowroomModal';
 import { CaseStudiesAndProof } from './components/CaseStudiesAndProof';
 import { RecentProjectSamplesSection } from './components/RecentProjectSamplesSection';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection';
-import { StudioAdminModal } from './components/StudioAdminModal';
-import { MaterialComparisonModal } from './components/MaterialComparisonModal';
 import { KitchenCatalogueSection } from './components/KitchenCatalogueSection';
 import { SeoLandingPage } from './components/SeoLandingPage';
+
+const ProductDetailModal = lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({
+    default: m.ProductDetailModal,
+  }))
+);
+const MaterialComparisonModal = lazy(() =>
+  import('./components/MaterialComparisonModal').then((m) => ({
+    default: m.MaterialComparisonModal,
+  }))
+);
+const VrShowroomModal = lazy(() =>
+  import('./components/VrShowroomModal').then((m) => ({
+    default: m.VrShowroomModal,
+  }))
+);
+const StudioAdminModal = lazy(() =>
+  import('./components/StudioAdminModal').then((m) => ({
+    default: m.StudioAdminModal,
+  }))
+);
+const RazviTurnkeyPage = lazy(() =>
+  import('./components/RazviTurnkeyPage').then((m) => ({
+    default: m.RazviTurnkeyPage,
+  }))
+);
+const MillimeterCabinetPage = lazy(() =>
+  import('./components/MillimeterCabinetPage').then((m) => ({
+    default: m.MillimeterCabinetPage,
+  }))
+);
 import { getSeoPageByPath, normalizePathname } from './data/seoPages';
 import { applyRouteSeo } from './utils/seo';
 import {
@@ -551,40 +576,44 @@ export default function App() {
         ) : (
           <>
         {brandFilter === 'Razvi Interior' ? (
-          <RazviTurnkeyPage
-            language={language}
-            items={CATALOG_ITEMS.filter((i) => i.brand === 'Razvi Interior')}
-            shortlistedIds={shortlistedIds}
-            onInspectItem={(item, swatchIndex) =>
-              setInspectState({ item, swatchIndex })
-            }
-            onToggleShortlist={handleToggleShortlist}
-            onOpenCallbackModal={(subject) =>
-              setCallbackSubject(subject || 'Schedule Razvi Turnkey Audit')
-            }
-            onSwitchToMillimeter={() => {
-              setBrandFilter('the Millimeter');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
+          <Suspense fallback={null}>
+            <RazviTurnkeyPage
+              language={language}
+              items={CATALOG_ITEMS.filter((i) => i.brand === 'Razvi Interior')}
+              shortlistedIds={shortlistedIds}
+              onInspectItem={(item, swatchIndex) =>
+                setInspectState({ item, swatchIndex })
+              }
+              onToggleShortlist={handleToggleShortlist}
+              onOpenCallbackModal={(subject) =>
+                setCallbackSubject(subject || 'Schedule Razvi Turnkey Audit')
+              }
+              onSwitchToMillimeter={() => {
+                setBrandFilter('the Millimeter');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </Suspense>
         ) : brandFilter === 'the Millimeter' ? (
-          <MillimeterCabinetPage
-            language={language}
-            items={CATALOG_ITEMS.filter((i) => i.brand === 'the Millimeter')}
-            shortlistedIds={shortlistedIds}
-            onInspectItem={(item, swatchIndex) =>
-              setInspectState({ item, swatchIndex })
-            }
-            onToggleShortlist={handleToggleShortlist}
-            onOpenCallbackModal={(subject) =>
-              setCallbackSubject(subject || 'Submit CNC Cabinet Cut-List')
-            }
-            onSwitchToRazvi={() => {
-              setBrandFilter('Razvi Interior');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
-          />
+          <Suspense fallback={null}>
+            <MillimeterCabinetPage
+              language={language}
+              items={CATALOG_ITEMS.filter((i) => i.brand === 'the Millimeter')}
+              shortlistedIds={shortlistedIds}
+              onInspectItem={(item, swatchIndex) =>
+                setInspectState({ item, swatchIndex })
+              }
+              onToggleShortlist={handleToggleShortlist}
+              onOpenCallbackModal={(subject) =>
+                setCallbackSubject(subject || 'Submit CNC Cabinet Cut-List')
+              }
+              onSwitchToRazvi={() => {
+                setBrandFilter('Razvi Interior');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
+            />
+          </Suspense>
         ) : (
           <>
             <HeroAndFilterStrip
@@ -732,24 +761,30 @@ export default function App() {
       </div>
 
       {/* Modals & Drawers */}
-      <ProductDetailModal
-        item={inspectState?.item ?? null}
-        initialSwatchIndex={inspectState?.swatchIndex ?? 0}
-        isShortlisted={
-          inspectState ? shortlistedIds.includes(inspectState.item.id) : false
-        }
-        onClose={() => setInspectState(null)}
-        onAddOrUpdateEstimate={handleAddOrUpdateEstimate}
-        onBookSampleBox={(subject) => setCallbackSubject(subject)}
-        onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
-      />
+      {inspectState && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            item={inspectState.item}
+            initialSwatchIndex={inspectState.swatchIndex}
+            isShortlisted={shortlistedIds.includes(inspectState.item.id)}
+            onClose={() => setInspectState(null)}
+            onAddOrUpdateEstimate={handleAddOrUpdateEstimate}
+            onBookSampleBox={(subject) => setCallbackSubject(subject)}
+            onOpenMaterialCompare={() => setMaterialCompareOpen(true)}
+          />
+        </Suspense>
+      )}
 
-      <MaterialComparisonModal
-        isOpen={materialCompareOpen}
-        language={language}
-        onClose={() => setMaterialCompareOpen(false)}
-        onRequestSampleBox={(subject) => setCallbackSubject(subject)}
-      />
+      {materialCompareOpen && (
+        <Suspense fallback={null}>
+          <MaterialComparisonModal
+            isOpen={materialCompareOpen}
+            language={language}
+            onClose={() => setMaterialCompareOpen(false)}
+            onRequestSampleBox={(subject) => setCallbackSubject(subject)}
+          />
+        </Suspense>
+      )}
 
       <EstimateDrawer
         isOpen={estimateOpen}
@@ -777,40 +812,48 @@ export default function App() {
         onShowToast={showToast}
       />
 
-      <VrShowroomModal
-        language={language}
-        isOpen={vrTourState.open}
-        initialZone={vrTourState.zone}
-        shortlistedIds={shortlistedIds}
-        onClose={() => setVrTourState((prev) => ({ ...prev, open: false }))}
-        onAddToEstimate={(item) =>
-          handleAddOrUpdateEstimate(item, 0, item.defaultAreaSqFt)
-        }
-        onBookGuidedTour={(subject) => {
-          setVrTourState((prev) => ({ ...prev, open: false }));
-          setCallbackSubject(subject);
-        }}
-      />
+      {vrTourState.open && (
+        <Suspense fallback={null}>
+          <VrShowroomModal
+            language={language}
+            isOpen={vrTourState.open}
+            initialZone={vrTourState.zone}
+            shortlistedIds={shortlistedIds}
+            onClose={() => setVrTourState((prev) => ({ ...prev, open: false }))}
+            onAddToEstimate={(item) =>
+              handleAddOrUpdateEstimate(item, 0, item.defaultAreaSqFt)
+            }
+            onBookGuidedTour={(subject) => {
+              setVrTourState((prev) => ({ ...prev, open: false }));
+              setCallbackSubject(subject);
+            }}
+          />
+        </Suspense>
+      )}
 
-      <StudioAdminModal
-        isOpen={studioPortalOpen}
-        onClose={() => setStudioPortalOpen(false)}
-        onLoadSharedLayout={async (layoutId) => {
-          const rec = await loadSharedLayoutFromFirestore(layoutId);
-          if (rec) {
-            setExternalLayout(rec);
-            setSharedLayoutId(rec.id);
-            setStudioPortalOpen(false);
-            showToast(`Loaded shared layout "${rec.roomName}".`);
-            window.setTimeout(() => {
-              document.getElementById('room-planner')?.scrollIntoView({ behavior: 'smooth' });
-            }, 150);
-          } else {
-            showToast('Shared layout not found or unavailable.');
-          }
-        }}
-        onShowToast={showToast}
-      />
+      {studioPortalOpen && (
+        <Suspense fallback={null}>
+          <StudioAdminModal
+            isOpen={studioPortalOpen}
+            onClose={() => setStudioPortalOpen(false)}
+            onLoadSharedLayout={async (layoutId) => {
+              const rec = await loadSharedLayoutFromFirestore(layoutId);
+              if (rec) {
+                setExternalLayout(rec);
+                setSharedLayoutId(rec.id);
+                setStudioPortalOpen(false);
+                showToast(`Loaded shared layout "${rec.roomName}".`);
+                window.setTimeout(() => {
+                  document.getElementById('room-planner')?.scrollIntoView({ behavior: 'smooth' });
+                }, 150);
+              } else {
+                showToast('Shared layout not found or unavailable.');
+              }
+            }}
+            onShowToast={showToast}
+          />
+        </Suspense>
+      )}
 
       {/* Non-blocking Confirmation Toast */}
       {toastMessage && (

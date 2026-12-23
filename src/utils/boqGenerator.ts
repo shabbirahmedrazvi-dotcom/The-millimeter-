@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import type { EstimateLineItem } from '../components/EstimateAndCallbackModals';
 import type { PlacedModule } from '../components/RoomLayoutVisualizer';
 
@@ -17,7 +16,8 @@ export interface BoqPdfInput {
   };
 }
 
-export function downloadPdfBoq(input: BoqPdfInput) {
+export async function downloadPdfBoq(input: BoqPdfInput): Promise<void> {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
   let y = 48;

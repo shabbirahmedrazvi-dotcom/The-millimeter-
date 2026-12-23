@@ -18,6 +18,7 @@ import {
   VERIFIED_BUSINESS,
 } from '../data/seoPages';
 import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface SeoLandingPageProps {
   page: SeoPageData;
@@ -139,12 +140,13 @@ export const SeoLandingPage: React.FC<SeoLandingPageProps> = ({
 
           <div className="lg:col-span-6">
             <div className="border border-borderlight bg-strip overflow-hidden rounded-[2px]">
-              <img
+              <ResponsiveImage
                 src={page.heroImage}
                 alt={page.heroImageAlt}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                priority
                 referrerPolicy="no-referrer"
                 className="w-full aspect-[16/10] object-cover block"
-                loading="eager"
               />
               <div className="px-4 py-3 border-t border-borderlight flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal/75">
                 <span className="font-medium text-charcoal">{page.heroKicker}</span>

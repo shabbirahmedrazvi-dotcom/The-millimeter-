@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { LanguageCode } from '../data/catalogData';
 import { buildWhatsAppQuoteUrl } from '../utils/boqGenerator';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface RecentProjectSamplesSectionProps {
   language: LanguageCode;
@@ -579,9 +580,10 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       onClick={() => setActiveVideo(vid)}
                       className="relative w-full aspect-video bg-charcoal overflow-hidden block text-left cursor-pointer"
                     >
-                      <img
+                      <ResponsiveImage
                         src={vid.poster}
                         alt={vid.title}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       />
@@ -658,9 +660,10 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       onClick={() => setActivePhotoIndex(idx)}
                       className="relative w-full aspect-[4/3] bg-charcoal overflow-hidden block cursor-pointer"
                     >
-                      <img
+                      <ResponsiveImage
                         src={photo.image}
                         alt={photo.alt}
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       />
@@ -880,9 +883,11 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
             </div>
 
             <div className="relative bg-charcoal aspect-[16/10] w-full overflow-hidden">
-              <img
+              <ResponsiveImage
                 src={activePhoto.image}
                 alt={activePhoto.alt}
+                sizes="(max-width: 1023px) 100vw, 1024px"
+                priority
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain"
               />

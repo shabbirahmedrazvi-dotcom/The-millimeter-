@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   Copy,
@@ -31,7 +31,11 @@ import {
   downloadCutListCsv,
   downloadPdfBoq,
 } from '../utils/boqGenerator';
-import { Layout3DPreviewModal } from './Layout3DPreviewModal';
+const Layout3DPreviewModal = lazy(() =>
+  import('./Layout3DPreviewModal').then((m) => ({
+    default: m.Layout3DPreviewModal,
+  }))
+);
 
 export interface CabinetTemplate {
   typeId: string;
@@ -1756,14 +1760,18 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
         </div>
       </div>
 
-      <Layout3DPreviewModal
-        isOpen={preview3DOpen}
-        roomName={activePreset.name}
-        roomWidthMm={roomWidthMm}
-        roomDepthMm={roomDepthMm}
-        modules={modules}
-        onClose={() => setPreview3DOpen(false)}
-      />
+      {preview3DOpen && (
+        <Suspense fallback={null}>
+          <Layout3DPreviewModal
+            isOpen={preview3DOpen}
+            roomName={activePreset.name}
+            roomWidthMm={roomWidthMm}
+            roomDepthMm={roomDepthMm}
+            modules={modules}
+            onClose={() => setPreview3DOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

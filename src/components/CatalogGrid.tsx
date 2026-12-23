@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Plus, Scale, SlidersHorizontal } from 'lucide-react';
 import { CatalogItem, COPY_BY_LANG, LanguageCode } from '../data/catalogData';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface CatalogGridProps {
   language: LanguageCode;
@@ -156,9 +157,10 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                   aria-label={`Inspect ${item.name} specifications`}
                 >
                   {item.image && !hasImageError ? (
-                    <img
+                    <ResponsiveImage
                       src={item.image}
                       alt={`${item.name} by ${item.brand}`}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
