@@ -198,9 +198,23 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const lastTrackedPagePathRef = useRef<string | null>(null);
+
   useEffect(() => {
     applyRouteSeo(activeSeoPage);
-  }, [activeSeoPage]);
+    if (typeof window === 'undefined') return;
+    const pagePath = activeSeoPage ? activeSeoPage.path : normalizePathname(currentPath);
+    if (lastTrackedPagePathRef.current === pagePath) return;
+    lastTrackedPagePathRef.current = pagePath;
+    const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      event: 'virtual_page_view',
+      page_title: document.title,
+      page_path: pagePath,
+      page_location: `${window.location.origin}${pagePath}`,
+    });
+  }, [activeSeoPage, currentPath]);
 
   const navigateToPath = (path: string, resetBrand = true, scrollTop = true) => {
     const target = normalizePathname(path);
