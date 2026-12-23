@@ -152,11 +152,11 @@ export const CaseStudiesAndProof: React.FC<CaseStudiesAndProofProps> = ({
                   </div>
                 </div>
 
-                <div className="px-5 py-3 border-t border-borderlight bg-white flex items-center justify-between gap-2">
+                <div className="px-5 py-1 border-t border-borderlight bg-white flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onLaunchVrZone(cs.vrZone)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze-dark hover:text-charcoal cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-semibold text-bronze-dark hover:text-charcoal cursor-pointer"
                   >
                     <Compass className="w-3.5 h-3.5" />
                     <span>Inspect in 3D VR</span>
@@ -164,7 +164,7 @@ export const CaseStudiesAndProof: React.FC<CaseStudiesAndProofProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenCallbackModal(`Case Study Inquiry — ${cs.title}`)}
-                    className="text-xs font-medium text-charcoal hover:text-bronze cursor-pointer"
+                    className="inline-flex items-center min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-medium text-charcoal hover:text-bronze cursor-pointer"
                   >
                     Book Similar Audit →
                   </button>

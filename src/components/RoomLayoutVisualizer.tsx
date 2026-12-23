@@ -952,7 +952,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                         <div className="text-xs font-semibold text-charcoal truncate">
                           {item.label}
                         </div>
-                        <div className="font-mono text-[10px] text-charcoal/60 tabular-nums">
+                        <div className="font-mono text-[10px] text-charcoal/65 tabular-nums">
                           {item.widthMm}×{item.depthMm} mm · ₹{item.ratePerSqFt}/sf
                         </div>
                       </div>
@@ -982,12 +982,12 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
             <div className="px-4 py-2.5 border-b border-borderlight bg-strip/70 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-3 text-xs">
                 <span className="font-semibold text-charcoal">{activePreset.name}</span>
-                <span className="font-mono text-charcoal/60 tabular-nums hidden sm:inline">
+                <span className="font-mono text-charcoal/65 tabular-nums hidden sm:inline">
                   {formatDimension(roomWidthMm, unit)} × {formatDimension(roomDepthMm, unit)}
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -1003,7 +1003,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 border text-[11px] font-semibold rounded-[2px] cursor-pointer ${
+                  className={`inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 border text-[11px] font-semibold rounded-[2px] cursor-pointer ${
                     uploadedFloorPlan
                       ? 'bg-[#7D5A2E] text-white border-bronze'
                       : 'bg-white text-charcoal border-borderlight hover:border-bronze'
@@ -1016,7 +1016,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                   type="button"
                   onClick={() => setPreview3DOpen(true)}
                   disabled={modules.length === 0}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-charcoal hover:bg-bronze-dark disabled:opacity-45 text-white text-[11px] font-semibold rounded-[2px] cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 bg-charcoal hover:bg-bronze-dark disabled:opacity-45 text-white text-[11px] font-semibold rounded-[2px] cursor-pointer"
                 >
                   <Box className="w-3 h-3 text-bronze" />
                   <span>Preview 3D</span>
@@ -1025,7 +1025,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                   type="button"
                   onClick={() => void handleSaveAndShare()}
                   disabled={savingShare || modules.length === 0}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-borderlight hover:border-bronze text-[11px] font-semibold text-charcoal rounded-[2px] cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 bg-white border border-borderlight hover:border-bronze text-[11px] font-semibold text-charcoal rounded-[2px] cursor-pointer"
                 >
                   <Share2 className="w-3 h-3 text-bronze-dark" />
                   <span>{savingShare ? 'Saving...' : 'Share Link'}</span>
@@ -1033,7 +1033,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <button
                   type="button"
                   onClick={() => setUnit((u) => (u === 'mm' ? 'ft' : 'mm'))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-borderlight hover:border-charcoal text-[11px] font-mono rounded-[2px] cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 bg-white border border-borderlight hover:border-charcoal text-[11px] font-mono rounded-[2px] cursor-pointer"
                 >
                   <Ruler className="w-3 h-3" />
                   <span>{unit.toUpperCase()}</span>
@@ -1041,7 +1041,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowGrid((g) => !g)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 border text-[11px] font-medium rounded-[2px] cursor-pointer ${
+                  className={`inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 border text-[11px] font-medium rounded-[2px] cursor-pointer ${
                     showGrid
                       ? 'bg-charcoal text-white border-charcoal'
                       : 'bg-white text-charcoal border-borderlight'
@@ -1053,7 +1053,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSwitchPreset(presetId)}
-                  className="px-2.5 py-1 bg-white border border-borderlight hover:border-charcoal text-[11px] font-medium rounded-[2px] cursor-pointer"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 bg-white border border-borderlight hover:border-charcoal text-[11px] font-medium rounded-[2px] cursor-pointer"
                 >
                   Reset
                 </button>
@@ -1067,7 +1067,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                     setCalPoints([]);
                     onSharedLayoutCreated(null);
                   }}
-                  className="px-2.5 py-1 bg-white border border-borderlight hover:border-red-600 hover:text-red-700 text-[11px] font-medium rounded-[2px] cursor-pointer"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 bg-white border border-borderlight hover:border-red-600 hover:text-red-700 text-[11px] font-medium rounded-[2px] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -1135,7 +1135,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                             setCalibrating((prev) => !prev);
                             setCalPoints([]);
                           }}
-                          className={`inline-flex items-center gap-1 px-2 py-1 border rounded-[2px] text-[11px] font-semibold cursor-pointer ${
+                          className={`inline-flex items-center gap-1 min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 border rounded-[2px] text-[11px] font-semibold cursor-pointer ${
                             calibrating
                               ? 'bg-[#7D5A2E] text-white border-bronze'
                               : 'bg-strip text-charcoal border-borderlight hover:border-bronze'
@@ -1171,7 +1171,7 @@ export const RoomLayoutVisualizer: React.FC<RoomLayoutVisualizerProps> = ({
                         onClearFloorPlan();
                       }}
                       aria-label="Remove uploaded floor plan"
-                      className="p-1 text-charcoal/65 hover:text-red-700 cursor-pointer"
+                      className="p-2 min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-charcoal/65 hover:text-red-700 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

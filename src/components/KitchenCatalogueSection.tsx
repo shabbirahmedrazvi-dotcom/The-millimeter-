@@ -441,7 +441,7 @@ export const KitchenCatalogueSection: React.FC<KitchenCatalogueSectionProps> = (
                     </div>
 
                     <div className="pt-3 border-t border-borderlight flex items-center justify-between gap-2">
-                      <span className="text-[11px] text-charcoal/60">{sys.warranty}</span>
+                      <span className="text-[11px] text-charcoal/65">{sys.warranty}</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -471,7 +471,7 @@ export const KitchenCatalogueSection: React.FC<KitchenCatalogueSectionProps> = (
                   <button
                     type="button"
                     onClick={onOpenMaterialCompare}
-                    className="text-xs font-semibold text-bronze-dark hover:text-charcoal underline self-start sm:self-auto cursor-pointer"
+                    className="inline-flex items-center min-h-[36px] md:min-h-[32px] py-1.5 text-xs font-semibold text-bronze-dark hover:text-charcoal underline self-start sm:self-auto cursor-pointer"
                   >
                     Compare Plywood vs. HDHMR vs. Particle Board
                   </button>
@@ -595,7 +595,7 @@ export const KitchenCatalogueSection: React.FC<KitchenCatalogueSectionProps> = (
                           onClick={() =>
                             onOpenCallbackModal(`Kitchen Kit Inquiry — ${kit.name}`)
                           }
-                          className="text-xs font-semibold text-charcoal hover:text-bronze-dark underline cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] md:min-h-[32px] py-1.5 text-xs font-semibold text-charcoal hover:text-bronze-dark underline cursor-pointer"
                         >
                           Add to Quote Inquiry
                         </button>
@@ -649,13 +649,13 @@ export const KitchenCatalogueSection: React.FC<KitchenCatalogueSectionProps> = (
                     </div>
 
                     <div className="pt-2.5 border-t border-borderlight flex items-center justify-between text-xs">
-                      <span className="text-charcoal/60">Catalog Standard</span>
+                      <span className="text-charcoal/65">Catalog Standard</span>
                       <button
                         type="button"
                         onClick={() =>
                           onOpenCallbackModal(`Hardware Selection — ${hw.name}`)
                         }
-                        className="font-semibold text-charcoal hover:text-bronze-dark underline cursor-pointer"
+                        className="inline-flex items-center min-h-[36px] md:min-h-[32px] py-1.5 font-semibold text-charcoal hover:text-bronze-dark underline cursor-pointer"
                       >
                         Request Sample
                       </button>
@@ -762,7 +762,7 @@ export const KitchenCatalogueSection: React.FC<KitchenCatalogueSectionProps> = (
                   />
 
                   <div className="space-y-1">
-                    <div className="text-xs text-charcoal/60">{activeCollection.title}</div>
+                    <div className="text-xs text-charcoal/65">{activeCollection.title}</div>
                     <h4 className="text-lg font-bold text-charcoal">{selectedSwatch.name}</h4>
                     <p className="text-xs text-charcoal/70 leading-relaxed">
                       Indicative kitchen systems start below ₹1,200/sq.ft. Final pricing is shared privately after a physical sample check and site measurement.

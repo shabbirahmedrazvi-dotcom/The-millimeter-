@@ -423,7 +423,8 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                   href={profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 font-semibold underline underline-offset-2 ${
+                  aria-label={`${t.openProfile} — ${loc.cityLabel}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[36px] md:min-h-[32px] py-1.5 font-semibold underline underline-offset-2 ${
                     isSelected
                       ? 'text-bronze hover:text-white'
                       : 'text-bronze-dark hover:text-charcoal'
@@ -499,7 +500,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                 href={activeState.data?.googleMapsUri || activeProfile.shortMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bronze-dark hover:text-charcoal underline underline-offset-2 inline-flex items-center gap-1"
+                className="text-bronze-dark hover:text-charcoal underline underline-offset-2 inline-flex items-center gap-1 min-h-[36px] md:min-h-[32px] py-1.5"
               >
                 <span>Directions</span>
                 <ExternalLink className="w-3 h-3" />
@@ -595,7 +596,7 @@ const GoogleLocationsHub: React.FC<{ language: LanguageCode }> = ({ language }) 
                               href={rev.authorUri}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs sm:text-sm font-bold text-charcoal hover:text-bronze-dark underline underline-offset-2 truncate block"
+                              className="text-xs sm:text-sm font-bold text-charcoal hover:text-bronze-dark underline underline-offset-2 truncate block py-1 min-h-[28px]"
                             >
                               {rev.authorName}
                             </a>
@@ -736,7 +737,8 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                     href={loc.shortMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-charcoal hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
+                    aria-label={`${t.openProfile} — ${loc.cityLabel}`}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] md:min-h-[36px] px-4 py-2 bg-charcoal hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
                   >
                     <span>{t.openProfile}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -767,7 +769,8 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                     href={loc.shortMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-charcoal hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
+                    aria-label={`${t.openProfile} — ${loc.cityLabel}`}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] md:min-h-[36px] px-4 py-2 bg-charcoal hover:bg-bronze-dark text-white text-xs font-semibold rounded-[2px]"
                   >
                     <span>{t.openProfile}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

@@ -475,9 +475,12 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
 
                 {/* Floor Plan Upload Field */}
                 <div>
-                  <div className="block text-xs font-medium text-charcoal/80 mb-1.5">
+                  <label
+                    htmlFor="lead-floorplan"
+                    className="block text-xs font-medium text-charcoal/80 mb-1.5"
+                  >
                     Floor Plan Upload (Optional · PDF, PNG, JPG, DWG, DXF)
-                  </div>
+                  </label>
                   <input
                     ref={floorPlanInputRef}
                     id="lead-floorplan"
@@ -499,7 +502,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                           <div className="text-xs font-semibold text-charcoal truncate">
                             {uploadedFloorPlan.name}
                           </div>
-                          <div className="font-mono text-[11px] text-charcoal/60 tabular-nums">
+                          <div className="font-mono text-[11px] text-charcoal/65 tabular-nums">
                             {uploadedFloorPlan.sizeLabel} · Ready for 2D CAD &amp; BOQ Review
                           </div>
                         </div>
@@ -508,7 +511,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                         <button
                           type="button"
                           onClick={() => floorPlanInputRef.current?.click()}
-                          className="text-xs font-medium text-bronze-dark hover:text-charcoal cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] md:min-h-[32px] px-1.5 text-xs font-medium text-bronze-dark hover:text-charcoal cursor-pointer"
                         >
                           Replace
                         </button>
@@ -516,7 +519,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                           type="button"
                           onClick={onClearFloorPlan}
                           aria-label="Remove uploaded floor plan"
-                          className="p-1 text-charcoal/65 hover:text-red-700 cursor-pointer"
+                          className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-charcoal/65 hover:text-red-700 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -540,7 +543,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                           <div className="text-xs font-medium text-charcoal">
                             Click to upload or drop your builder floor plan
                           </div>
-                          <div className="text-[11px] text-charcoal/60">
+                          <div className="text-[11px] text-charcoal/65">
                             Supports PDF, JPG, PNG, SVG, DWG &amp; DXF (up to 20 MB)
                           </div>
                         </div>
@@ -623,14 +626,14 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
               <MillimeterLogo variant="light" className="h-7 w-auto" idSuffix="ftr" />
             </div>
 
-            <div className="md:col-span-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-charcoal/75">
+            <div className="md:col-span-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-charcoal/75">
               <button
                 type="button"
                 onClick={() => {
                   onNavigateBrand('all');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-charcoal cursor-pointer"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal cursor-pointer"
               >
                 Dual Home
               </button>
@@ -640,7 +643,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   onNavigateBrand('Razvi Interior');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-charcoal cursor-pointer"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal cursor-pointer"
               >
                 Razvi Turnkey
               </button>
@@ -650,7 +653,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   onNavigateBrand('the Millimeter');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-charcoal cursor-pointer"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal cursor-pointer"
               >
                 the Millimeter CNC
               </button>
@@ -670,7 +673,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   e.preventDefault();
                   onNavigateToSection('project-samples');
                 }}
-                className="hover:text-charcoal"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal"
               >
                 {s.navProjectSamples}
               </a>
@@ -690,7 +693,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   e.preventDefault();
                   onNavigateToSection('google-reviews');
                 }}
-                className="hover:text-charcoal"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal"
               >
                 {s.navGoogleReviews}
               </a>
@@ -710,25 +713,31 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   e.preventDefault();
                   onNavigateToSection('location-card');
                 }}
-                className="hover:text-charcoal"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal"
               >
                 {s.navShowroom}
               </a>
               <button
                 type="button"
                 onClick={onOpenStudioPortal}
-                className="inline-flex items-center gap-1 text-bronze-dark hover:text-charcoal font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-[44px] md:min-h-[32px] py-1 text-bronze-dark hover:text-charcoal font-semibold cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>{s.navStudioPortal}</span>
               </button>
             </div>
 
-            <div className="md:col-span-3 flex flex-wrap md:flex-col items-start md:items-end gap-x-5 gap-y-1.5 text-xs text-charcoal/75">
-              <a href="tel:+918431252002" className="font-mono hover:text-charcoal">
+            <div className="md:col-span-3 flex flex-wrap md:flex-col items-start md:items-end gap-x-5 gap-y-0.5 text-xs text-charcoal/75">
+              <a
+                href="tel:+918431252002"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 font-mono hover:text-charcoal"
+              >
                 +91 84312 52002
               </a>
-              <a href="mailto:info@themillimeter.in" className="hover:text-charcoal">
+              <a
+                href="mailto:info@themillimeter.in"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal"
+              >
                 info@themillimeter.in
               </a>
               <div className="flex items-center gap-4">
@@ -736,7 +745,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   href="https://maps.app.goo.gl/n6bnL4BTWHZav3QK8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-charcoal underline underline-offset-2"
+                  className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal underline underline-offset-2"
                 >
                   Bangalore Map
                 </a>
@@ -744,7 +753,7 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   href="https://maps.app.goo.gl/Dzpfc4cWywF85JLRA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-charcoal underline underline-offset-2"
+                  className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal underline underline-offset-2"
                 >
                   Gulbarga Map
                 </a>
@@ -754,9 +763,9 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
 
           <nav
             aria-label="Service Locations"
-            className="pt-5 border-t border-borderlight/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-charcoal/75"
+            className="pt-5 border-t border-borderlight/80 flex flex-wrap items-center gap-x-5 gap-y-0.5 text-xs text-charcoal/75"
           >
-            <span className="font-semibold text-charcoal">Service Areas:</span>
+            <span className="font-semibold text-charcoal py-1">Service Areas:</span>
             {SEO_PAGES.map((page) => (
               <a
                 key={page.slug}
@@ -775,14 +784,14 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
                   e.preventDefault();
                   onNavigatePath(page.path);
                 }}
-                className="hover:text-charcoal hover:underline underline-offset-2"
+                className="inline-flex items-center min-h-[44px] md:min-h-[32px] py-1 hover:text-charcoal hover:underline underline-offset-2"
               >
                 {page.h1}
               </a>
             ))}
           </nav>
 
-          <div className="pt-4 border-t border-borderlight/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/60">
+          <div className="pt-4 border-t border-borderlight/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/65">
             <p>© 2026 Razvi Interior × the Millimeter. Precision in Millimetre.</p>
             <p>HSR Layout, Bengaluru · Ring Road, Kalaburagi (Gulbarga)</p>
           </div>

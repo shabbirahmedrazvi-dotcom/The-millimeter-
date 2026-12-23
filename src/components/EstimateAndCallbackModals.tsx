@@ -366,6 +366,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Your Name *"
+                aria-label="Your Name"
                 className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-bronze"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -374,6 +375,7 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone / WhatsApp *"
+                  aria-label="Phone or WhatsApp number"
                   className="w-full bg-white border border-borderlight rounded-[2px] px-3 py-2 text-xs font-mono focus:outline-none focus:border-bronze"
                 />
                 <select

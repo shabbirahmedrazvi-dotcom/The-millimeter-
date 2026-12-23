@@ -318,7 +318,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 onBrandChange('all');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 brandFilter === 'all' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
@@ -332,7 +332,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 onBrandChange('Razvi Interior');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 brandFilter === 'Razvi Interior' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
@@ -346,7 +346,7 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
                 onBrandChange('the Millimeter');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 brandFilter === 'the Millimeter' && !isSeoPage
                   ? 'border-bronze text-charcoal font-semibold'
                   : 'border-transparent hover:text-bronze'
@@ -357,35 +357,35 @@ export const HeaderAndDrawer: React.FC<HeaderAndDrawerProps> = ({
             <a
               href={isSeoPage ? '/#project-samples' : '#project-samples'}
               onClick={(e) => handleSectionAnchor(e, 'project-samples')}
-              className="py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+              className="py-2 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.navProjectSamples}
             </a>
             <a
               href={isSeoPage ? '/#google-reviews' : '#google-reviews'}
               onClick={(e) => handleSectionAnchor(e, 'google-reviews')}
-              className="py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+              className="py-2 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.navGoogleReviews}
             </a>
             <a
               href={isSeoPage ? '/#kitchen-catalogue' : '#kitchen-catalogue'}
               onClick={(e) => handleSectionAnchor(e, 'kitchen-catalogue')}
-              className="hidden xl:inline-block py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+              className="hidden xl:inline-block py-2 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               Kitchen Catalogue
             </a>
             <a
               href={isSeoPage ? '/#room-planner' : '#room-planner'}
               onClick={(e) => handleSectionAnchor(e, 'room-planner')}
-              className="hidden xl:inline-block py-1 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+              className="hidden xl:inline-block py-2 border-b-2 border-transparent hover:text-bronze transition-colors whitespace-nowrap shrink-0"
             >
               {s.nav2dPlanner}
             </a>
             <button
               type="button"
               onClick={onOpenStudioPortal}
-              className="hidden xl:inline-flex items-center gap-1 py-1 border-b-2 border-transparent text-bronze-dark hover:text-charcoal font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1 py-2 border-b-2 border-transparent text-bronze-dark hover:text-charcoal font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{s.navStudioPortal}</span>

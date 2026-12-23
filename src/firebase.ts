@@ -18,7 +18,7 @@ function createFirestoreDb() {
     return initializeFirestore(
       app,
       {
-        experimentalForceLongPolling: true,
+        experimentalAutoDetectLongPolling: true,
       },
       firebaseConfig.firestoreDatabaseId
     );
@@ -110,4 +110,18 @@ async function testConnection(attempt = 1) {
   }
 }
 
-void testConnection();
+function scheduleConnectionCheck() {
+  if (typeof window === 'undefined') return;
+  const run = () => {
+    window.setTimeout(() => {
+      void testConnection();
+    }, 1000);
+  };
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run, { once: true });
+  }
+}
+
+scheduleConnectionCheck();

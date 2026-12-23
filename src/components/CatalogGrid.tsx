@@ -62,7 +62,7 @@ export const TechnicalDiagramVisual: React.FC<{
       className="w-full h-full bg-[#F2EFEA] text-charcoal p-5 flex flex-col justify-between relative overflow-hidden"
       aria-label={`${title} carcass assembly diagram`}
     >
-      <div className="flex items-center justify-between text-[11px] font-mono text-charcoal/60">
+      <div className="flex items-center justify-between text-[11px] font-mono text-charcoal/65">
         <span>IS 710 BWP CARCASS SECTION</span>
         <span className="text-bronze-dark font-medium">4-EDGE PUR</span>
       </div>
@@ -199,7 +199,7 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                   {/* Finish Swatches + Price Baseline */}
                   <div className="pt-3 border-t border-borderlight space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1 -ml-1">
                         {item.finishes.map((swatch, idx) => (
                           <button
                             key={swatch.name}
@@ -212,13 +212,17 @@ export const CatalogGrid: React.FC<CatalogGridProps> = ({
                             }
                             aria-label={`Select ${swatch.name} finish`}
                             title={`${swatch.name} (${swatch.surface})`}
-                            className={`w-5 h-5 rounded-full border transition-transform cursor-pointer ${
-                              activeSwatchIdx === idx
-                                ? 'border-charcoal scale-110 ring-1 ring-bronze ring-offset-1'
-                                : 'border-charcoal/25 hover:scale-105'
-                            }`}
-                            style={{ backgroundColor: swatch.hex }}
-                          />
+                            className="w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer group/swatch"
+                          >
+                            <span
+                              className={`w-5 h-5 rounded-full border transition-transform block ${
+                                activeSwatchIdx === idx
+                                  ? 'border-charcoal scale-110 ring-1 ring-bronze ring-offset-1'
+                                  : 'border-charcoal/25 group-hover/swatch:scale-105'
+                              }`}
+                              style={{ backgroundColor: swatch.hex }}
+                            />
+                          </button>
                         ))}
                         <span className="text-xs text-charcoal/65 truncate max-w-[140px]">
                           {activeSwatch.name}

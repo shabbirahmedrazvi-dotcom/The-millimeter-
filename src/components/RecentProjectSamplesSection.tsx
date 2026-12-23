@@ -513,6 +513,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
               ref={mediaInputRef}
               type="file"
               accept="video/mp4,video/webm,video/quicktime,image/*"
+              aria-label="Upload project video or photo sample"
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) handleUploadLocalSample(file);
@@ -612,11 +613,11 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                     </div>
                   </div>
 
-                  <div className="px-4 py-3 border-t border-borderlight bg-strip/60 flex items-center justify-between gap-2">
+                  <div className="px-4 py-1 border-t border-borderlight bg-strip/60 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setActiveVideo(vid)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze-dark hover:text-charcoal cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-semibold text-bronze-dark hover:text-charcoal cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5" />
                       <span>{t.watchVideo}</span>
@@ -628,7 +629,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1F6E43] hover:underline"
+                      className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-semibold text-[#1F6E43] hover:underline"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>WhatsApp</span>
@@ -683,11 +684,11 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                     </div>
                   </div>
 
-                  <div className="px-4 py-3 border-t border-borderlight bg-strip/60 flex items-center justify-between gap-2">
+                  <div className="px-4 py-1 border-t border-borderlight bg-strip/60 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setActivePhotoIndex(idx)}
-                      className="text-xs font-semibold text-charcoal hover:text-bronze-dark cursor-pointer"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-semibold text-charcoal hover:text-bronze-dark cursor-pointer"
                     >
                       {t.viewPhoto} →
                     </button>
@@ -696,7 +697,7 @@ export const RecentProjectSamplesSection: React.FC<RecentProjectSamplesSectionPr
                       onClick={() =>
                         onOpenCallbackModal(`Similar Finish Request — ${photo.title}`)
                       }
-                      className="text-xs font-medium text-bronze-dark hover:text-charcoal cursor-pointer"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-[32px] py-1.5 text-xs font-medium text-bronze-dark hover:text-charcoal cursor-pointer"
                     >
                       Book Free Quote
                     </button>

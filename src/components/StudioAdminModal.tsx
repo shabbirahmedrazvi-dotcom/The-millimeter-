@@ -529,6 +529,7 @@ export const StudioAdminModal: React.FC<StudioAdminModalProps> = ({
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
                           placeholder="Add private site measurement notes or finalized rate discussion..."
+                          aria-label="Private site measurement notes"
                           className="w-full border border-borderlight rounded-[2px] p-2.5 text-xs focus:outline-none focus:border-bronze"
                         />
                         <button
