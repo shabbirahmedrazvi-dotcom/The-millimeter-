@@ -97,6 +97,37 @@ function injectLcpPreload(html: string, heroImagePath: string): string {
   return cleaned.replace('</head>', `    ${preloadTag}\n  </head>`);
 }
 
+function renderHomeFallback(): string {
+  const linksHtml = SEO_PAGES.map(
+    (entry) =>
+      `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.h1)}</a></li>`
+  ).join('');
+  const blr = VERIFIED_BUSINESS.centres.bengaluru;
+  const klb = VERIFIED_BUSINESS.centres.kalaburagi;
+
+  return `<main>
+    <section>
+      <h1>Modular Kitchens, Wardrobes &amp; Home Interiors in Bengaluru and Kalaburagi</h1>
+      <p>The Millimeter designs and manufactures custom modular kitchens, wardrobes and fitted home interiors for apartments, independent houses and villas. Our team combines space planning with factory-made cabinetry, CNC panel processing and coordinated installation.</p>
+      <p>Choose from modular kitchen layouts, sliding and hinged wardrobes, walk-in storage, TV units, crockery cabinets and bathroom vanities. Material options include IS 710 BWP plywood, HDHMR and SS304 for suitable applications, with a choice of shutter finishes and soft-close hardware.</p>
+    </section>
+    <nav aria-label="Services by city">
+      <h2>Explore our services</h2>
+      <ul>${linksHtml}</ul>
+    </nav>
+    <section>
+      <h2>Visit The Millimeter experience centres</h2>
+      <h3>Bengaluru — HSR Layout</h3>
+      <p>${escapeHtml(blr.fullAddress)}</p>
+      <p><a href="${escapeHtml(blr.mapsUrl)}">Get directions to our Bengaluru studio</a></p>
+      <h3>Kalaburagi (Gulbarga) — Ring Road</h3>
+      <p>${escapeHtml(klb.fullAddress)}</p>
+      <p><a href="${escapeHtml(klb.mapsUrl)}">Get directions to our Kalaburagi studio</a></p>
+      <p>Both experience centres are open ${escapeHtml(VERIFIED_BUSINESS.hoursDisplay)}. Call <a href="tel:${escapeHtml(VERIFIED_BUSINESS.phoneE164)}">${escapeHtml(VERIFIED_BUSINESS.phoneDisplay)}</a> or email <a href="mailto:${escapeHtml(VERIFIED_BUSINESS.email)}">${escapeHtml(VERIFIED_BUSINESS.email)}</a> to arrange a consultation.</p>
+    </section>
+  </main>`;
+}
+
 function renderFallbackBody(page: SeoPageData): string {
   const centre = VERIFIED_BUSINESS.centres[page.city];
   const linksHtml = SEO_PAGES.map(
@@ -244,6 +275,7 @@ function main(): void {
     homeHtml,
     '/src/assets/images/hero_modular_kitchen_1797566557472.jpg'
   );
+  homeHtml = replaceRootContent(homeHtml, renderHomeFallback());
   verifyHtml(homeHtml, 'dist/index.html', HOME_SEO.canonical);
   fs.writeFileSync(INDEX_HTML_PATH, homeHtml, 'utf8');
 
