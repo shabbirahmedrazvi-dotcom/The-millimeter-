@@ -127,10 +127,10 @@ export const HOME_SEO = {
   canonical: `${SITE_URL}/`,
   title: 'The Millimeter | Modular Kitchens, Wardrobes & Home Interiors',
   metaDescription:
-    'Explore custom modular kitchens, wardrobes and complete home interiors by The Millimeter. Visit our Bengaluru or Kalaburagi experience centres for a design consultation.',
+    'Precision modular furniture manufacturing & showroom in Bengaluru and Kalaburagi. Factory-made modular kitchens, custom wardrobes & turnkey home interiors.',
   robots: 'index, follow, max-image-preview:large',
   ogImage: DEFAULT_OG_IMAGE,
-  ogImageAlt: 'Modern modular island kitchen built with precision CNC joinery by The Millimeter',
+  ogImageAlt: 'Factory-made modular island kitchen built with precision CNC joinery by The Millimeter',
 };
 
 export const SEO_PAGES: SeoPageData[] = [
@@ -143,51 +143,51 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'modular-kitchens',
     serviceLabel: 'Modular Kitchens',
-    title: 'Modular Kitchens in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Modular Kitchen Designers in Bengaluru | Price & HSR Studio',
     metaDescription:
-      'Custom CNC modular kitchens in Bengaluru built with IS 710 BWP plywood, HDHMR, SS304 hardware, and PUR edge banding. Visit our HSR Layout experience centre.',
-    h1: 'Modular Kitchens in Bengaluru',
-    heroKicker: 'HSR Layout Studio & Factory-Finished Cabinetry',
+      'Check modular kitchen price in Bengaluru. Factory-made acrylic, laminate & BWP 710 plywood kitchens with Blum hardware by our HSR Layout designers. Book now.',
+    h1: 'Modular Kitchen Designers in Bengaluru',
+    heroKicker: 'HSR Layout Studio · Factory-Made Modular Kitchens',
     heroLead:
-      'Plan a straight, parallel, L-shaped, U-shaped, or island modular kitchen engineered to ±0.1 mm CNC accuracy for Bengaluru apartments and independent homes. Inspect live shutters, hinge motion, and finish samples at our HSR Layout experience centre.',
+      'Work with modular kitchen designers in HSR Layout for straight, parallel, L-shaped, U-shaped, and luxury island kitchens built to ±0.1 mm CNC accuracy. Compare acrylic and laminate modular kitchens, IS 710 BWP plywood carcasses, and Blum hardware live at our Bengaluru showroom.',
     heroImage: '/src/assets/images/project_hsr_kitchen_sample_1797573543367.jpg',
-    heroImageAlt: 'Modular kitchen installation with handleless shutters and warm lighting in HSR Layout, Bengaluru',
-    localContextHeading: 'Engineered for Everyday Bengaluru Cooking & Compact Utility Layouts',
+    heroImageAlt: 'Factory-made modular kitchen installation with handleless shutters in HSR Layout, Bengaluru',
+    localContextHeading: 'Factory-Made Modular Kitchens for Bengaluru Apartments & Luxury Homes',
     localContextParagraphs: [
-      'Kitchen footprints in Bengaluru apartments demand thoughtful zoning between wet sinks, tall pantry storage, built-in ovens, and heavy-duty cookware drawers. Rather than relying on rough site carpentry, The Millimeter cuts, pre-bores, and PUR edge-bands every kitchen panel on CNC machinery so carcasses stay square and moisture-sealed around sinks and dishwashers.',
-      'Visit our experience centre at 27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout to compare IS 710 BWP marine ply, HDHMR, and SS304 stainless steel kitchen bodies alongside PU, acrylic, MDF, and marine-ply shutter swatches.',
+      'Kitchen footprints in Bengaluru apartments demand thoughtful zoning between wet sinks, tall pantry storage, built-in ovens, and heavy-duty cookware drawers. Rather than relying on rough site carpentry, our precision modular furniture manufacturing line cuts, pre-bores, and PUR edge-bands ready-made modular kitchen cabinet modules for homes across Bengaluru and India.',
+      'Visit our modular furniture showroom at 27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout to compare IS 710 BWP marine ply, HDHMR, and SS304 stainless steel kitchen bodies alongside acrylic, laminate, PU, and marine-ply shutter swatches plus Blum and Hettich hardware demos.',
     ],
-    highlightsHeading: 'Kitchen Configurations Available in Bengaluru',
+    highlightsHeading: 'Modular Kitchen Systems & Finishes in Bengaluru',
     highlights: [
       {
-        title: 'L-Shaped & Parallel Kitchens',
+        title: 'Acrylic & Laminate Modular Kitchens',
         detail:
-          'Balanced work-triangle layouts designed for 2BHK and 3BHK apartments with separate prep, cooking, and wet sink zones plus dedicated utility access.',
+          'Choose mirror-gloss acrylic modular kitchen shutters for bright contemporary spaces or scratch-resistant matte and woodgrain laminate modular kitchens in Bengaluru for easy daily maintenance.',
       },
       {
-        title: 'U-Shaped, G-Shaped & Island Kitchens',
+        title: 'L-Shaped, Parallel & Luxury Island Kitchens',
         detail:
-          'Expanded storage runs with peninsula breakfast counters, tall appliance towers, and deep pot-and-pan drawers for villas and open-plan living rooms.',
+          'Balanced work-triangle layouts for 2BHK and 3BHK apartments, plus expansive U-shaped, G-shaped, and luxury modular kitchen designs with island breakfast counters for villas.',
       },
       {
-        title: 'SS304 Steel & Waterproof Sink Bases',
+        title: 'BWP 710 Plywood & SS304 Sink Bases',
         detail:
-          'Moisture-resistant carcass options including IS 710 BWP marine ply and powder-coated SS304 frameworks suited for humid kitchen environments.',
+          'Build long-lasting BWP 710 plywood modular kitchens with waterproof marine-grade carcasses, HDHMR options, and powder-coated SS304 frameworks suited for humid wet zones.',
       },
       {
-        title: 'Ergonomic Internal Accessories',
+        title: 'Blum Hardware & Modular Cabinet Modules',
         detail:
-          'Cooking kits, thali and dish baskets, bottle pull-outs, waste bins, D-tray corner carousels, cargoman larders, chimney top units, and water purifier cabinets.',
+          'Equip ready-made kitchen cabinet modules with Blum and Hettich soft-close hinges, lift-ups, tandem drawers, bottle pull-outs, D-tray corner carousels, and tall pantry larders.',
       },
     ],
     specsHeading: 'Factory Specifications & Finish Options',
     specifications: [
-      { label: 'Core Carcass Options', value: '18 mm IS 710 BWP Marine Ply, HDHMR, or SS304 Steel' },
+      { label: 'Core Carcass Options', value: '18 mm IS 710 BWP Plywood, HDHMR, or SS304 Steel' },
       { label: 'Machining Tolerance', value: '±0.1 mm CNC cutting & pre-bored hardware alignment' },
       { label: 'Edge Sealing', value: '0.8 mm German PUR hot-melt edge banding' },
-      { label: 'Shutter Finishes', value: 'High-gloss acrylic, PU matte/gloss, MDF & marine ply palettes' },
+      { label: 'Shutter Finishes', value: 'Acrylic, laminate, PU matte/gloss, MDF & marine ply palettes' },
       { label: 'Hardware Systems', value: 'Blum / Hettich soft-close hinges, lift-ups & tandem drawer sliders' },
-      { label: 'Indicative Pricing', value: 'Starting below ₹1,200/sq.ft · Final quote shared after site measurement' },
+      { label: 'Indicative Pricing', value: 'Base modules starting below ₹1,200/sq.ft · Final quote after site measurement' },
     ],
     processSteps: [
       {
@@ -200,31 +200,31 @@ export const SEO_PAGES: SeoPageData[] = [
       },
       {
         title: 'CNC Manufacturing & Clean Fitment',
-        detail: 'Panels arrive pre-drilled and edge-sealed for quiet, dust-minimized installation and hardware calibration.',
+        detail: 'Pre-drilled, factory-made modular kitchen panels arrive edge-sealed for quiet, dust-minimized installation and hardware calibration.',
       },
     ],
     serviceAreasNote:
-      'Consultations and site measurements are coordinated from our HSR Layout, Bengaluru experience centre (7th Sector, ITI Layout).',
+      'Consultations and site measurements are coordinated by our modular kitchen designers from our HSR Layout, Bengaluru experience centre (7th Sector, ITI Layout).',
     faq: [
       {
-        question: 'Can I compare plywood, HDHMR, and SS304 kitchen options in person in Bengaluru?',
+        question: 'What determines the modular kitchen price in Bengaluru?',
         answer:
-          'Yes. At our HSR Layout experience centre (27, Cross 15 Main, ITI Layout, 7th Sector), you can inspect carcass core sections, PU/acrylic/marine-ply shutter swatches, and soft-close hinge and drawer mechanisms before finalizing your layout.',
+          'Indicative base rates for ready-made kitchen modules start below ₹1,200/sq.ft. Your final modular kitchen price in Bengaluru depends on exact wall measurements, carcass material (IS 710 BWP plywood, HDHMR, or SS304), shutter finish (laminate, acrylic, or PU), and Blum or Hettich hardware and internal accessories. A private itemized quote is shared after site measurement.',
       },
       {
-        question: 'Which modular kitchen layouts work best for Bengaluru apartments?',
+        question: 'Should I choose an acrylic or laminate modular kitchen in Bengaluru?',
         answer:
-          'Compact apartments typically perform best with parallel or L-shaped kitchens because they maximize counter depth and preserve clear movement to the utility balcony. Larger open-plan homes often accommodate U-shaped or island configurations.',
+          'An acrylic modular kitchen offers a high-gloss reflective finish ideal for compact or luxury modern layouts, while a laminate modular kitchen in Bengaluru provides strong scratch resistance, warm textures, and a practical price point for heavy daily cooking. Both can be inspected side by side at our HSR Layout studio.',
       },
       {
-        question: 'How is the final cost of a modular kitchen calculated?',
+        question: 'Do you supply BWP 710 plywood modular kitchens with Blum hardware?',
         answer:
-          'Indicative base module pricing starts below ₹1,200/sq.ft. Your final itemized quote depends on exact wall measurements, carcass grade (BWP, HDHMR, or SS304), shutter finish, and internal basket or corner accessories, and is finalized privately after site measurement.',
+          'Yes. We build factory-made modular kitchens using 18 mm IS 710 BWP marine plywood, HDHMR, or SS304 cores paired with genuine Blum or Hettich soft-close hinges, lift-up stays, and tandem drawer systems.',
       },
       {
-        question: 'How can I request a modular kitchen estimate from The Millimeter?',
+        question: 'Do you manufacture modular kitchen cabinet modules across India?',
         answer:
-          'Call +91 84312 52002, email info@themillimeter.in, share your floor plan on WhatsApp, or book a site measurement directly through the enquiry form on this page.',
+          'Yes. From our precision CNC factory line, we engineer pre-bored, PUR edge-banded modular kitchen cabinet modules with ready-made base, wall, sink, corner, and tall unit formats—delivering factory consistency with local consultation from HSR Layout, Bengaluru and Kalaburagi.',
       },
     ],
     relatedSlugs: [
@@ -244,19 +244,19 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'wardrobes',
     serviceLabel: 'Wardrobes',
-    title: 'Custom Wardrobes in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Custom Modular Wardrobe Manufacturer Bangalore | Millimeter',
     metaDescription:
-      'Sliding, hinged, and walk-in wardrobes in Bengaluru crafted on CNC machines with pre-bored soft-close hardware and custom interiors. Visit HSR Layout studio.',
-    h1: 'Custom Wardrobes in Bengaluru',
-    heroKicker: 'Floor-to-Ceiling Storage with Precision Joinery',
+      'Custom modular wardrobe manufacturer in Bangalore offering HDHMR & BWP 710 CNC sliding, hinged & walk-in wardrobe designs. Visit our HSR Layout showroom.',
+    h1: 'Custom Modular Wardrobes in Bengaluru',
+    heroKicker: 'CNC Modular Wardrobe Manufacturer · HSR Layout Studio',
     heroLead:
-      'Maximize bedroom wall height with factory-built sliding, hinged, glass-profile, and walk-in wardrobes engineered by The Millimeter. Every shelf pin, hinge cup, and drawer slide is CNC pre-bored for crisp shutter gaps and long-term alignment.',
+      'Work directly with a CNC modular wardrobe manufacturer in Bangalore for custom sliding, hinged, glass-profile, and walk-in wardrobes. Precision modular furniture manufacturing ensures every HDHMR and BWP 710 panel, shelf pin, and soft-close hinge cup aligns to ±0.1 mm.',
     heroImage: '/src/assets/images/wardrobe_walkin_system_1797566558834.jpg',
-    heroImageAlt: 'Custom floor-to-ceiling walk-in wardrobe system with internal drawers and hanging zones',
-    localContextHeading: 'Smart Bedroom Storage Tailored to Bengaluru Homes',
+    heroImageAlt: 'Custom floor-to-ceiling modular wardrobe design with internal drawers and hanging zones in Bangalore',
+    localContextHeading: 'HDHMR Modular Wardrobe Designs Tailored to Bengaluru Homes',
     localContextParagraphs: [
-      'Modern bedrooms require generous hanging space, deep folded-linen shelves, loft storage, and clutter-free dressing nooks without blocking walkway clearances. Our CNC-fabricated wardrobe systems make full use of ceiling height with straight shutter reveals and smooth door travel.',
-      'Whether you need sleek sliding wardrobes for compact guest rooms or bronze-tinted glass walk-in closets for master suites, you can inspect core boards, sliding tracks, and shutter finishes firsthand at our HSR Layout experience centre.',
+      'Modern bedrooms require generous hanging space, deep folded-linen shelves, loft storage, and clutter-free dressing nooks without blocking walkway clearances. Our HDHMR modular wardrobe designs and IS 710 BWP plywood carcasses deliver straight shutter reveals and durable screw-holding strength.',
+      'Whether you need sleek sliding wardrobes for compact guest rooms or bronze-tinted glass walk-in closets for master suites, you can inspect core boards, sliding tracks, and shutter finishes firsthand at our HSR Layout modular furniture showroom.',
     ],
     highlightsHeading: 'Wardrobe Styles Built to Order',
     highlights: [
@@ -323,9 +323,14 @@ export const SEO_PAGES: SeoPageData[] = [
           'Yes. We offer aluminium-framed glass wardrobe fronts alongside solid acrylic, PU, laminate, and veneer-style finishes, all supported by soft-close hardware options you can test at the HSR Layout studio.',
       },
       {
-        question: 'How do I book a wardrobe site measurement in Bengaluru?',
+        question: 'Is HDHMR a good core material for modular wardrobe design?',
         answer:
-          'Click Book Site Visit, message our team via WhatsApp with your room dimensions, or call +91 84312 52002.',
+          'Yes. High-density HDHMR modular wardrobe designs offer smooth flat surfaces ideal for PU, acrylic, and laminate shutters, strong moisture resistance, and crisp CNC edge profiling. We also offer IS 710 BWP marine plywood for high-humidity bedrooms.',
+      },
+      {
+        question: 'How do I book a custom modular wardrobe measurement in Bangalore?',
+        answer:
+          'Click Book Site Visit, message our CNC modular wardrobe team via WhatsApp with your room dimensions, or call +91 84312 52002.',
       },
     ],
     relatedSlugs: [
@@ -345,19 +350,19 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'home-interiors',
     serviceLabel: 'Complete Home Interiors',
-    title: 'Complete Home Interiors in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Turnkey Home Interior Designers Bengaluru | HSR Layout',
     metaDescription:
-      'End-to-end home interiors in Bengaluru combining Razvi Interior turnkey execution with The Millimeter CNC kitchens, wardrobes, TV units, and vanities.',
-    h1: 'Complete Home Interiors in Bengaluru',
-    heroKicker: 'Turnkey Design + Precision CNC Manufacturing Under One Roof',
+      'Turnkey home interior designers & residential contractor in Bengaluru & HSR Layout. Explore 2BHK & 3BHK interior design cost factors at our Bangalore studio.',
+    h1: 'Turnkey Home Interior Designers in Bengaluru',
+    heroKicker: 'HSR Layout Designers · Residential Interior Contractor & CNC Factory',
     heroLead:
-      'Unify your modular kitchen, bedroom wardrobes, living TV media wall, crockery unit, foyer storage, and bathroom vanities with one coordinated design and factory team. Razvi Interior × the Millimeter pairs on-site project management with factory-finished joinery.',
+      'Unify your modular kitchen, bedroom wardrobes, living TV media wall, crockery unit, foyer storage, and bathroom vanities with turnkey interior designers in Bengaluru. Razvi Interior × the Millimeter acts as your single residential interior contractor backed by our Bangalore modular furniture showroom.',
     heroImage: '/src/assets/images/living_tv_console_1797566557790.jpg',
-    heroImageAlt: 'Complete living room interior with custom TV console wall panel and warm ambient lighting',
-    localContextHeading: 'Coordinated Whole-Home Execution for Bengaluru Apartments & Villas',
+    heroImageAlt: 'Turnkey living room interior with custom TV console wall panel designed in HSR Layout, Bengaluru',
+    localContextHeading: 'Coordinated Whole-Home Execution for 2BHK, 3BHK & Villa Projects',
     localContextParagraphs: [
-      'When multiple local contractors handle kitchens, wardrobes, TV panels, and false ceilings separately, finishes clash and timelines slip. Our dual-brand model keeps design intent, electrical coordination, material palettes, and CNC cabinet production connected from first sketch to handover.',
-      'Meet our team at our HSR Layout experience centre to review full-home layouts, inspect physical material boards, compare waterproof core options, and plan room-by-room priorities around your budget and move-in schedule.',
+      'When multiple local contractors handle kitchens, wardrobes, TV panels, and false ceilings separately, finishes clash and timelines slip. Our dual-brand model keeps design intent, electrical coordination, material palettes, and precision modular furniture manufacturing connected from first sketch to handover.',
+      'Meet our home interior designers in HSR Layout to review 2BHK and 3BHK layouts, inspect physical material boards at our modular furniture showroom in Bangalore, and plan room-by-room priorities around your budget and move-in schedule.',
     ],
     highlightsHeading: 'Scope Covered in Complete Home Interiors',
     highlights: [
@@ -424,9 +429,14 @@ export const SEO_PAGES: SeoPageData[] = [
           'Razvi Interior handles turnkey design coordination, room layout planning, and site execution, while The Millimeter produces pre-bored, PUR edge-banded cabinetry to ±0.1 mm tolerances—avoiding inconsistent on-site manual cutting.',
       },
       {
-        question: 'Where is the Bengaluru experience centre located?',
+        question: 'How are 2BHK and 3BHK interior design costs calculated in Bangalore?',
         answer:
-          '27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout, Bengaluru, Karnataka 560068. Open Tue – Sun: 10:30 AM – 8:00 PM.',
+          'Your 2BHK or 3BHK interior design cost in Bangalore depends on room-by-room cabinet area, core board selection (IS 710 BWP plywood, HDHMR, or SS304 for wet zones), shutter finish (laminate, acrylic, or PU), Blum/Hettich hardware, and turnkey site scope such as TV panels, crockery units, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized BOQ finalized privately after site measurement.',
+      },
+      {
+        question: 'Where is your modular furniture showroom in Bangalore located?',
+        answer:
+          'Our HSR Layout experience centre is at 27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout, Bengaluru, Karnataka 560068. Open Tue – Sun: 10:30 AM – 8:00 PM.',
       },
     ],
     relatedSlugs: [
@@ -446,13 +456,13 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'Ring Road, Gulbarga Experience Centre',
     service: 'modular-kitchens',
     serviceLabel: 'Modular Kitchens',
-    title: 'Modular Kitchens in Kalaburagi (Gulbarga) | The Millimeter',
+    title: 'Modular Kitchen Designers Kalaburagi (Gulbarga) | Millimeter',
     metaDescription:
-      'Factory-finished modular kitchens in Kalaburagi (Gulbarga) with IS 710 BWP ply, SS304 options, PUR edge banding, and soft-close hardware. Visit Ring Road studio.',
-    h1: 'Modular Kitchens in Kalaburagi (Gulbarga)',
+      'Trusted modular kitchen designers in Kalaburagi (Gulbarga) for factory-made BWP 710, HDHMR & SS304 kitchens with PUR sealing. Visit our Ring Road studio.',
+    h1: 'Modular Kitchen Designers in Kalaburagi (Gulbarga)',
     heroKicker: 'Ring Road, Nizampur Experience Centre',
     heroLead:
-      'Upgrade independent houses, duplex homes, and new apartments in Kalaburagi (Gulbarga) with CNC-precision modular kitchens built for heavy daily cooking, generous dry-storage pantries, and durable moisture protection around wet zones.',
+      'Work with modular kitchen designers in Kalaburagi (Gulbarga) to upgrade independent houses, duplex homes, and apartments with factory-made CNC kitchens built for heavy daily cooking, generous dry-storage pantries, and durable moisture protection around wet zones.',
     heroImage: '/src/assets/images/cnc_modular_factory_1797566557566.jpg',
     heroImageAlt: 'Precision CNC modular kitchen manufacturing line delivering pre-bored panels',
     localContextHeading: 'Built for Heavy-Duty Family Kitchens in Kalaburagi (Gulbarga)',
@@ -547,13 +557,13 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'Ring Road, Gulbarga Experience Centre',
     service: 'wardrobes',
     serviceLabel: 'Wardrobes',
-    title: 'Custom Wardrobes in Kalaburagi (Gulbarga) | The Millimeter',
+    title: 'Modular Wardrobe Kalaburagi (Gulbarga) | The Millimeter',
     metaDescription:
-      'Custom sliding, hinged, and loft wardrobes in Kalaburagi (Gulbarga) crafted with CNC precision, BWP ply or HDHMR cores, and soft-close fittings. Call today.',
-    h1: 'Custom Wardrobes in Kalaburagi (Gulbarga)',
+      'Custom CNC modular wardrobe designs in Kalaburagi (Gulbarga) with HDHMR or BWP 710 plywood, sliding & loft options. Visit our Ring Road showroom today.',
+    h1: 'Custom Modular Wardrobes in Kalaburagi (Gulbarga)',
     heroKicker: 'Ring Road Studio & Precision Bedroom Storage',
     heroLead:
-      'Design spacious floor-to-ceiling wardrobes engineered for Kalaburagi (Gulbarga) bedrooms, duplexes, and villas. From sliding track shutters to classic hinged lofts and glass-door closets, every unit is factory-machined for tight alignment and smooth daily use.',
+      'Design spacious floor-to-ceiling modular wardrobes in Kalaburagi (Gulbarga) for bedrooms, duplexes, and villas. From sliding track shutters to classic hinged lofts and glass-door closets, every HDHMR and BWP 710 unit is factory-machined for tight alignment and smooth daily use.',
     heroImage: '/src/assets/images/project_glass_wardrobe_sample_1797573543404.jpg',
     heroImageAlt: 'Custom bedroom wardrobe with tinted glass shutters and organised internal shelving',
     localContextHeading: 'Durable High-Volume Wardrobes for Kalaburagi Homes',
@@ -648,19 +658,19 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'Ring Road, Gulbarga Experience Centre',
     service: 'home-interiors',
     serviceLabel: 'Complete Home Interiors',
-    title: 'Complete Home Interiors in Kalaburagi (Gulbarga) | The Millimeter',
+    title: 'Interior Designers in Gulbarga (Kalaburagi) | Turnkey Homes',
     metaDescription:
-      'Turnkey home interiors in Kalaburagi (Gulbarga) covering modular kitchens, wardrobes, TV walls, crockery units, and bath vanities. Visit Ring Road centre.',
-    h1: 'Complete Home Interiors in Kalaburagi (Gulbarga)',
-    heroKicker: 'Razvi Interior × the Millimeter — Registered in Kalaburagi',
+      'Turnkey interior contractor & designers in Gulbarga (Kalaburagi). Explore home interior cost factors for modular kitchens, wardrobes & full homes. Book visit.',
+    h1: 'Interior Designers in Gulbarga (Kalaburagi)',
+    heroKicker: 'Turnkey Interior Contractor · Registered in Kalaburagi',
     heroLead:
-      'Bring together your modular kitchen, bedroom wardrobes, living room TV console, dining crockery unit, foyer cabinetry, and bathroom vanities under one coordinated plan. Explore turnkey execution backed by precision CNC cabinetry from our Kalaburagi experience centre.',
+      'Partner with trusted interior designers in Gulbarga (Kalaburagi) to unify your modular kitchen, bedroom wardrobes, living room TV console, dining crockery unit, foyer cabinetry, and bathroom vanities under one turnkey interior contractor backed by precision CNC manufacturing.',
     heroImage: '/src/assets/images/project_kalaburagi_villa_living_1797573543207.jpg',
-    heroImageAlt: 'Completed villa living room interior with precision wood panelling and media unit in Kalaburagi',
-    localContextHeading: 'Unified Design & Factory Craftsmanship Across Every Room',
+    heroImageAlt: 'Completed villa living room interior by turnkey interior designers in Gulbarga (Kalaburagi)',
+    localContextHeading: 'Turnkey Home Interiors & Transparent Cost Planning in Kalaburagi',
     localContextParagraphs: [
-      'Building or renovating a full home in Kalaburagi (Gulbarga) is smoother when one responsible team coordinates kitchens, wardrobes, living walls, crockery units, and vanities. Razvi Consumer Products Private Limited (operating Razvi Interior × the Millimeter) is registered in Nizampur, Kalaburagi, serving families with both design consultation and CNC-engineered modular units.',
-      'Visit our experience centre at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur to walk through material samples, view recent finished project photos and videos, and build a clear room-by-room plan before work begins.',
+      'Building or renovating a full home in Kalaburagi (Gulbarga) is smoother when one turnkey interior contractor coordinates kitchens, wardrobes, living walls, crockery units, and vanities. Razvi Consumer Products Private Limited (operating Razvi Interior × the Millimeter) is registered in Nizampur, Kalaburagi, serving families with both design consultation and CNC-engineered modular units.',
+      'Visit our experience centre at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur to walk through material samples, understand home interior cost factors in Gulbarga, and build a clear room-by-room plan before work begins.',
     ],
     highlightsHeading: 'Whole-Home Spaces We Design & Build',
     highlights: [
@@ -727,6 +737,11 @@ export const SEO_PAGES: SeoPageData[] = [
           'Yes. With experience centres in both Kalaburagi (Ring Road, Nizampur) and Bengaluru (HSR Layout), our team can coordinate specifications, finishes, and site visits across both cities.',
       },
       {
+        question: 'How is home interior cost calculated in Gulbarga (Kalaburagi)?',
+        answer:
+          'Your home interior cost in Gulbarga depends on total cabinet and wardrobe area, carcass material (IS 710 BWP plywood, HDHMR, or SS304 for kitchens), shutter finish (laminate, acrylic, or PU), hardware selection, and turnkey scope including TV units, crockery storage, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized quote finalized privately after site measurement.',
+      },
+      {
         question: 'What are the showroom timings and contact details for Kalaburagi?',
         answer:
           'Open Tue – Sun: 10:30 AM – 8:00 PM at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi, Karnataka 585104. Phone: +91 84312 52002 | Email: info@themillimeter.in.',
@@ -776,7 +791,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         logo: DEFAULT_LOGO_URL,
         image: DEFAULT_OG_IMAGE,
         description:
-          'Precision CNC modular kitchens, custom wardrobes, and complete home interiors serving Bengaluru and Kalaburagi (Gulbarga), Karnataka, India.',
+          'Precision modular furniture manufacturing and showroom offering factory-made modular kitchens, cabinet modules, custom wardrobes, and turnkey home interiors in Bengaluru (HSR Layout) and Kalaburagi (Gulbarga), India.',
         contactPoint: [
           {
             '@type': 'ContactPoint',
