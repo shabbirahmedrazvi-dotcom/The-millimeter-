@@ -125,9 +125,9 @@ export const VERIFIED_BUSINESS = {
 export const HOME_SEO = {
   path: '/',
   canonical: `${SITE_URL}/`,
-  title: 'The Millimeter | Modular Kitchens, Wardrobes & Home Interiors',
+  title: 'Modular Kitchens & Wardrobes in Bengaluru & Kalaburagi',
   metaDescription:
-    'Explore custom modular kitchens, wardrobes and complete home interiors by The Millimeter. Visit our Bengaluru or Kalaburagi experience centres for a design consultation.',
+    'Explore modular kitchens, custom wardrobes and complete home interiors in Bengaluru and Kalaburagi. Visit a local design studio.',
   robots: 'index, follow, max-image-preview:large',
   ogImage: DEFAULT_OG_IMAGE,
   ogImageAlt: 'Modern modular island kitchen built with precision CNC joinery by The Millimeter',
@@ -143,7 +143,7 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'modular-kitchens',
     serviceLabel: 'Modular Kitchens',
-    title: 'Modular Kitchens in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Modular Kitchens in Bengaluru | The Millimeter',
     metaDescription:
       'Custom CNC modular kitchens in Bengaluru built with IS 710 BWP plywood, HDHMR, SS304 hardware, and PUR edge banding. Visit our HSR Layout experience centre.',
     h1: 'Modular Kitchens in Bengaluru',
@@ -244,7 +244,7 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'wardrobes',
     serviceLabel: 'Wardrobes',
-    title: 'Custom Wardrobes in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Custom Wardrobes in Bengaluru | The Millimeter',
     metaDescription:
       'Sliding, hinged, and walk-in wardrobes in Bengaluru crafted on CNC machines with pre-bored soft-close hardware and custom interiors. Visit HSR Layout studio.',
     h1: 'Custom Wardrobes in Bengaluru',
@@ -345,7 +345,7 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'HSR Layout Experience Centre',
     service: 'home-interiors',
     serviceLabel: 'Complete Home Interiors',
-    title: 'Complete Home Interiors in Bengaluru | The Millimeter & Razvi Interior',
+    title: 'Home Interiors in Bengaluru | The Millimeter',
     metaDescription:
       'End-to-end home interiors in Bengaluru combining Razvi Interior turnkey execution with The Millimeter CNC kitchens, wardrobes, TV units, and vanities.',
     h1: 'Complete Home Interiors in Bengaluru',
@@ -448,7 +448,7 @@ export const SEO_PAGES: SeoPageData[] = [
     serviceLabel: 'Modular Kitchens',
     title: 'Modular Kitchens in Kalaburagi (Gulbarga) | The Millimeter',
     metaDescription:
-      'Factory-finished modular kitchens in Kalaburagi (Gulbarga) with IS 710 BWP ply, SS304 options, PUR edge banding, and soft-close hardware. Visit Ring Road studio.',
+      'Get a modular kitchen in Kalaburagi (Gulbarga), with BWP plywood, HDHMR options, PUR edge sealing and soft-close fittings. Visit our Ring Road studio.',
     h1: 'Modular Kitchens in Kalaburagi (Gulbarga)',
     heroKicker: 'Ring Road, Nizampur Experience Centre',
     heroLead:
