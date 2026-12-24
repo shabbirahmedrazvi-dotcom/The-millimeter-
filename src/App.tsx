@@ -53,6 +53,7 @@ const MillimeterCabinetPage = lazy(() =>
 );
 import { getSeoPageByPath, normalizePathname } from './data/seoPages';
 import { applyRouteSeo } from './utils/seo';
+import { trackGtagEvent } from './utils/analytics';
 import {
   createFloorPlanThumbnail,
   loadSharedLayoutFromFirestore,
@@ -215,6 +216,37 @@ export default function App() {
       page_location: `${window.location.origin}${pagePath}`,
     });
   }, [activeSeoPage, currentPath]);
+
+  useEffect(() => {
+    const handleGlobalClick = (event: MouseEvent) => {
+      const target = event.target;
+      const el =
+        target instanceof Element
+          ? target
+          : target instanceof Node
+            ? target.parentElement
+            : null;
+      const link = el?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+
+      const rawHref = (link.getAttribute('href') || '').trim().toLowerCase();
+      const resolvedHref = (link.href || '').toLowerCase();
+
+      if (
+        rawHref.includes('wa.me') ||
+        rawHref.includes('whatsapp.com') ||
+        resolvedHref.includes('wa.me') ||
+        resolvedHref.includes('whatsapp.com')
+      ) {
+        trackGtagEvent('whatsapp_click', { link_url: link.href });
+      } else if (rawHref.startsWith('tel:') || resolvedHref.startsWith('tel:')) {
+        trackGtagEvent('phone_click', { link_url: link.href });
+      }
+    };
+
+    document.addEventListener('click', handleGlobalClick, { capture: true });
+    return () => document.removeEventListener('click', handleGlobalClick, { capture: true });
+  }, []);
 
   const navigateToPath = (path: string, resetBrand = true, scrollTop = true) => {
     const target = normalizePathname(path);
