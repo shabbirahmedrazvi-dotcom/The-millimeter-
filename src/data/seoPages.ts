@@ -648,7 +648,7 @@ export const SEO_PAGES: SeoPageData[] = [
     cityBadge: 'Ring Road, Gulbarga Experience Centre',
     service: 'home-interiors',
     serviceLabel: 'Complete Home Interiors',
-    title: 'Complete Home Interiors in Kalaburagi (Gulbarga) | The Millimeter',
+    title: 'Complete Home Interiors in Kalaburagi | The Millimeter',
     metaDescription:
       'Turnkey home interiors in Kalaburagi (Gulbarga) covering modular kitchens, wardrobes, TV walls, crockery units, and bath vanities. Visit Ring Road centre.',
     h1: 'Complete Home Interiors in Kalaburagi (Gulbarga)',
