@@ -170,9 +170,9 @@ export const SEO_PAGES: SeoPageData[] = [
           'Balanced work-triangle layouts for 2BHK and 3BHK apartments, plus expansive U-shaped, G-shaped, and luxury modular kitchen designs with island breakfast counters for villas.',
       },
       {
-        title: 'BWP 710 Plywood & SS304 Sink Bases',
+        title: 'BWP 710 Plywood & SS304 Steel Modular Kitchens',
         detail:
-          'Build long-lasting BWP 710 plywood modular kitchens with waterproof marine-grade carcasses, HDHMR options, and powder-coated SS304 frameworks suited for humid wet zones.',
+          'Build waterproof BWP 710 plywood or SS304 steel modular kitchens in Bangalore with powder-coated stainless steel carcasses and HDHMR options engineered for humid wet zones.',
       },
       {
         title: 'Blum Hardware & Modular Cabinet Modules',
@@ -204,27 +204,32 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     serviceAreasNote:
-      'Consultations and site measurements are coordinated by our modular kitchen designers from our HSR Layout, Bengaluru experience centre (7th Sector, ITI Layout).',
+      'Visit Razvi Interior × the Millimeter’s modular kitchen showroom in HSR Layout (7th Sector, ITI Layout), serving adjacent HSR Layout Sector 6, BTM Layout, JP Nagar, Sarjapur Road, and Whitefield, Bengaluru.',
     faq: [
       {
-        question: 'What determines the modular kitchen price in Bengaluru?',
+        question: 'How much does a modular kitchen cost in Bangalore (L-shaped, parallel & U-shaped)?',
         answer:
-          'Indicative base rates for ready-made kitchen modules start below ₹1,200/sq.ft. Your final modular kitchen price in Bengaluru depends on exact wall measurements, carcass material (IS 710 BWP plywood, HDHMR, or SS304), shutter finish (laminate, acrylic, or PU), and Blum or Hettich hardware and internal accessories. A private itemized quote is shared after site measurement.',
+          'Indicative base rates for ready-made kitchen modules start below ₹1,200/sq.ft. Your L-shaped modular kitchen price, parallel modular kitchen design budget, or U-shaped modular kitchen cost in Bengaluru scales with total wall run, carcass material (IS 710 BWP plywood, HDHMR, or SS304), shutter finish, and Blum, Hettich, or Hafele hardware and internal baskets. A private itemized quote is shared after site measurement.',
       },
       {
-        question: 'Should I choose an acrylic or laminate modular kitchen in Bengaluru?',
+        question: 'Acrylic vs laminate modular kitchen cost: which finish suits my home?',
         answer:
-          'An acrylic modular kitchen offers a high-gloss reflective finish ideal for compact or luxury modern layouts, while a laminate modular kitchen in Bengaluru provides strong scratch resistance, warm textures, and a practical price point for heavy daily cooking. Both can be inspected side by side at our HSR Layout studio.',
+          'An acrylic modular kitchen delivers a mirror-gloss finish suited to bright contemporary or luxury spaces, while a laminate modular kitchen in Bengaluru keeps overall cost more practical with strong scratch resistance for heavy daily cooking. Comparing acrylic vs laminate modular kitchen cost side by side at our HSR Layout studio helps balance aesthetics and budget.',
       },
       {
-        question: 'Do you supply BWP 710 plywood modular kitchens with Blum hardware?',
+        question: 'BWP marine plywood vs HDHMR kitchen carcass: which should I choose?',
         answer:
-          'Yes. We build factory-made modular kitchens using 18 mm IS 710 BWP marine plywood, HDHMR, or SS304 cores paired with genuine Blum or Hettich soft-close hinges, lift-up stays, and tandem drawer systems.',
+          'IS 710 BWP marine plywood excels in direct wet zones such as sink bases and dishwashers, while high-density HDHMR offers smooth flat surfaces ideal for PU, acrylic, and routed shutters with strong moisture resistance. Many factory-made kitchens combine BWP 710 plywood (or powder-coated SS304) in wet runs with HDHMR shutters.',
       },
       {
-        question: 'Do you manufacture modular kitchen cabinet modules across India?',
+        question: 'Hettich vs Blum vs Hafele kitchen hardware: what is the difference?',
         answer:
-          'Yes. From our precision CNC factory line, we engineer pre-bored, PUR edge-banded modular kitchen cabinet modules with ready-made base, wall, sink, corner, and tall unit formats—delivering factory consistency with local consultation from HSR Layout, Bengaluru and Kalaburagi.',
+          'We engineer pre-bored cabinets compatible with Blum and Hettich soft-close hinges, lift-up stays, and tandem drawer sliders alongside Hafele Minifix calibrated joinery and concealed mounting brackets. Selection comes down to drawer load rating, lift-up motion feel, and budget—you can test mechanisms live at our HSR Layout centre.',
+      },
+      {
+        question: 'Do you serve BTM Layout and nearby Bengaluru neighbourhoods from HSR Layout?',
+        answer:
+          'Yes. Our modular kitchen designers support BTM Layout, JP Nagar, Sarjapur Road, and Whitefield directly from our HSR Layout experience centre (27, Cross 15 Main, ITI Layout, 7th Sector), covering site measurement, material selection, and factory-made modular kitchen installation.',
       },
     ],
     relatedSlugs: [
@@ -305,8 +310,13 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     serviceAreasNote:
-      'Wardrobe design discussions and hardware demos are hosted at our HSR Layout, Bengaluru experience centre.',
+      'Wardrobe design discussions and hardware demos are hosted at our HSR Layout, Bengaluru experience centre, serving BTM Layout, JP Nagar, Sarjapur Road, and Whitefield.',
     faq: [
+      {
+        question: 'What determines sliding wardrobe price per sq ft in Bangalore?',
+        answer:
+          'Indicative base modular wardrobe rates start below ₹1,200/sq.ft. Your final sliding wardrobe price per sq ft in Bangalore depends on carcass core (HDHMR vs IS 710 BWP plywood), damped sliding track hardware, shutter finish (laminate, acrylic, PU, mirror, or aluminium-profile glass), loft span, and internal organizers like trouser racks and lockable drawers.',
+      },
       {
         question: 'Should I choose a sliding or hinged wardrobe for my Bengaluru bedroom?',
         answer:
@@ -361,8 +371,8 @@ export const SEO_PAGES: SeoPageData[] = [
     heroImageAlt: 'Turnkey living room interior with custom TV console wall panel designed in HSR Layout, Bengaluru',
     localContextHeading: 'Coordinated Whole-Home Execution for 2BHK, 3BHK & Villa Projects',
     localContextParagraphs: [
-      'When multiple local contractors handle kitchens, wardrobes, TV panels, and false ceilings separately, finishes clash and timelines slip. Our dual-brand model keeps design intent, electrical coordination, material palettes, and precision modular furniture manufacturing connected from first sketch to handover.',
-      'Meet our home interior designers in HSR Layout to review 2BHK and 3BHK layouts, inspect physical material boards at our modular furniture showroom in Bangalore, and plan room-by-room priorities around your budget and move-in schedule.',
+      'When multiple local contractors handle kitchens, wardrobes, TV panels, and false ceilings separately, finishes clash and timelines slip. Razvi Interior Bangalore pairs architectural space planning and 3D interior & exterior visualization with The Millimeter’s precision modular furniture manufacturing under one turnkey team.',
+      'Meet our apartment and residence interior designers in HSR Layout (serving nearby HSR Layout Sector 6, BTM Layout, JP Nagar, Sarjapur Road, and Whitefield) to review 2BHK, 3BHK, villa, and commercial project scopes at our 7th Sector experience centre.',
     ],
     highlightsHeading: 'Scope Covered in Complete Home Interiors',
     highlights: [
@@ -377,14 +387,14 @@ export const SEO_PAGES: SeoPageData[] = [
           'Matched bedroom storage with integrated lofts, bedside consoles, dressing mirrors, and study tables.',
       },
       {
-        title: 'Living Room Media Walls & Crockery Units',
+        title: 'Custom TV Unit & Crockery Unit Designs',
         detail:
-          'Fluted TV backings, floating consoles with concealed wire routing, foyer shoe benches, and glass-front dining crockery units.',
+          'Fluted TV backings, floating consoles with concealed wire routing, foyer shoe benches, and glass-front dining crockery units in Bangalore.',
       },
       {
-        title: 'Waterproof Bath Vanities & Finish Coordination',
+        title: 'Waterproof Bathroom Vanity Cabinets & False Ceilings',
         detail:
-          'Moisture-sealed under-sink vanities paired with unified hardware tones, colour schemes, and site-level installation scheduling.',
+          'Moisture-sealed under-sink bathroom vanity cabinets paired with gypsum false ceiling lighting, unified hardware tones, and turnkey site scheduling.',
       },
     ],
     specsHeading: 'Whole-Home Quality Standards',
@@ -411,7 +421,7 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     serviceAreasNote:
-      'Complete home interior consultations are managed from our HSR Layout experience centre in Bengaluru.',
+      'Turnkey home and commercial interior consultations are managed by Razvi Interior × the Millimeter from our 7th Sector, HSR Layout experience centre, serving HSR Layout Sector 6, BTM Layout, JP Nagar, Sarjapur Road, and Whitefield.',
     faq: [
       {
         question: 'Can I upload my builder floor plan before visiting the Bengaluru showroom?',
@@ -421,22 +431,27 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: 'What rooms are included in a complete home interior project?',
         answer:
-          'Typical whole-home packages cover the modular kitchen, utility cabinets, bedroom wardrobes with lofts, study/dresser modules, living TV console and wall panelling, foyer storage, dining crockery unit, and waterproof bathroom vanities.',
+          'Typical apartment and residence turnkey home interiors in Bangalore cover the modular kitchen, utility cabinets, bedroom wardrobes with lofts, study/dresser modules, custom TV unit and crockery unit, foyer storage, waterproof bathroom vanity cabinets, and gypsum false ceiling and profile lighting scope.',
       },
       {
-        question: 'Why combine Razvi Interior with The Millimeter CNC factory?',
+        question: 'What determines false ceiling cost per sq ft in Bangalore?',
         answer:
-          'Razvi Interior handles turnkey design coordination, room layout planning, and site execution, while The Millimeter produces pre-bored, PUR edge-banded cabinetry to ±0.1 mm tolerances—avoiding inconsistent on-site manual cutting.',
+          'False ceiling cost per sq ft in Bangalore varies with ceiling format (plain gypsum vs moisture-resistant cove ceilings), framing depth, concealed magnetic or LED profile tracks, electrical point routing, and paint finish. We share a clear itemized ceiling and turnkey quote after on-site level measurement.',
       },
       {
         question: 'How are 2BHK and 3BHK interior design costs calculated in Bangalore?',
         answer:
-          'Your 2BHK or 3BHK interior design cost in Bangalore depends on room-by-room cabinet area, core board selection (IS 710 BWP plywood, HDHMR, or SS304 for wet zones), shutter finish (laminate, acrylic, or PU), Blum/Hettich hardware, and turnkey site scope such as TV panels, crockery units, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized BOQ finalized privately after site measurement.',
+          'Your 2BHK or 3BHK interior design cost in Bangalore depends on room-by-room cabinet area, core board selection (IS 710 BWP plywood, HDHMR, or SS304 for wet zones), shutter finish (laminate, acrylic, or PU), Blum/Hettich/Hafele hardware, and turnkey site scope such as false ceilings, TV panels, crockery units, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized BOQ finalized privately after site measurement.',
       },
       {
-        question: 'Where is your modular furniture showroom in Bangalore located?',
+        question: 'Do you handle office renovations, retail shop fit-outs, restaurants, and 3D design in Bengaluru?',
         answer:
-          'Our HSR Layout experience centre is at 27, Cross 15 Main, ITI Layout, 7th Sector, HSR Layout, Bengaluru, Karnataka 560068. Open Tue – Sun: 10:30 AM – 8:00 PM.',
+          'Yes. In addition to apartments and residences, Razvi Interior undertakes turnkey commercial interiors—including office interior and renovation design near HSR Layout, retail shop fit-outs, and restaurant styling—supported by architectural space planning and 3D interior/exterior visualization.',
+      },
+      {
+        question: 'Do you serve HSR Layout Sector 6, JP Nagar, BTM Layout, Sarjapur Road, and Whitefield?',
+        answer:
+          'Yes. From our single Bengaluru experience centre in HSR Layout (27, Cross 15 Main, ITI Layout, 7th Sector), our turnkey interior team serves nearby HSR Layout Sector 6 as well as JP Nagar, BTM Layout, Sarjapur Road, and Whitefield. Open Tue – Sun: 10:30 AM – 8:00 PM.',
       },
     ],
     relatedSlugs: [
@@ -465,22 +480,22 @@ export const SEO_PAGES: SeoPageData[] = [
       'Work with modular kitchen designers in Kalaburagi (Gulbarga) to upgrade independent houses, duplex homes, and apartments with factory-made CNC kitchens built for heavy daily cooking, generous dry-storage pantries, and durable moisture protection around wet zones.',
     heroImage: '/src/assets/images/cnc_modular_factory_1797566557566.jpg',
     heroImageAlt: 'Precision CNC modular kitchen manufacturing line delivering pre-bored panels',
-    localContextHeading: 'Built for Heavy-Duty Family Kitchens in Kalaburagi (Gulbarga)',
+    localContextHeading: 'Factory-Made Modular Kitchens Built for Kalaburagi (Gulbarga) Homes',
     localContextParagraphs: [
-      'Homes across Kalaburagi (Gulbarga) often prioritize spacious platforms, tall grocery pantries, stainless-steel thali and utensil baskets, and rugged shutters that withstand heat, oil, and routine wiping. Our factory-finished kitchens combine engineered moisture-resistant cores with clean PUR edge sealing.',
-      'Visit our experience centre at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi to inspect kitchen layouts, pre-fabricated shutter options, SS304 steel frameworks, and soft-close fittings in person.',
+      'Homes across Kalaburagi (Gulbarga) often prioritize L-shaped or parallel platforms, tall grocery pantries, stainless-steel thali and utensil baskets, and rugged shutters that withstand heat, oil, and routine wiping. Our factory-made modular kitchens combine IS 710 BWP plywood, HDHMR, and SS304 cores with clean PUR edge sealing.',
+      'Visit our modular kitchen showroom in Gulbarga at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi to inspect L-shaped kitchen layouts, acrylic and laminate shutter swatches, SS304 steel frameworks, and soft-close fittings in person.',
     ],
     highlightsHeading: 'Modular Kitchen Options for Kalaburagi Homes',
     highlights: [
       {
-        title: 'Pre-Fabricated & Full Modular Kitchens',
+        title: 'L-Shaped, Pre-Fabricated & Full Modular Kitchens',
         detail:
-          'Smart storage fitted either around existing granite platforms with shutters and trolleys, or as complete floor-standing modular carcasses.',
+          'Smart L-shaped modular kitchen layouts in Kalaburagi built either as full factory-made floor-standing carcasses or as pre-fabricated shutters and trolleys fitted under existing granite platforms.',
       },
       {
-        title: 'SS304 Steel Body Kitchens',
+        title: 'BWP Plywood & SS304 Steel Body Kitchens',
         detail:
-          'Powder-coated SS304 stainless steel frameworks engineered to resist water, oil exposure, dampness, and pests in busy kitchens.',
+          'Choose waterproof IS 710 BWP plywood modular kitchen carcasses or powder-coated SS304 stainless steel frameworks engineered to resist water, oil exposure, dampness, and pests.',
       },
       {
         title: 'Dedicated Family Storage Kits',
@@ -488,9 +503,9 @@ export const SEO_PAGES: SeoPageData[] = [
           'Thali kits, deep utensil drawers, grocery pull-outs, spice racks, corner organisers, D-tray carousels, and tall multipurpose pantries.',
       },
       {
-        title: 'Multiple Shutter Colour Palettes',
+        title: 'Acrylic, Laminate & PU Shutter Finishes',
         detail:
-          'Choose across PU matte/gloss, MDF woodgrain, acrylic, and marine-ply shutter finishes from the Razvi Interior Kitchens catalogue.',
+          'Compare high-gloss acrylic modular kitchens for bright modern interiors alongside durable laminate modular kitchens in Kalaburagi, PU matte/gloss, MDF woodgrain, and marine-ply palettes.',
       },
     ],
     specsHeading: 'Materials & Hardware Standards',
@@ -520,24 +535,24 @@ export const SEO_PAGES: SeoPageData[] = [
       'Kitchen consultations, catalogue demos, and site visits are coordinated from our Ring Road, Nizampur, Kalaburagi (Gulbarga) centre.',
     faq: [
       {
+        question: 'How is modular kitchen price in Gulbarga (Kalaburagi) calculated?',
+        answer:
+          'Indicative base modular kitchen pricing starts below ₹1,200/sq.ft. Your final modular kitchen price in Gulbarga depends on wall run (L-shaped, parallel, or U-shaped), carcass grade (IS 710 BWP plywood, HDHMR, or SS304), shutter finish (laminate, acrylic, or PU), and soft-close hardware and baskets. Share your kitchen dimensions on WhatsApp or call +91 84312 52002 for a site measurement quote.',
+      },
+      {
         question: 'Can you upgrade an existing granite-platform kitchen in Kalaburagi?',
         answer:
-          'Yes. Alongside full carcass modular kitchens, we offer pre-fabricated shutter and trolley systems engineered to fit cleanly beneath your existing built-in kitchen platform.',
+          'Yes. Alongside factory-made full carcass modular kitchens, we offer pre-fabricated shutter and trolley systems engineered to fit cleanly beneath your existing built-in kitchen platform.',
       },
       {
-        question: 'Are SS304 stainless steel kitchens available in Gulbarga?',
+        question: 'Are BWP plywood, acrylic, laminate, and SS304 kitchens available in Gulbarga?',
         answer:
-          'Yes. Our catalogue includes powder-coated SS304 steel frameworks designed for moisture protection, pest resistance, and durable long-term cooking use.',
+          'Yes. You can choose IS 710 BWP plywood carcasses, HDHMR, or powder-coated SS304 steel frameworks paired with high-gloss acrylic, scratch-resistant laminate, or PU matte/gloss shutters at our Ring Road showroom.',
       },
       {
-        question: 'Where can I inspect kitchen samples in Kalaburagi?',
+        question: 'Where can I visit the modular kitchen showroom in Gulbarga (Kalaburagi)?',
         answer:
-          'Visit us at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi, Karnataka 585104. Hours are Tue – Sun: 10:30 AM – 8:00 PM.',
-      },
-      {
-        question: 'How can I get a price estimate for my kitchen size?',
-        answer:
-          'Base modular kitchen pricing starts below ₹1,200/sq.ft. Share your kitchen dimensions on WhatsApp, submit the enquiry form on this page, or call +91 84312 52002 for a site measurement.',
+          'Explore live finishes, layouts, and hardware demos at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi, Karnataka 585104. Hours are Tue – Sun: 10:30 AM – 8:00 PM.',
       },
     ],
     relatedSlugs: [
@@ -569,7 +584,7 @@ export const SEO_PAGES: SeoPageData[] = [
     localContextHeading: 'Durable High-Volume Wardrobes for Kalaburagi Homes',
     localContextParagraphs: [
       'Independent homes and multi-generation residences in Kalaburagi typically demand larger storage depths, overhead lofts for heavy seasonal items, and dedicated saree/long-garment hanging sections. Factory-cut panels prevent uneven shutter gaps and warping over dry-to-humid seasonal swings.',
-      'Drop by our Ring Road, Nizampur showroom to test soft-close hinges, sliding channels, handle profiles, and laminate, acrylic, PU, or framed glass shutter finishes.',
+      'Drop by Razvi Interior × the Millimeter’s custom wardrobe showroom on Ring Road, Nizampur, Gulbarga to test soft-close hinges, sliding channels, handle profiles, and laminate, acrylic, PU, or framed glass shutter finishes.',
     ],
     highlightsHeading: 'Wardrobe Solutions Available in Kalaburagi',
     highlights: [
@@ -621,24 +636,24 @@ export const SEO_PAGES: SeoPageData[] = [
       'Wardrobe enquiries and finish viewings are handled from our Ring Road, Nizampur experience centre in Kalaburagi (Gulbarga).',
     faq: [
       {
+        question: 'What determines sliding wardrobe price in Gulbarga (Kalaburagi)?',
+        answer:
+          'Indicative base modular wardrobe rates start below ₹1,200/sq.ft. Your final sliding wardrobe price in Gulbarga depends on carcass choice (HDHMR vs IS 710 BWP plywood), damped sliding track hardware, shutter finish (laminate, acrylic, PU, mirror, or framed glass), loft area, and internal organizers. Final pricing is shared privately after site measurement.',
+      },
+      {
+        question: 'Is HDHMR suitable for modular wardrobes in Kalaburagi homes?',
+        answer:
+          'Yes. High-density HDHMR modular wardrobe builds deliver smooth flat panels ideal for laminate, acrylic, and PU finishes with strong moisture resistance and crisp CNC edge banding. IS 710 BWP marine plywood is also available for high-humidity rooms.',
+      },
+      {
         question: 'Can you build full floor-to-ceiling wardrobes with separate overhead lofts?',
         answer:
           'Yes. Most Kalaburagi bedroom designs include coordinated ceiling lofts so seasonal clothing, luggage, and bedding stay enclosed in matching finishes.',
       },
       {
-        question: 'What finishes are recommended for easy dust maintenance?',
-        answer:
-          'Smooth matte/gloss PU, laminate, acrylic, and aluminium-framed glass shutters wipe clean effortlessly with a soft dry or slightly damp cloth.',
-      },
-      {
         question: 'Do you make custom lockers and saree hanging compartments inside?',
         answer:
-          'Yes. Internal layouts are configured around your garments, including adjustable shelf grids, lockable drawers, deep folded-stack bays, and tall hanging zones.',
-      },
-      {
-        question: 'How do I schedule a measurement visit in Kalaburagi (Gulbarga)?',
-        answer:
-          'Submit the consultation form on this page, message us via WhatsApp, or call +91 84312 52002.',
+          'Yes. Internal layouts are configured around your garments, including adjustable shelf grids, lockable drawers, deep folded-stack bays, and tall hanging zones. Call +91 84312 52002 or message on WhatsApp to book a visit.',
       },
     ],
     relatedSlugs: [
@@ -669,30 +684,30 @@ export const SEO_PAGES: SeoPageData[] = [
     heroImageAlt: 'Completed villa living room interior by turnkey interior designers in Gulbarga (Kalaburagi)',
     localContextHeading: 'Turnkey Home Interiors & Transparent Cost Planning in Kalaburagi',
     localContextParagraphs: [
-      'Building or renovating a full home in Kalaburagi (Gulbarga) is smoother when one turnkey interior contractor coordinates kitchens, wardrobes, living walls, crockery units, and vanities. Razvi Consumer Products Private Limited (operating Razvi Interior × the Millimeter) is registered in Nizampur, Kalaburagi, serving families with both design consultation and CNC-engineered modular units.',
-      'Visit our experience centre at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur to walk through material samples, understand home interior cost factors in Gulbarga, and build a clear room-by-room plan before work begins.',
+      'Building or renovating a full home or commercial space in Kalaburagi (Gulbarga) is smoother when one turnkey interior contractor coordinates design, space planning, kitchens, wardrobes, living walls, crockery units, and vanities. Razvi Interior Kalaburagi (operating under Razvi Consumer Products Private Limited) is registered in Nizampur, serving both residential and commercial interior clients with precision CNC manufacturing.',
+      'Visit our home interior showroom and design studio at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Gulbarga to walk through material samples, understand home interior cost factors, and build a clear room-by-room space plan before work begins.',
     ],
     highlightsHeading: 'Whole-Home Spaces We Design & Build',
     highlights: [
       {
-        title: 'Living Room Media Walls & Foyer Units',
+        title: 'TV Unit Designs, Pooja Units & Living Walls',
         detail:
-          'Custom TV back panels, floating low consoles with concealed wiring, entry shoe cabinets, and decorative partition panelling.',
+          'Custom TV unit designs in Kalaburagi with fluted backings and concealed wiring, dedicated pooja unit designs in Gulbarga, foyer shoe cabinets, and decorative partition panelling.',
       },
       {
         title: 'Modular Kitchens & Dining Crockery Units',
         detail:
-          'Heavy-duty BWP, HDHMR, or SS304 kitchens seamlessly paired with glass-front crockery cabinets and breakfast counters.',
+          'Factory-made BWP plywood, HDHMR, or SS304 kitchens seamlessly paired with glass-front crockery cabinets and breakfast counters.',
       },
       {
         title: 'All-Bedroom Wardrobes & Dressing Units',
         detail:
-          'Matched master, parents, kids, and guest room storage complete with ceiling lofts, study tables, and vanity mirrors.',
+          'Matched master, parents, kids, and guest room HDHMR and BWP wardrobes complete with ceiling lofts, study tables, and vanity mirrors.',
       },
       {
-        title: 'Waterproof Bathroom Vanities',
+        title: 'False Ceiling, Lighting & Bath Vanities',
         detail:
-          'Compact fluted and moisture-sealed under-sink cabinets designed to maximize bathroom storage cleanly.',
+          'Coordinated gypsum false ceiling and profile lighting scope alongside waterproof under-sink bathroom vanities under one residential interior contractor in Kalaburagi.',
       },
     ],
     specsHeading: 'Core Standards Across Your Entire Home',
@@ -722,24 +737,24 @@ export const SEO_PAGES: SeoPageData[] = [
       'Complete home interior consultations are hosted at Plot No 231, Ring Rd, Taj Nagar Colony, Nizampur, Kalaburagi (Gulbarga).',
     faq: [
       {
-        question: 'Can I book one team for my entire Kalaburagi house or duplex interior?',
+        question: 'Can I hire one residential or commercial interior studio for my Kalaburagi project?',
         answer:
-          'Yes. Razvi Interior × the Millimeter handles coordinated planning and factory-made modular cabinetry for kitchens, wardrobes, TV walls, crockery units, foyer storage, and bathroom vanities.',
+          'Yes. As a space planning company and interior design studio in Kalaburagi (Gulbarga), Razvi Interior × the Millimeter handles both residential homes and commercial interiors—including factory-made modular kitchens, HDHMR/BWP wardrobes, TV unit designs, pooja units, crockery storage, bathroom vanities, and false ceiling work.',
       },
       {
-        question: 'Can we view real project samples before deciding?',
+        question: 'How are 2BHK and 3BHK home interior design costs calculated in Gulbarga (Kalaburagi)?',
         answer:
-          'Yes. You can browse our recent project photos and video walkthroughs directly on the website and inspect live physical material swatches at our Ring Road, Nizampur experience centre.',
+          'Your 2BHK interior design cost in Kalaburagi or 3BHK home interior design cost in Gulbarga depends on total cabinet area, carcass material (IS 710 BWP plywood, HDHMR, or SS304 for kitchens), shutter finish (laminate, acrylic, or PU), hardware selection, and turnkey scope such as false ceilings, TV units, pooja units, crockery cabinets, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized quote finalized privately after site measurement.',
       },
       {
-        question: 'Do you also serve customers with homes in both Kalaburagi and Bengaluru?',
+        question: 'Do you handle false ceiling, TV unit, and pooja unit design in Gulbarga?',
+        answer:
+          'Yes. Turnkey projects include gypsum and moisture-resistant cove false ceilings with profile lighting, custom TV wall consoles with concealed wiring, and dedicated pooja unit designs tailored to your floor plan.',
+      },
+      {
+        question: 'Do you serve homeowners across both Kalaburagi and Bengaluru?',
         answer:
           'Yes. With experience centres in both Kalaburagi (Ring Road, Nizampur) and Bengaluru (HSR Layout), our team can coordinate specifications, finishes, and site visits across both cities.',
-      },
-      {
-        question: 'How is home interior cost calculated in Gulbarga (Kalaburagi)?',
-        answer:
-          'Your home interior cost in Gulbarga depends on total cabinet and wardrobe area, carcass material (IS 710 BWP plywood, HDHMR, or SS304 for kitchens), shutter finish (laminate, acrylic, or PU), hardware selection, and turnkey scope including TV units, crockery storage, and vanities. Base modular rates start below ₹1,200/sq.ft, with an itemized quote finalized privately after site measurement.',
       },
       {
         question: 'What are the showroom timings and contact details for Kalaburagi?',
@@ -791,7 +806,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         logo: DEFAULT_LOGO_URL,
         image: DEFAULT_OG_IMAGE,
         description:
-          'Precision modular furniture manufacturing and showroom offering factory-made modular kitchens, cabinet modules, custom wardrobes, and turnkey home interiors in Bengaluru (HSR Layout) and Kalaburagi (Gulbarga), India.',
+          'Razvi Interior × the Millimeter: architectural space planning, 3D interior visualization, turnkey residential & commercial interiors, modular furniture showroom, and factory-made modular kitchens and wardrobes in Bengaluru (HSR Layout) and Kalaburagi (Ring Road, Gulbarga), India.',
         contactPoint: [
           {
             '@type': 'ContactPoint',
