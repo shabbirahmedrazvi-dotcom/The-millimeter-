@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CatalogItem, UploadedFloorPlan } from '../data/catalogData';
 import { InquirySource, saveInquiryToFirestore } from '../services/studioDb';
+import { trackLeadSubmission } from '../utils/analytics';
 import { buildWhatsAppQuoteUrl, downloadPdfBoq } from '../utils/boqGenerator';
 
 export interface EstimateLineItem {
@@ -148,6 +149,10 @@ export const EstimateDrawer: React.FC<EstimateDrawerProps> = ({
         itemSummary: items
           .map((l) => `${l.item.name} (${l.areaSqFt} sq.ft)`)
           .join('; '),
+      });
+      trackLeadSubmission({
+        formSource: 'estimate-drawer',
+        hasFloorPlan: Boolean(uploadedFloorPlan),
       });
       setSubmittedSnapshot(snapshot);
       resetFormFields();
@@ -589,10 +594,12 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
       floorPlanName: uploadedFloorPlan?.name,
     };
 
+    const inquirySource = resolveInquirySource(subject);
+
     try {
       await saveInquiryToFirestore({
         refCode,
-        source: resolveInquirySource(subject),
+        source: inquirySource,
         clientName: trimmedName,
         phone: trimmedPhone,
         city,
@@ -602,6 +609,10 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
         floorPlanSize: uploadedFloorPlan?.sizeLabel,
         floorPlanThumb: uploadedFloorPlan?.thumbDataUrl,
         sharedLayoutId: sharedLayoutId || undefined,
+      });
+      trackLeadSubmission({
+        formSource: inquirySource,
+        hasFloorPlan: Boolean(uploadedFloorPlan),
       });
       setName('');
       setPhone('');

@@ -23,6 +23,7 @@ import {
 } from '../data/catalogData';
 import { APP_STRINGS } from '../data/i18n';
 import { saveInquiryToFirestore } from '../services/studioDb';
+import { trackLeadSubmission } from '../utils/analytics';
 import { buildWhatsAppQuoteUrl, downloadPdfBoq } from '../utils/boqGenerator';
 import type { EstimateLineItem } from './EstimateAndCallbackModals';
 import { MillimeterLogo, RazviLogo } from './BrandLogos';
@@ -150,6 +151,10 @@ export const ShowroomAndContact: React.FC<ShowroomAndContactProps> = ({
           estimateItems.length > 0
             ? estimateItems.map((l) => `${l.item.name} (${l.areaSqFt} sq.ft)`).join('; ')
             : undefined,
+      });
+      trackLeadSubmission({
+        formSource: 'boq-form',
+        hasFloorPlan: Boolean(uploadedFloorPlan),
       });
       resetForm(false);
       setSubmittedSnapshot(snapshot);
