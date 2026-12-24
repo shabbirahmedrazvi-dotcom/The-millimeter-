@@ -39,5 +39,9 @@ export function trackLeadSubmission(params: {
     has_floor_plan: params.hasFloorPlan,
     page_path: pagePath,
   });
-  trackGtagEvent('generate_lead', { form_name: 'lead_inquiry' });
+  trackGtagEvent('generate_lead', {
+    currency: 'INR',
+    value: 0,
+    lead_source: 'website_form',
+  });
 }

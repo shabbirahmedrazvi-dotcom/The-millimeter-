@@ -238,7 +238,7 @@ export default function App() {
         resolvedHref.includes('wa.me') ||
         resolvedHref.includes('whatsapp.com')
       ) {
-        trackGtagEvent('whatsapp_click', { link_url: link.href });
+        trackGtagEvent('whatsapp_lead_click', { link_url: link.href });
       } else if (rawHref.startsWith('tel:') || resolvedHref.startsWith('tel:')) {
         trackGtagEvent('phone_click', { link_url: link.href });
       }
