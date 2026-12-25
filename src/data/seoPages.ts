@@ -794,7 +794,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
+        '@type': ['Organization', 'HomeAndConstructionBusiness'],
         '@id': `${SITE_URL}/#organization`,
         name: VERIFIED_BUSINESS.brandName,
         alternateName: VERIFIED_BUSINESS.alternateName,
@@ -805,8 +805,32 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         email: VERIFIED_BUSINESS.email,
         logo: DEFAULT_LOGO_URL,
         image: DEFAULT_OG_IMAGE,
+        priceRange: '₹₹',
         description:
-          'Razvi Interior × the Millimeter: architectural space planning, 3D interior visualization, turnkey residential & commercial interiors, modular furniture showroom, and factory-made modular kitchens and wardrobes in Bengaluru (HSR Layout) and Kalaburagi (Ring Road, Gulbarga), India.',
+          'Razvi Interior × the Millimeter: factory-made modular kitchens, custom wardrobes, and turnkey residential & commercial interiors in Bengaluru (HSR Layout) and Kalaburagi (Gulbarga), crafted with IS 710 BWP plywood, HDHMR, SS304 steel, and Blum/Hettich/Hafele hardware.',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: blr.streetAddress,
+          addressLocality: blr.locality,
+          addressRegion: blr.region,
+          postalCode: blr.postalCode,
+          addressCountry: blr.country,
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '10:30',
+            closes: '20:00',
+          },
+        ],
         contactPoint: [
           {
             '@type': 'ContactPoint',
@@ -828,6 +852,10 @@ export function buildHomeJsonLd(): Record<string, unknown> {
             name: 'Kalaburagi',
             alternateName: 'Gulbarga',
             containedInPlace: { '@type': 'State', name: 'Karnataka' },
+          },
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Karnataka',
           },
         ],
         department: [{ '@id': blr.schemaId }, { '@id': klb.schemaId }],
